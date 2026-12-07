@@ -380,7 +380,7 @@ Environment variables in `docker-compose.yml` and `deploy/docker-stack.yml`, sho
 | `Nexid:Signing:SigningCertificatePassword` | — | `${OIDC_CERT_PASSWORD}` (oauth, oidc) |
 | `Nexid:Signing:SigningCertificatePath` | — | `/run/secrets/nexid_oidc_signing` (oauth, oidc) |
 | `Nexid:Smtp:Host` | — | `${SMTP_HOST}` (all identity services) |
-| `Nexid:WebAuthn:Origins:1` | `http://localhost:4200` (passkey) | `${PUBLIC_ORIGIN}` (passkey) |
+| `Nexid:WebAuthn:Origins:0` | `http://localhost:4200` (passkey) | `${PUBLIC_ORIGIN}` (passkey) |
 | `Nexid:WebAuthn:RelyingPartyId` | `localhost` (passkey) | `${BASE_DOMAIN}` (passkey) |
 | `NEXID_DB_PASSWORD_FILE` | — | `/run/secrets/nexid_db_password` (all identity services, all authorization services) |
 | `NEXID_INTERNAL_KEY_FILE` | — | `/run/secrets/nexid_internal_key` (all identity services) |
