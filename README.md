@@ -10,7 +10,7 @@ The documentation is organised the way large identity-server projects document t
 | Category | Guides |
 |---|---|
 | Getting started | [Docker Compose](guides/getting-started/docker-compose.md) · [Aspire](guides/getting-started/aspire.md) · [Docker Swarm](guides/getting-started/docker-swarm.md) · [Client examples](guides/getting-started/client-examples.md) |
-| Server | [Configuring Nexid](guides/server/configuration.md) · [Production](guides/server/production.md) · [Containers](guides/server/containers.md) · [Hostname and tenants](guides/server/hostname.md) · [Reverse proxy](guides/server/reverse-proxy.md) · [TLS](guides/server/tls.md) · [Database](guides/server/database.md) · [Caching](guides/server/caching.md) · [Keys and secrets](guides/server/keys-and-secrets.md) · [Authorization](guides/server/authorization.md) · [LDAP listener](guides/server/ldap-listener.md) · [RADIUS listener](guides/server/radius-listener.md) · [Kerberos](guides/server/kerberos.md) · [Health checks](guides/server/health.md) · [Observability](guides/server/observability.md) |
+| Server | [Configuring Nexid](guides/server/configuration.md) · [Production](guides/server/production.md) · [Containers](guides/server/containers.md) · [Hostname and tenants](guides/server/hostname.md) · [Reverse proxy](guides/server/reverse-proxy.md) · [TLS](guides/server/tls.md) · [Database](guides/server/database.md) · [Caching](guides/server/caching.md) · [Keys and secrets](guides/server/keys-and-secrets.md) · [Authorization](guides/server/authorization.md) · [LDAP listener](guides/server/ldap-listener.md) · [RADIUS listener](guides/server/radius-listener.md) · [Kerberos](guides/server/kerberos.md) · [Biometrics](guides/server/biometrics.md) · [Health checks](guides/server/health.md) · [Observability](guides/server/observability.md) |
 | High availability | [Concepts](guides/high-availability/concepts.md) · [Deploying on Swarm](guides/high-availability/deploy-swarm.md) · [Scaling](guides/high-availability/scaling.md) · [Backup and DR](guides/high-availability/backup-restore.md) |
 | Operations | [Runbooks](guides/operations/runbooks.md) |
 
@@ -62,7 +62,7 @@ Java, Python and PHP (plus Angular and React SPAs), with a seed script for the l
 
 ## Release notes
 
-[1.5.0](release-notes/1.5.0.md) · [1.4.1](release-notes/1.4.1.md) · [1.4.0](release-notes/1.4.0.md) · [1.3.0](release-notes/1.3.0.md) · [1.2.0](release-notes/1.2.0.md) · [1.1.0](release-notes/1.1.0.md) · [1.0.0](release-notes/1.0.0.md)
+[1.6.0](release-notes/1.6.0.md) · [1.5.0](release-notes/1.5.0.md) · [1.4.1](release-notes/1.4.1.md) · [1.4.0](release-notes/1.4.0.md) · [1.3.0](release-notes/1.3.0.md) · [1.2.0](release-notes/1.2.0.md) · [1.1.0](release-notes/1.1.0.md) · [1.0.0](release-notes/1.0.0.md)
 
 ## Writing documentation
 

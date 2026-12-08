@@ -51,6 +51,7 @@ Override them with `-f my-values.yaml` or `--set`. Per-service overrides use the
 | `radius.service.loadBalancerIP` | empty |  |
 | `radius.service.annotations` | `{}` |  |
 | `kerberos.secretName` | `nexid-kerberos` | Secret with http.keytab (HTTP/&lt;host&gt;@REALM) and krb5.conf. |
+| `biometrics.keysSecret` | `nexid-biometric-keys` | Secret with one AES-256 template key (base64) per biometric modality service, key = modality (face, fingerprint, iris, palm-print, retina, finger-vein, palm-vein, hand-geometry, ear, gait). Used as key id k1. |
 | `cache.redis.enabled` | `true` | A single in-cluster Redis without persistence, for evaluation. Production: false, and set cache.settings. |
 | `cache.redis.image` | `redis:7-alpine` | Redis image of the in-cluster cache. |
 | `cache.redis.resources.requests` | `{"cpu": "50m", "memory": "64Mi"}` |  |
@@ -111,6 +112,17 @@ Beyond the shared ConfigMaps and the main secret. Helm renders the `{{ … }}` f
 | `oidc` | `Nexid__Signing__SigningCertificatePath` = `/run/secrets/oidc/signing.pfx` | `Nexid__Signing__SigningCertificatePassword` ← `oidcSigning`/`password` | `/run/secrets/oidc` |
 | `ldapserver` | `Nexid__LdapServer__CertificatePath` = `/run/secrets/ldaps/tls.pfx`, `Nexid__LdapServer__PublicHost` = `{{ .Values.ldapServer.publicHost }}` | `Nexid__LdapServer__CertificatePassword` ← `ldapsCert`/`password` | `/run/secrets/ldaps` |
 | `radius` | `Nexid__Radius__PublicHost` = `{{ .Values.radius.publicHost }}` | — | — |
+| `bio-subjects` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080` | — | — |
+| `bio-face` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`face` | — |
+| `bio-fingerprint` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`fingerprint` | — |
+| `bio-iris` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`iris` | — |
+| `bio-palm-print` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`palm-print` | — |
+| `bio-retina` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`retina` | — |
+| `bio-finger-vein` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`finger-vein` | — |
+| `bio-palm-vein` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`palm-vein` | — |
+| `bio-hand-geometry` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`hand-geometry` | — |
+| `bio-ear` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`ear` | — |
+| `bio-gait` | `Nexid__Biometrics__Api__Authority` = `{{ .Values.publicOrigin }}`, `Nexid__Biometrics__Api__BackchannelAddress` = `http://gateway:8080`, `Nexid__Biometrics__TemplateProtection__ActiveKeyId` = `k1` | `Nexid__Biometrics__TemplateProtection__Keys__k1` ← `biometrics`/`gait` | — |
 
 ## Kustomize base defaults
 
@@ -132,10 +144,12 @@ Beyond the shared ConfigMaps and the main secret. Helm renders the `{{ … }}` f
 | `nexid-config` | `KRB5_KTNAME` | `/run/secrets/kerberos/http.keytab` |
 | `nexid-config` | `KRB5_CONFIG` | `/run/secrets/kerberos/krb5.conf` |
 | `nexid-config` | `Nexid__Signing__SigningCertificatePath` | `/run/secrets/oidc/signing.pfx` |
-| `nexid-config` | `Nexid__Signing__SigningCertificatePath` | `/run/secrets/oidc/signing.pfx` |
 | `nexid-config` | `Nexid__LdapServer__CertificatePath` | `/run/secrets/ldaps/tls.pfx` |
 | `nexid-config` | `Nexid__LdapServer__PublicHost` | `ldap.example.com` |
 | `nexid-config` | `Nexid__Radius__PublicHost` | `radius.example.com` |
+| `nexid-config` | `Nexid__Biometrics__Api__Authority` | `https://id.example.com` |
+| `nexid-config` | `Nexid__Biometrics__Api__BackchannelAddress` | `http://gateway:8080` |
+| `nexid-config` | `Nexid__Biometrics__TemplateProtection__ActiveKeyId` | `k1` |
 | `nexid-authz-config` | `ASPNETCORE_ENVIRONMENT` | `Production` |
 | `nexid-authz-config` | `Database__Provider` | `PostgreSql` |
 | `nexid-authz-config` | `Database__EnableRetryOnFailure` | `true` |

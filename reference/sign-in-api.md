@@ -10,13 +10,13 @@ The Sign-in API is called by the login pages. It creates and steps up sessions. 
 lockout and anti-automation checks. Applications should not call it directly: integrate through a protocol (OIDC, SAML, WS-Fed) instead.
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 24 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 25 endpoints.
 
 ## Overview
 
 | Resource | Methods | Endpoints |
 |---|---|---|
-| [auth](#resource-auth) | GET, POST | 17 |
+| [auth](#resource-auth) | GET, POST | 18 |
 | [Onboarding](#resource-onboarding) | GET, POST | 3 |
 | [Session](#resource-session) | POST | 4 |
 
@@ -26,6 +26,7 @@ lockout and anti-automation checks. Applications should not call it directly: in
 
 | Method | Path | Summary |
 |---|---|---|
+| `GET` | [`/api/auth/biometric/options`](#GET--api-auth-biometric-options) | List options |
 | `GET` | [`/api/auth/context`](#GET--api-auth-context) | Get context |
 | `GET` | [`/api/auth/external/callback`](#GET--api-auth-external-callback) | Identity provider callback |
 | `POST` | [`/api/auth/external/callback`](#POST--api-auth-external-callback) | Identity provider callback (form post) |
@@ -43,6 +44,21 @@ lockout and anti-automation checks. Applications should not call it directly: in
 | `GET` | [`/api/auth/saml/{idpId}`](#GET--api-auth-saml-idpid) | Get SAML |
 | `POST` | [`/api/auth/totp/recovery`](#POST--api-auth-totp-recovery) | Use a recovery code |
 | `POST` | [`/api/auth/totp/verify`](#POST--api-auth-totp-verify) | Verify authenticator code |
+
+### List options
+
+<a id="GET--api-auth-biometric-options"></a>
+
+```http
+GET /api/auth/biometric/options
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.biometric` |
+
+**Response** `200`: [BiometricLoginOptions](#schema-biometricloginoptionscontracts)
 
 ### Get context
 
@@ -548,6 +564,40 @@ C# type `AuthTenantViewContracts`.
 | `slug` | string | yes |  |
 | `name` | string | yes |  |
 
+### BiometricLoginOptions
+
+<a id="schema-biometricloginoptionscontracts"></a>
+
+C# type `BiometricLoginOptionsContracts`.
+
+Biometric sign-in offered on the login page (`/api/auth/biometric/options`) and enforced by each modality service's own sign-in endpoints, which read it from `/internal/login-options`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | yes |  |
+| `verify` | boolean | yes |  |
+| `mfa` | boolean | yes |  |
+| `identify` | boolean | yes |  |
+| `modalities` | array of string | yes |  |
+| `identifyModalities` | array of string | yes |  |
+| `requireLiveness` | boolean | yes |  |
+| `identifyMargin` | number | yes |  |
+
+### BiometricLoginView
+
+<a id="schema-biometricloginviewcontracts"></a>
+
+C# type `BiometricLoginViewContracts`.
+
+Biometric sign-in offered on the login page: the modalities (slugs) usable as a first factor, whether a user can be found by biometrics alone (`Identify`, with `IdentifyModalities`), and whether a login is needed (1:1).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `modalities` | array of string | yes |  |
+| `verify` | boolean | yes |  |
+| `identify` | boolean | yes |  |
+| `identifyModalities` | array of string | yes |  |
+
 ### CeremonyOptionsResponse
 
 <a id="schema-ceremonyoptionsresponsecontracts"></a>
@@ -663,6 +713,7 @@ C# type `LoginMethodsViewContracts`.
 | `ldap` | boolean | yes |  |
 | `kerberos` | boolean | yes | Windows integrated sign-in (SPNEGO) is configured for this tenant. |
 | `providers` | array of [LoginProviderView](#schema-loginproviderviewcontracts) | yes |  |
+| `biometric` | [BiometricLoginView](#schema-biometricloginviewcontracts), nullable | no |  |
 
 ### LoginProviderView
 

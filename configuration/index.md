@@ -16,8 +16,8 @@ This tab lists the value every setting has when you do not set it, and where tha
 
 | Page | What it lists |
 |---|---|
-| [Server settings](server.md) | Every key of the .NET services (125 keys): its default in code, in `appsettings.json` and `appsettings.Development.json`, and the value the container deployments set. Also the keys the code reads directly and the Aspire AppHost settings. |
-| [Fixed in code](fixed-in-code.md) | 75 lifetimes, intervals and limits compiled into the .NET services. No setting changes them. |
+| [Server settings](server.md) | Every key of the .NET services (144 keys): its default in code, in `appsettings.json` and `appsettings.Development.json`, and the value the container deployments set. Also the keys the code reads directly and the Aspire AppHost settings. |
+| [Fixed in code](fixed-in-code.md) | 97 lifetimes, intervals and limits compiled into the .NET services. No setting changes them. |
 | [Web console](web-console.md) | The Angular console: environment files, build configurations, dev server, proxy, npm scripts, server links and 11 values fixed in its code. |
 | [Kubernetes](kubernetes.md) | Every Helm chart value with its default, the secrets and settings each service receives, and the defaults of the Kustomize base. |
 
@@ -28,8 +28,8 @@ The services use the standard ASP.NET Core configuration providers. A later laye
 | Order | Layer | Notes |
 |---|---|---|
 | 1 | Default in code | The property initializer of the `*Options` class (`public int Port { get; set; } = 389;`), or the fallback where the code reads a key directly. A property without an initializer is empty (`null`, `0` or `false`). |
-| 2 | `appsettings.json` | Next to the service's `Program.cs`. Shipped in the container image, so it applies in every environment. Present in: all authorization services, apphost. |
-| 3 | `appsettings.{Environment}.json` | Only when `ASPNETCORE_ENVIRONMENT` matches; Nexid ships `appsettings.Development.json` for local runs. Present in: all authorization services. |
+| 2 | `appsettings.json` | Next to the service's `Program.cs`. Shipped in the container image, so it applies in every environment. Present in: all authorization services, apphost, bio.ear, bio.face, bio.fingerprint, bio.fingervein, bio.gait, bio.handgeometry, bio.iris, bio.palmprint, bio.palmvein, bio.retina. |
+| 3 | `appsettings.{Environment}.json` | Only when `ASPNETCORE_ENVIRONMENT` matches; Nexid ships `appsettings.Development.json` for local runs. Present in: all authorization services, bio.ear, bio.face, bio.fingerprint, bio.fingervein, bio.gait, bio.handgeometry, bio.iris, bio.palmprint, bio.palmvein, bio.retina. |
 | 4 | User secrets | Development only (`dotnet user-secrets`). |
 | 5 | Environment variables | `:` becomes `__` (`Cache__Kind`). Set by `launchSettings.json` (`dotnet run`), the Aspire AppHost, `docker-compose.yml`, `deploy/docker-stack.yml` and the Kubernetes ConfigMaps and secrets. The Swarm entrypoint also turns `*_FILE` secrets into variables. |
 | 6 | Command line | `--Cache:Kind=Redis`. |

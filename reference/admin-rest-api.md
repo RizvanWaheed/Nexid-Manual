@@ -18,7 +18,7 @@ The tenant is always taken from the session, never from the request. A tenant ad
 return `{ items, total, page, pageSize }`. Errors use RFC 7807 problem details (`400` validation, `403` forbidden, `404` not found, `409` conflict).
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 130 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 138 endpoints.
 
 ## Overview
 
@@ -36,6 +36,7 @@ return `{ items, total, page, pageSize }`. Errors use RFC 7807 problem details (
 | [Application protocol: SAML service provider](#resource-apps-appid-saml) | GET, POST, PUT | 3 |
 | [Application protocol: WS-Federation](#resource-apps-appid-wsfed) | GET, PUT | 2 |
 | [Audit log](#resource-audit) | GET | 4 |
+| [biometrics](#resource-biometrics) | DELETE, GET, PATCH, POST, PUT | 8 |
 | [Groups](#resource-groups) | DELETE, GET, POST, PUT | 9 |
 | [Identity providers (social and OIDC)](#resource-identity-providers) | DELETE, GET, POST, PUT | 5 |
 | [Kerberos realms](#resource-kerberos) | DELETE, GET, POST, PUT | 4 |
@@ -976,6 +977,181 @@ GET /api/admin/audit/verify
 | Service | `audit` |
 
 **Response** `200`: [AuditVerificationResult](#schema-auditverificationresultservices)
+
+## biometrics
+
+<a id="resource-biometrics"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | [`/api/admin/biometrics/policy`](#GET--api-admin-biometrics-policy) | Get policy |
+| `PUT` | [`/api/admin/biometrics/policy`](#PUT--api-admin-biometrics-policy) | Update policy |
+| `GET` | [`/api/admin/biometrics/subjects`](#GET--api-admin-biometrics-subjects) | List subjects |
+| `POST` | [`/api/admin/biometrics/subjects`](#POST--api-admin-biometrics-subjects) | Create subject |
+| `GET` | [`/api/admin/biometrics/subjects/{id}`](#GET--api-admin-biometrics-subjects-id) | Get subject |
+| `PATCH` | [`/api/admin/biometrics/subjects/{id}`](#PATCH--api-admin-biometrics-subjects-id) | Update subject |
+| `DELETE` | [`/api/admin/biometrics/subjects/{id}`](#DELETE--api-admin-biometrics-subjects-id) | Delete subject |
+| `GET` | [`/api/admin/biometrics/subjects/{id}/templates`](#GET--api-admin-biometrics-subjects-id-templates) | Get templates of subject |
+
+### Get policy
+
+<a id="GET--api-admin-biometrics-policy"></a>
+
+```http
+GET /api/admin/biometrics/policy
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `auth.biometric` |
+
+**Response** `200`: [BiometricPolicy](#schema-biometricpolicyviewcontracts)
+
+### Update policy
+
+<a id="PUT--api-admin-biometrics-policy"></a>
+
+```http
+PUT /api/admin/biometrics/policy
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `auth.biometric` |
+
+**Request body** `application/json`: [BiometricPolicyInput](#schema-biometricpolicyinputcontracts)
+
+**Response** `200`: [BiometricPolicy](#schema-biometricpolicyviewcontracts)
+
+### List subjects
+
+<a id="GET--api-admin-biometrics-subjects"></a>
+
+```http
+GET /api/admin/biometrics/subjects
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `bio.subjects` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `search` | query | string, nullable | no |
+| `externalId` | query | string, nullable | no |
+| `linkedToUser` | query | boolean, nullable | no |
+| `skip` | query | integer, nullable | no |
+| `take` | query | integer, nullable | no |
+
+**Response** `200`: [SubjectPage](#schema-subjectpagecontracts)
+
+### Create subject
+
+<a id="POST--api-admin-biometrics-subjects"></a>
+
+```http
+POST /api/admin/biometrics/subjects
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `bio.subjects` |
+
+**Request body** `application/json`: [CreateSubjectRequest](#schema-createsubjectinputcontracts)
+
+**Response** `200`: [Subject](#schema-subjectviewcontracts)
+
+### Get subject
+
+<a id="GET--api-admin-biometrics-subjects-id"></a>
+
+```http
+GET /api/admin/biometrics/subjects/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `bio.subjects` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Response** `200`: [Subject](#schema-subjectviewcontracts)
+
+### Update subject
+
+<a id="PATCH--api-admin-biometrics-subjects-id"></a>
+
+```http
+PATCH /api/admin/biometrics/subjects/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `bio.subjects` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Request body** `application/json`: [UpdateSubjectRequest](#schema-updatesubjectinputcontracts)
+
+**Response** `200`: [Subject](#schema-subjectviewcontracts)
+
+### Delete subject
+
+<a id="DELETE--api-admin-biometrics-subjects-id"></a>
+
+```http
+DELETE /api/admin/biometrics/subjects/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `bio.subjects` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Response** `200`
+
+### Get templates of subject
+
+<a id="GET--api-admin-biometrics-subjects-id-templates"></a>
+
+```http
+GET /api/admin/biometrics/subjects/{id}/templates
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `bio.subjects` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Response** `200`: array of [ModalityTemplates](#schema-modalitytemplatescontracts)
 
 ## Groups
 
@@ -3334,6 +3510,46 @@ The organisation's access-control profile, owned by the authorization services (
 | `updatedAt` | string (date-time), nullable | no |  |
 | `warnings` | array of string | yes |  |
 
+### BiometricPolicyInput
+
+<a id="schema-biometricpolicyinputcontracts"></a>
+
+C# type `BiometricPolicyInputContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | yes |  |
+| `modalities` | array of string | yes |  |
+| `allowPrimary` | boolean | yes |  |
+| `allowMfa` | boolean | yes |  |
+| `allowIdentify` | boolean | yes |  |
+| `identifyModalities` | array of string | yes |  |
+| `identifyMargin` | number | yes |  |
+| `requireLiveness` | boolean | yes |  |
+| `allowSelfEnrollment` | boolean | yes |  |
+
+### BiometricPolicy
+
+<a id="schema-biometricpolicyviewcontracts"></a>
+
+C# type `BiometricPolicyViewContracts`.
+
+The tenant's biometric login policy (admin console), with the modalities this deployment runs.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | yes |  |
+| `modalities` | array of string | yes |  |
+| `allowPrimary` | boolean | yes |  |
+| `allowMfa` | boolean | yes |  |
+| `allowIdentify` | boolean | yes |  |
+| `identifyModalities` | array of string | yes |  |
+| `identifyMargin` | number | yes |  |
+| `requireLiveness` | boolean | yes |  |
+| `allowSelfEnrollment` | boolean | yes |  |
+| `deployedModalities` | array of string | yes |  |
+| `updatedAt` | string (date-time), nullable | no |  |
+
 ### BulkRevokeRequest
 
 <a id="schema-bulkrevokerequestcontracts"></a>
@@ -3535,6 +3751,20 @@ C# type `CreateOAuthClientInputContracts`.
 | `allowRefreshTokens` | boolean | yes |  |
 | `allowDeviceFlow` | boolean | yes |  |
 | `authorizationScopes` | array of string, nullable | no |  |
+
+### CreateSubjectRequest
+
+<a id="schema-createsubjectinputcontracts"></a>
+
+C# type `CreateSubjectInputContracts`.
+
+Body of POST subjects. `userId` (admin only) links the subject to a Nexid user for biometric sign-in.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `externalId` | string | yes |  |
+| `displayName` | string, nullable | no |  |
+| `userId` | string (uuid), nullable | no |  |
 
 ### DecisionInput
 
@@ -4037,7 +4267,7 @@ Languages a tenant offers on its sign-in pages, account console, admin console a
 
 C# type `LoginMethodsDomain`.
 
-Enumeration, serialised as a string: `None`, `Password`, `Passkey`, `Social`, `Ldap`, `Federation`, `Kerberos`, `All`.
+Enumeration, serialised as a string: `None`, `Password`, `Passkey`, `Social`, `Ldap`, `Federation`, `Kerberos`, `Biometric`, `All`.
 
 ### MembersInput
 
@@ -4070,6 +4300,21 @@ Either inline metadata XML or an HTTPS URL to fetch it from.
 C# type `MfaPolicyModeDomain`.
 
 Enumeration, serialised as a string: `Optional`, `Required`, `RequiredForGroups`.
+
+### ModalityTemplates
+
+<a id="schema-modalitytemplatescontracts"></a>
+
+C# type `ModalityTemplatesContracts`.
+
+One modality's templates of a subject, for the admin console (metadata only).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `modality` | string | yes |  |
+| `service` | string | yes |  |
+| `available` | boolean | yes |  |
+| `templates` | any JSON, nullable | no |  |
 
 ### NameIdFormat
 
@@ -4607,6 +4852,37 @@ C# type `SigningSecretResponseContracts`.
 |---|---|---|---|
 | `signingSecret` | string | yes |  |
 
+### SubjectPage
+
+<a id="schema-subjectpagecontracts"></a>
+
+C# type `SubjectPageContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `items` | array of [Subject](#schema-subjectviewcontracts) | yes |  |
+| `total` | integer | yes |  |
+| `skip` | integer | yes |  |
+| `take` | integer | yes |  |
+
+### Subject
+
+<a id="schema-subjectviewcontracts"></a>
+
+C# type `SubjectViewContracts`.
+
+A biometric subject as returned by every surface.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+| `externalId` | string | yes |  |
+| `displayName` | string, nullable | no |  |
+| `userId` | string (uuid), nullable | no |  |
+| `status` | string | yes |  |
+| `createdAt` | string (date-time) | yes |  |
+| `updatedAt` | string (date-time) | yes |  |
+
 ### SubscriptionPlan
 
 <a id="schema-subscriptionplandomain"></a>
@@ -4688,6 +4964,19 @@ C# type `TenantViewContracts`.
 | `registration` | [RegistrationPolicy](#schema-registrationpolicydomain) | yes |  |
 | `license` | [LicenseUsage](#schema-licenseusageservices) | yes |  |
 | `localization` | [LocalizationPolicy](#schema-localizationpolicydomain) | yes |  |
+
+### UpdateSubjectRequest
+
+<a id="schema-updatesubjectinputcontracts"></a>
+
+C# type `UpdateSubjectInputContracts`.
+
+Body of PATCH subjects/{id}: any of display name and status (`Active` or `Suspended`).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `displayName` | string, nullable | no |  |
+| `status` | string, nullable | no |  |
 
 ### UserBriefDto
 

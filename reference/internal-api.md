@@ -11,13 +11,14 @@ public API, blocked at NGINX (`location ^~ /internal/ { return 404; }`) and reac
 They are documented for developers working on Nexid itself and are not a stable contract.
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 61 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 63 endpoints.
 
 ## Overview
 
 | Resource | Methods | Endpoints |
 |---|---|---|
 | [applications](#resource-applications) | GET, POST | 6 |
+| [biometrics](#resource-biometrics) | GET, POST | 2 |
 | [catalog](#resource-catalog) | GET | 1 |
 | [credentials](#resource-credentials) | POST | 1 |
 | [directory-sync](#resource-directory-sync) | POST | 1 |
@@ -170,6 +171,57 @@ POST /internal/applications/{id}/protocol-key
 **Request body** `application/json`: [SetProtocolKeyRequest](#schema-setprotocolkeyrequestcontracts)
 
 **Response** `204`
+
+## biometrics
+
+<a id="resource-biometrics"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `POST` | [`/internal/biometrics/subjects/users/{userId}`](#POST--internal-biometrics-subjects-users-userid) | Post user |
+| `GET` | [`/internal/biometrics/subjects/{id}`](#GET--internal-biometrics-subjects-id) | Get subject |
+
+### Post user
+
+<a id="POST--internal-biometrics-subjects-users-userid"></a>
+
+```http
+POST /internal/biometrics/subjects/users/{userId}
+```
+
+|  |  |
+|---|---|
+| Authorization | service token (`nexid:{service}`) |
+| Service | `bio.subjects` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `userId` | path | string (uuid) | yes |
+
+**Response** `200`: [Subject](#schema-subjectviewcontracts)
+
+### Get subject
+
+<a id="GET--internal-biometrics-subjects-id"></a>
+
+```http
+GET /internal/biometrics/subjects/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | service token (`nexid:{service}`) |
+| Service | `bio.subjects` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Response** `200`: [Subject](#schema-subjectviewcontracts)
 
 ## catalog
 
@@ -455,9 +507,9 @@ GET /internal/login-options
 |  |  |
 |---|---|
 | Authorization | service token (`nexid:{service}`) |
-| Service | `kerberos` |
+| Service | `auth.biometric` |
 
-**Response** `200`: [KerberosLoginOptions](#schema-kerberosloginoptionscontracts)
+**Response** `200`: [BiometricLoginOptions](#schema-biometricloginoptionscontracts)
 
 ## oauth
 
@@ -1494,6 +1546,25 @@ C# type `AuditCountsDtoContracts`.
 | `failedWebhookDeliveries` | integer | yes |  |
 | `failedLogins24h` | integer | yes |  |
 
+### BiometricLoginOptions
+
+<a id="schema-biometricloginoptionscontracts"></a>
+
+C# type `BiometricLoginOptionsContracts`.
+
+Biometric sign-in offered on the login page (`/api/auth/biometric/options`) and enforced by each modality service's own sign-in endpoints, which read it from `/internal/login-options`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | yes |  |
+| `verify` | boolean | yes |  |
+| `mfa` | boolean | yes |  |
+| `identify` | boolean | yes |  |
+| `modalities` | array of string | yes |  |
+| `identifyModalities` | array of string | yes |  |
+| `requireLiveness` | boolean | yes |  |
+| `identifyMargin` | number | yes |  |
+
 ### BoolDto
 
 <a id="schema-booldtocontracts"></a>
@@ -1754,18 +1825,6 @@ C# type `IdentitySourceDomain`.
 
 Enumeration, serialised as a string: `Local`, `Ldap`, `External`, `Scim`.
 
-### KerberosLoginOptions
-
-<a id="schema-kerberosloginoptionscontracts"></a>
-
-C# type `KerberosLoginOptionsContracts`.
-
-Consumed by the Tenant service's auth context (login page button).
-
-| Property | Type | Required | Description |
-|---|---|---|---|
-| `enabled` | boolean | yes |  |
-
 ### LdapAuthenticateRequest
 
 <a id="schema-ldapauthenticaterequestcontracts"></a>
@@ -1783,7 +1842,7 @@ C# type `LdapAuthenticateRequestContracts`.
 
 C# type `LoginMethodsDomain`.
 
-Enumeration, serialised as a string: `None`, `Password`, `Passkey`, `Social`, `Ldap`, `Federation`, `Kerberos`, `All`.
+Enumeration, serialised as a string: `None`, `Password`, `Passkey`, `Social`, `Ldap`, `Federation`, `Kerberos`, `Biometric`, `All`.
 
 ### MfaPolicyMode
 
@@ -2080,6 +2139,24 @@ Links an application to its protocol registration (client_id, SAML entity id, WS
 |---|---|---|---|
 | `protocol` | [AppProtocol](#schema-appprotocoldomain) (enum) | yes |  |
 | `protocolKey` | string | yes |  |
+
+### Subject
+
+<a id="schema-subjectviewcontracts"></a>
+
+C# type `SubjectViewContracts`.
+
+A biometric subject as returned by every surface.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+| `externalId` | string | yes |  |
+| `displayName` | string, nullable | no |  |
+| `userId` | string (uuid), nullable | no |  |
+| `status` | string | yes |  |
+| `createdAt` | string (date-time) | yes |  |
+| `updatedAt` | string (date-time) | yes |  |
 
 ### TenantChildDto
 
