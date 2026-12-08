@@ -1040,7 +1040,8 @@ def config_rows(section: str, td) -> list[dict]:
             if not dv and bare(ft) in ("int", "long") and not ft.endswith("?"):
                 dv = "0"
             fd = fd or CONFIG_DOCS.get(key, "")
-            ty = json_type(ft).replace(", nullable", " (optional)")
+            # The configuration page has no schema section: name the type without linking to it.
+            ty = re.sub(r"\[([^\]]+)\]\(#schema-[^)]+\)", r"\1", json_type(ft)).replace(", nullable", " (optional)")
             if et is not None and et.kind == "enum":
                 ty = "one of " + ", ".join(f"`{v}`" for v in et.values)   # no schema section on this page
             elif et is not None:

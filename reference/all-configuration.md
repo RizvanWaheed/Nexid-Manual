@@ -187,6 +187,43 @@ Read by: `all services`. Defined in `src/SideCar/Authentication/Nexid.Auth.Infra
 | `Nexid:Authorization:SigningKey` | — | string (optional) | The authorization services' internal signing key (the same value as their `Authz:Internal:SigningKey`, which is also read when this is empty). Outside Development, without a key the bridge is off (identity-only deployments). |
 | `Nexid:Authorization:TimeoutMilliseconds` | `1500` | integer | Budget for the call while a token is being issued (default 1500 ms); on timeout the token is issued without entitlements. |
 
+## Nexid:Biometrics:Api
+
+`Nexid:Biometrics:Api`: validation of Nexid access tokens presented to `/v1/biometrics/*`.
+
+Read by: `all services`. Defined in `src/SideCar/Biometrics/Nexid.Bio.Web/Security/BiometricApiOptionsSecurity.cs`.
+
+| Key | Default | Type | Description |
+|---|---|---|---|
+| `Nexid:Biometrics:Api:Authority` | — | string (optional) | Nexid issuer (the public origin), e.g. `https://id.example.com`; defaults to `Nexid:PublicOrigin`. |
+| `Nexid:Biometrics:Api:Audience` | `BiometricScopesSecurity.Resource` | string |  |
+| `Nexid:Biometrics:Api:BackchannelAddress` | — | string (optional) | Where to fetch discovery and keys inside the cluster when the public authority is not reachable (e.g. `http://gateway:8080`). |
+| `Nexid:Biometrics:Api:RequireHttpsMetadata` | `true` | boolean |  |
+
+## Nexid:Biometrics:Policy
+
+Capture and matching policy of a modality service (`Nexid:Biometrics:Policy`).
+
+Read by: `all services`. Defined in `src/SideCar/Biometrics/Nexid.Bio.Application/Options/ModalityPolicyOptions.cs`.
+
+| Key | Default | Type | Description |
+|---|---|---|---|
+| `Nexid:Biometrics:Policy:Enabled` | `true` | boolean |  |
+| `Nexid:Biometrics:Policy:MaxTemplatesPerPosition` | `3` | integer |  |
+| `Nexid:Biometrics:Policy:MaxIdentificationCandidates` | `10` | integer |  |
+| `Nexid:Biometrics:Policy:PreventDuplicateEnrollment` | `true` | boolean |  |
+| `Nexid:Biometrics:Policy:MaxFailedVerifications` | `5` | integer |  |
+| `Nexid:Biometrics:Policy:LockoutWindow` | `TimeSpan.FromMinutes(15)` | string (duration) |  |
+| `Nexid:Biometrics:Policy:MinQuality` | `45` | number |  |
+| `Nexid:Biometrics:Policy:MinWidth` | `200` | integer |  |
+| `Nexid:Biometrics:Policy:MinHeight` | `200` | integer |  |
+| `Nexid:Biometrics:Policy:RequireLivenessForEnrollment` | `false` | boolean |  |
+| `Nexid:Biometrics:Policy:RequireLivenessForMatching` | `false` | boolean |  |
+| `Nexid:Biometrics:Policy:MinLiveness` | `0.80` | number |  |
+| `Nexid:Biometrics:Policy:ThresholdOverride` | — | number (optional) |  |
+| `Nexid:Biometrics:Policy:AllowedEnrollmentSources` | — | array of CaptureSource (enum) (optional) |  |
+| `Nexid:Biometrics:Policy:AllowedMatchSources` | — | array of CaptureSource (enum) (optional) |  |
+
 ## Nexid:Bootstrap
 
 First tenant created on an empty installation when an admin password is configured (Nexid:Bootstrap).

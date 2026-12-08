@@ -83,7 +83,7 @@ Project `nexid-web`, builder `@angular/build:application`. Default configuration
 | `npm start` | `ng serve --proxy-config proxy.conf.json` |
 | `npm run build` | `ng build` |
 | `npm run build:api` | `ng build --output-path ../src/Gateway/Nexid.Gateway/wwwroot --delete-output-path` |
-| `npm test` | `ng test` |
+| `npm test` | `ng test --watch=false` |
 | `npm run format` | `prettier --write "src/**/*.{ts,html,scss}"` |
 | `npm run format:check` | `prettier --check "src/**/*.{ts,html,scss}"` |
 
@@ -102,6 +102,8 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.serverPathPrefixes` | `/api/, /connect/, /saml/, /wsfed/` | Path prefixes of server routes (not SPA routes): a return URL starting with one needs a full navigation. |
 | `API.account.me` | `{apiBaseUrl}/api/account/me` |  |
 | `API.account.accessRequests` | `{apiBaseUrl}/api/account/access-requests` |  |
+| `API.account.biometrics` | `{apiBaseUrl}/api/account/biometrics` |  |
+| `API.account.biometric` | `{apiBaseUrl}/api/account/biometrics/{modality}` | Enroll (POST multipart) or remove (DELETE) one modality. |
 | `API.account.accessRequestCancel` | `{apiBaseUrl}/api/account/access-requests/{id}/cancel` |  |
 | `API.account.approvals` | `{apiBaseUrl}/api/account/approvals` |  |
 | `API.account.approval` | `{apiBaseUrl}/api/account/approvals/{id}` |  |
@@ -142,6 +144,11 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.admin.auditEventTypes` | `{apiBaseUrl}/api/admin/audit/event-types` |  |
 | `API.admin.auditVerify` | `{apiBaseUrl}/api/admin/audit/verify` |  |
 | `API.admin.auditExport` | `{apiBaseUrl}/api/admin/audit/export` |  |
+| `API.admin.biometricPolicy` | `{apiBaseUrl}/api/admin/biometrics/policy` |  |
+| `API.admin.biometricSubjects` | `{apiBaseUrl}/api/admin/biometrics/subjects` |  |
+| `API.admin.biometricSubject` | `{apiBaseUrl}/api/admin/biometrics/subjects/{id}` |  |
+| `API.admin.biometricSubjectTemplates` | `{apiBaseUrl}/api/admin/biometrics/subjects/{id}/templates` |  |
+| `API.admin.biometricModality` | `{apiBaseUrl}/api/admin/biometrics/{modality}{subPath}` | A modality service: `subPath` such as `/capabilities`, `/stats`, `/keys/rewrap`, `/identifications`, |
 | `API.admin.groups` | `{apiBaseUrl}/api/admin/groups` |  |
 | `API.admin.group` | `{apiBaseUrl}/api/admin/groups/{id}` |  |
 | `API.admin.groupMembers` | `{apiBaseUrl}/api/admin/groups/{id}/members` |  |
@@ -202,6 +209,10 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.auth.passkeyMfaOptions` | `{apiBaseUrl}/api/auth/passkey/mfa/options` |  |
 | `API.auth.passkeyMfaVerify` | `{apiBaseUrl}/api/auth/passkey/mfa/verify` |  |
 | `API.auth.totpVerify` | `{apiBaseUrl}/api/auth/totp/verify` |  |
+| `API.auth.biometricOptions` | `{apiBaseUrl}/api/auth/biometric/options` |  |
+| `API.auth.biometricSignIn` | `{apiBaseUrl}/api/auth/biometric/{modality}/sign-in` | Multipart: login + images. |
+| `API.auth.biometricMfa` | `{apiBaseUrl}/api/auth/biometric/{modality}/mfa` | Multipart: pendingToken + images. |
+| `API.auth.biometricIdentify` | `{apiBaseUrl}/api/auth/biometric/{modality}/identify` | Multipart: images only (identify-only sign-in). |
 | `API.auth.totpRecovery` | `{apiBaseUrl}/api/auth/totp/recovery` |  |
 | `API.session.establish` | `{apiBaseUrl}/api/session/establish` |  |
 | `API.session.pending` | `{apiBaseUrl}/api/session/pending` |  |
@@ -232,7 +243,7 @@ Values compiled into the console that no environment setting changes.
 |---|---|---|---|
 | `DEFAULT_LOCALE` | `en` | Language used when neither the request, the saved choice nor the browser names an offered one. | `web/src/app/core/i18n/default-locale.ts` |
 | `STORAGE_KEY` | `nx.locale` | localStorage key of the language chosen on this device. | `web/src/app/core/i18n/storage-key.ts` |
-| `ALL_LOGIN_METHODS` | `63` | Bit mask of every sign-in method an application can allow (the default of a new application). | `web/src/app/core/models/all-login-methods.ts` |
+| `ALL_LOGIN_METHODS` | `127` | Bit mask of every sign-in method an application can allow (the default of a new application). | `web/src/app/core/models/all-login-methods.ts` |
 | `PENDING_KEY` | `nexid.pending` | sessionStorage key of the pending (MFA) sign-in token. | `web/src/app/core/signin.ts` |
 | `REMEMBER_KEY` | `nexid.remember` | sessionStorage key of the "keep me signed in" choice, kept until the sign-in completes. | `web/src/app/core/signin.ts` |
 | page size | 50 | Rows requested per page | `web/src/app/features/admin/audit-page/audit-page.ts` |

@@ -62,6 +62,7 @@ digraph service_dependencies {
   "authz-rbac" -> "authz-decision" [color="#2E7D32" penwidth=1.6 tooltip="authz-rbac → authz-decision: access profile"];
   "authz-rbac" -> "authz-groups" [color="#2E7D32" penwidth=1.0 tooltip="authz-rbac → authz-groups: group facts"];
   "authz-rebac" -> "authz-decision" [color="#2E7D32" penwidth=1.6 tooltip="authz-rebac → authz-decision: access profile"];
+  "bio.subjects" -> "directory" [color="#0066CC" penwidth=1.6 tooltip="bio.subjects → directory: Directory"];
   "directory" -> "password" [color="#00838F" penwidth=1.6 tooltip="directory → password: Password"];
   "directory" -> "tenant" [color="#0066CC" penwidth=1.0 tooltip="directory → tenant: Tenant"];
   "federation" -> "directory" [color="#0066CC" penwidth=1.6 tooltip="federation → directory: Directory"];

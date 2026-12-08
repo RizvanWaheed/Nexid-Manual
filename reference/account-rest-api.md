@@ -11,7 +11,7 @@ The Account REST API backs the account console: profile, credentials, sessions, 
 **Base URL** `https://{host}/api/account`. **Authentication** the user's session cookie. Every call acts on the caller only.
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 31 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 34 endpoints.
 
 ## Overview
 
@@ -19,6 +19,7 @@ The Account REST API backs the account console: profile, credentials, sessions, 
 |---|---|---|
 | [Access requests](#resource-access-requests) | GET, POST | 3 |
 | [approvals](#resource-approvals) | GET, POST | 2 |
+| [biometrics](#resource-biometrics) | DELETE, GET, POST | 3 |
 | [catalog](#resource-catalog) | GET | 1 |
 | [entitlements](#resource-entitlements) | GET | 1 |
 | [Linked sign-in providers](#resource-external-logins) | DELETE, GET | 2 |
@@ -137,6 +138,73 @@ POST /api/account/approvals/{id}
 | `id` | path | string (uuid) | yes |
 
 **Request body** `application/json`: [DecisionInput](#schema-decisioninputcontracts)
+
+**Response** `204`
+
+## biometrics
+
+<a id="resource-biometrics"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | [`/api/account/biometrics`](#GET--api-account-biometrics) | List biometrics |
+| `POST` | [`/api/account/biometrics/{modality}`](#POST--api-account-biometrics-modality) | Post biometric |
+| `DELETE` | [`/api/account/biometrics/{modality}`](#DELETE--api-account-biometrics-modality) | Delete biometric |
+
+### List biometrics
+
+<a id="GET--api-account-biometrics"></a>
+
+```http
+GET /api/account/biometrics
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.biometric` |
+
+**Response** `200`: [AccountBiometrics](#schema-accountbiometricsviewcontracts)
+
+### Post biometric
+
+<a id="POST--api-account-biometrics-modality"></a>
+
+```http
+POST /api/account/biometrics/{modality}
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.biometric` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `modality` | path | string | yes |
+
+**Response** `200`
+
+### Delete biometric
+
+<a id="DELETE--api-account-biometrics-modality"></a>
+
+```http
+DELETE /api/account/biometrics/{modality}
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.biometric` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `modality` | path | string | yes |
 
 **Response** `204`
 
@@ -692,6 +760,37 @@ C# type `AccessRequestInputContracts`.
 C# type `AccessRequestStatusDomain`.
 
 Enumeration, serialised as a string: `Pending`, `Approved`, `Rejected`, `Cancelled`, `Expired`.
+
+### AccountBiometric
+
+<a id="schema-accountbiometriccontracts"></a>
+
+C# type `AccountBiometricContracts`.
+
+One modality on the account page: whether the user enrolled it and whether it can be used.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `modality` | string | yes |  |
+| `available` | boolean | yes |  |
+| `enrolled` | boolean | yes |  |
+| `enrolledAt` | string (date-time), nullable | no |  |
+| `lastUsedAt` | string (date-time), nullable | no |  |
+| `templates` | integer | yes |  |
+
+### AccountBiometrics
+
+<a id="schema-accountbiometricsviewcontracts"></a>
+
+C# type `AccountBiometricsViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | yes |  |
+| `selfEnrollment` | boolean | yes |  |
+| `usableForSignIn` | boolean | yes |  |
+| `usableForMfa` | boolean | yes |  |
+| `modalities` | array of [AccountBiometric](#schema-accountbiometriccontracts) | yes |  |
 
 ### AdminRole
 

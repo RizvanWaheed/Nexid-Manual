@@ -21,14 +21,20 @@ These values are constants in the source code. They are not configuration: chang
 | [Nexid.Authz.Expressions (authorization services)](#nexidauthzexpressions-authorization-services) | 4 |
 | [Nexid.Authz.Infrastructure (authorization services)](#nexidauthzinfrastructure-authorization-services) | 2 |
 | [Nexid.Authz.SharedKernel (authorization services)](#nexidauthzsharedkernel-authorization-services) | 2 |
+| [Nexid.Bio.Infrastructure](#nexidbioinfrastructure) | 6 |
+| [Nexid.Bio.Modality](#nexidbiomodality) | 3 |
+| [Nexid.Bio.SharedKernel](#nexidbiosharedkernel) | 5 |
 | [Nexid.Common.Application (all services)](#nexidcommonapplication-all-services) | 1 |
 | [Nexid.Common.Caching (all services)](#nexidcommoncaching-all-services) | 2 |
 | [Nexid.Common.Infrastructure (all services)](#nexidcommoninfrastructure-all-services) | 1 |
 | [audit](#audit) | 4 |
+| [auth.biometric](#authbiometric) | 5 |
 | [authz-abac](#authz-abac) | 1 |
 | [authz-decision](#authz-decision) | 8 |
 | [authz-groups](#authz-groups) | 1 |
 | [authz-rebac](#authz-rebac) | 7 |
+| [bio.face](#bioface) | 1 |
+| [bio.subjects](#biosubjects) | 2 |
 | [directory](#directory) | 2 |
 | [gateway](#gateway) | 2 |
 | [ldap](#ldap) | 1 |
@@ -48,12 +54,12 @@ In `src/Services/Protocol.Shared/Nexid.Protocols.OpenIddict`.
 
 | Constant | Value | Meaning | File |
 |---|---|---|---|
-| `SetAccessTokenLifetime` | 15 min | Lifetime of OAuth / OIDC access tokens. Clients renew them with the refresh token. | `OpenIddictServerSetup.cs:48` |
-| `SetAuthorizationCodeLifetime` | 2 min | Lifetime of an OAuth authorization code (between the redirect and the token request). | `OpenIddictServerSetup.cs:47` |
-| `SetDeviceCodeLifetime` | 10 min | Lifetime of a device code (RFC 8628). | `OpenIddictServerSetup.cs:51` |
-| `SetIdentityTokenLifetime` | 15 min | Lifetime of OIDC ID tokens. | `OpenIddictServerSetup.cs:49` |
-| `SetRefreshTokenLifetime` | 14 days | Lifetime of a refresh token. Each refresh returns a new one, which gets a new lifetime. A refresh is also refused once the user's Nexid session has ended. | `OpenIddictServerSetup.cs:50` |
-| `SetUserCodeLifetime` | 10 min | Lifetime of the user code shown by a device. | `OpenIddictServerSetup.cs:52` |
+| `SetAccessTokenLifetime` | 15 min | Lifetime of OAuth / OIDC access tokens. Clients renew them with the refresh token. | `OpenIddictServerSetup.cs:49` |
+| `SetAuthorizationCodeLifetime` | 2 min | Lifetime of an OAuth authorization code (between the redirect and the token request). | `OpenIddictServerSetup.cs:48` |
+| `SetDeviceCodeLifetime` | 10 min | Lifetime of a device code (RFC 8628). | `OpenIddictServerSetup.cs:52` |
+| `SetIdentityTokenLifetime` | 15 min | Lifetime of OIDC ID tokens. | `OpenIddictServerSetup.cs:50` |
+| `SetRefreshTokenLifetime` | 14 days | Lifetime of a refresh token. Each refresh returns a new one, which gets a new lifetime. A refresh is also refused once the user's Nexid session has ended. | `OpenIddictServerSetup.cs:51` |
+| `SetUserCodeLifetime` | 10 min | Lifetime of the user code shown by a device. | `OpenIddictServerSetup.cs:53` |
 
 ## Nexid.Auth.Application (identity services)
 
@@ -115,6 +121,41 @@ In `src/SideCar/Authorization/Nexid.Authz.SharedKernel`.
 | `Identifiers.MaxIdLength` | 256 | Longest subject or resource id. | `SubjectKey.cs:41` |
 | `Identifiers.MaxTypeLength` | 64 | Longest subject or resource type name. | `SubjectKey.cs:40` |
 
+## Nexid.Bio.Infrastructure
+
+In `src/SideCar/Biometrics/Nexid.Bio.Infrastructure/Embeddings`, `src/SideCar/Biometrics/Nexid.Bio.Infrastructure/Imaging`, `src/SideCar/Biometrics/Nexid.Bio.Infrastructure/Security`, `src/SideCar/Biometrics/Nexid.Bio.Infrastructure/Workers`.
+
+| Constant | Value | Meaning | File |
+|---|---|---|---|
+| `AesGcmTemplateProtectorSecurity.NonceSize` | 12 |  | `AesGcmTemplateProtectorSecurity.cs:19` |
+| `AesGcmTemplateProtectorSecurity.TagSize` | 16 |  | `AesGcmTemplateProtectorSecurity.cs:20` |
+| `EmbeddingCodecEmbeddings.HeaderSize` | 8 |  | `EmbeddingCodecEmbeddings.cs:9` |
+| `ImageQualityAssessorImaging.AnalysisMaxSide` | 640 |  | `ImageQualityAssessorImaging.cs:15` |
+| `TemplateRewrapWorker.BatchSize` | 500 |  | `TemplateRewrapWorker.cs:25` |
+| `TemplateRewrapWorker.LeaseTtl` | 5 min |  | `TemplateRewrapWorker.cs:26` |
+
+## Nexid.Bio.Modality
+
+In `src/SideCar/Biometrics/Nexid.Bio.Modality/Hosting`.
+
+| Constant | Value | Meaning | File |
+|---|---|---|---|
+| `ApiLimitsHosting.MaxFileBytes` | `10L * 1024 * 1024` |  | `ApiLimitsHosting.cs:7` |
+| `ApiLimitsHosting.MaxFiles` | 32 |  | `ApiLimitsHosting.cs:6` |
+| `ApiLimitsHosting.MaxRequestBytes` | `MaxFiles * MaxFileBytes + 1024 * 1024` |  | `ApiLimitsHosting.cs:8` |
+
+## Nexid.Bio.SharedKernel
+
+In `src/SideCar/Biometrics/Nexid.Bio.SharedKernel`.
+
+| Constant | Value | Meaning | File |
+|---|---|---|---|
+| `BiometricOperation.ActorMaxLength` | 200 |  | `BiometricOperation.cs:12` |
+| `BiometricOperation.ReasonCodeMaxLength` | 100 |  | `BiometricOperation.cs:11` |
+| `BiometricTemplate.AlgorithmMaxLength` | 64 |  | `BiometricTemplate.cs:11` |
+| `BiometricTemplate.KeyIdMaxLength` | 64 |  | `BiometricTemplate.cs:12` |
+| `SubjectReplica.ExternalIdMaxLength` | 128 |  | `SubjectReplica.cs:11` |
+
 ## Nexid.Common.Application (all services)
 
 In `src/SideCar/Common/Nexid.Common.Application/Cqrs`.
@@ -150,6 +191,18 @@ In `src/Services/Audit/Nexid.Audit.Application/Services`, `src/Services/Audit/Ne
 | `WebhookDispatcherWorkers.BatchSize` | 50 | Webhook deliveries claimed per pass. | `WebhookDispatcherWorkers.cs:27` |
 | `WebhookDispatcherWorkers.ClaimLease` | 2 min | How long a replica owns the deliveries it claimed. | `WebhookDispatcherWorkers.cs:29` |
 | `WebhookDispatcherWorkers.MaxAttempts` | 12 | Delivery attempts before a webhook delivery is marked failed. | `WebhookDispatcherWorkers.cs:26` |
+
+## auth.biometric
+
+In `src/Services/Auth.Biometric/Nexid.Auth.Biometric.Api`, `src/Services/Auth.Biometric/Nexid.Auth.Biometric.Domain`.
+
+| Constant | Value | Meaning | File |
+|---|---|---|---|
+| `BiometricFormReader.MaxFileBytes` | `10L * 1024 * 1024` |  | `BiometricFormReader.cs:12` |
+| `BiometricFormReader.MaxFiles` | 32 |  | `BiometricFormReader.cs:11` |
+| `BiometricFormReader.MaxRequestBytes` | `MaxFiles * MaxFileBytes + 1024 * 1024` |  | `BiometricFormReader.cs:13` |
+| `BiometricLoginPolicy.MaxIdentifyMargin` | 0.5 |  | `BiometricLoginPolicy.cs:12` |
+| `BiometricLoginPolicy.MinIdentifyMargin` | 0.0 |  | `BiometricLoginPolicy.cs:11` |
 
 ## authz-abac
 
@@ -195,6 +248,23 @@ In `src/Services/Authz.Rebac/Nexid.Authz.Rebac.Application/Features/Tuples`, `sr
 | `SchemaParser.MaxTypes` | 500 | Most types in a ReBAC schema. | `SchemaParser.cs:29` |
 | `TupleKey.MaxIdLength` | 200 | Object and subject ids of tuples are limited to 200 characters (index size on every engine). | `RelationTuple.cs:70` |
 | `TupleSupportTuples.MaxWrites` | 1,000 | Most tuple writes and deletes in one request. | `TupleFeatures.cs:29` |
+
+## bio.face
+
+In `src/Services/Bio.Face/Nexid.Bio.Face.Infrastructure/Engine`.
+
+| Constant | Value | Meaning | File |
+|---|---|---|---|
+| `OnnxFaceEngine.AlignedSize` | 112 |  | `OnnxFaceEngine.cs:20` |
+
+## bio.subjects
+
+In `src/Services/Bio.Subjects/Nexid.Bio.Subjects.Domain`.
+
+| Constant | Value | Meaning | File |
+|---|---|---|---|
+| `BiometricSubject.DisplayNameMaxLength` | 200 |  | `BiometricSubject.cs:14` |
+| `BiometricSubject.ExternalIdMaxLength` | 128 |  | `BiometricSubject.cs:13` |
 
 ## directory
 
