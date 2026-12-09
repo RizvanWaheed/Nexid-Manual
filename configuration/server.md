@@ -16,7 +16,7 @@ For each key: the **default in code** (the `*Options` class), the value in **`ap
 
 ## Summary
 
-181 keys in 23 sections. *From code*: the default is the property initializer. *From appsettings*: `appsettings.json` sets it. *Not set*: empty unless you set it (optional, or required by the deployment).
+210 keys in 28 sections. *From code*: the default is the property initializer. *From appsettings*: `appsettings.json` sets it. *Not set*: empty unless you set it (optional, or required by the deployment).
 
 | Section | Read by | Keys | From code | From appsettings | Not set |
 |---|---|---|---|---|---|
@@ -36,8 +36,13 @@ For each key: the **default in code** (the `*Options` class), the value in **`ap
 | [Nexid:DomainRouting](#nexiddomainrouting) | tenant | 2 | 2 | 0 | 0 |
 | [Nexid:Internal](#nexidinternal) | all identity services | 2 | 1 | 0 | 1 |
 | [Nexid:LdapServer](#nexidldapserver) | ldapserver | 15 | 13 | 0 | 2 |
+| [Nexid:OAuth](#nexidoauth) | oauth | 1 | 0 | 0 | 1 |
+| [Nexid:OAuth:Ciba](#nexidoauthciba) | oauth | 6 | 6 | 0 | 0 |
+| [Nexid:OAuth:Registration](#nexidoauthregistration) | oauth | 8 | 7 | 0 | 1 |
+| [Nexid:OAuth:TokenExchange](#nexidoauthtokenexchange) | oauth | 3 | 3 | 0 | 0 |
 | [Nexid:Otp](#nexidotp) | auth.otp | 32 | 15 | 0 | 17 |
 | [Nexid:Radius](#nexidradius) | radius | 4 | 4 | 0 | 0 |
+| [Nexid:ResourceServer](#nexidresourceserver) | applications using the .NET SDK (Nexid.Authz.Client) | 11 | 5 | 0 | 6 |
 | [Nexid:Retention](#nexidretention) | audit | 3 | 3 | 0 | 0 |
 | [Nexid:Signing](#nexidsigning) | oidc, oauth | 4 | 0 | 0 | 4 |
 | [Nexid:Smtp](#nexidsmtp) | all identity services | 6 | 3 | 0 | 3 |
@@ -259,6 +264,52 @@ Read by: ldapserver. Defaults in `src/Services/Protocol.LdapServer/Nexid.Protoco
 | `Nexid:LdapServer:CacheSeconds` | `60` | — | — | — | `60` (code) |
 | `Nexid:LdapServer:MaxFailedBinds` | `5` | — | — | — | `5` (code) |
 
+### Nexid:OAuth
+
+Read by: oauth. Defaults in `src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Application/Options/ResourceCatalogOptions.cs`.
+
+| Key | Default in code | appsettings.json | appsettings.<wbr>Development.json | Deployments | Effective default |
+|---|---|---|---|---|---|
+| `Nexid:OAuth:Resources` | — | — | — | — | — |
+
+### Nexid:OAuth:Ciba
+
+Read by: oauth. Defaults in `src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Application/Options/CibaOptions.cs`.
+
+| Key | Default in code | appsettings.json | appsettings.<wbr>Development.json | Deployments | Effective default |
+|---|---|---|---|---|---|
+| `Nexid:OAuth:Ciba:Enabled` | `true` | — | — | — | `true` (code) |
+| `Nexid:OAuth:Ciba:MaxExpiry` | `TimeSpan.FromMinutes(10)` | — | — | — | `TimeSpan.FromMinutes(10)` (code) |
+| `Nexid:OAuth:Ciba:Interval` | `5` | — | — | — | `5` (code) |
+| `Nexid:OAuth:Ciba:MaxPendingPerUser` | `3` | — | — | — | `3` (code) |
+| `Nexid:OAuth:Ciba:NotificationTimeout` | `TimeSpan.FromSeconds(5)` | — | — | — | `TimeSpan.FromSeconds(5)` (code) |
+| `Nexid:OAuth:Ciba:AllowHttpLoopbackNotifications` | `false` | — | — | — | `false` (code) |
+
+### Nexid:OAuth:Registration
+
+Read by: oauth. Defaults in `src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Application/Options/ClientRegistrationOptions.cs`.
+
+| Key | Default in code | appsettings.json | appsettings.<wbr>Development.json | Deployments | Effective default |
+|---|---|---|---|---|---|
+| `Nexid:OAuth:Registration:Enabled` | `true` | — | — | — | `true` (code) |
+| `Nexid:OAuth:Registration:ClientMetadataDocuments` | `true` | — | — | — | `true` (code) |
+| `Nexid:OAuth:Registration:DefaultTenant` | — | — | — | — | — |
+| `Nexid:OAuth:Registration:MaxRegistrationsPerHour` | `20` | — | — | — | `20` (code) |
+| `Nexid:OAuth:Registration:MetadataDocumentTimeout` | `TimeSpan.FromSeconds(5)` | — | — | — | `TimeSpan.FromSeconds(5)` (code) |
+| `Nexid:OAuth:Registration:MetadataDocumentMaxBytes` | `5 * 1024` | — | — | — | `5 * 1024` (code) |
+| `Nexid:OAuth:Registration:MetadataDocumentRefresh` | `TimeSpan.FromHours(1)` | — | — | — | `TimeSpan.FromHours(1)` (code) |
+| `Nexid:OAuth:Registration:AllowPrivateNetworks` | `false` | — | — | — | `false` (code) |
+
+### Nexid:OAuth:TokenExchange
+
+Read by: oauth. Defaults in `src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Application/Options/TokenExchangeOptions.cs`.
+
+| Key | Default in code | appsettings.json | appsettings.<wbr>Development.json | Deployments | Effective default |
+|---|---|---|---|---|---|
+| `Nexid:OAuth:TokenExchange:Enabled` | `true` | — | — | — | `true` (code) |
+| `Nexid:OAuth:TokenExchange:MaxDelegationDepth` | `3` | — | — | — | `3` (code) |
+| `Nexid:OAuth:TokenExchange:MaxLifetime` | `TimeSpan.FromMinutes(15)` | — | — | — | `TimeSpan.FromMinutes(15)` (code) |
+
 ### Nexid:Otp
 
 Read by: auth.otp. Defaults in `src/Services/Auth.Otp/Nexid.Auth.Otp.Application/Options/OtpSettingsOptions.cs`.
@@ -308,6 +359,24 @@ Read by: radius. Defaults in `src/Services/Protocol.Radius/Nexid.Protocol.Radius
 | `Nexid:Radius:PublicHost` | `localhost` | — | — | Compose, Swarm | `localhost` (code) |
 | `Nexid:Radius:PublicPort` | `1812` | — | — | — | `1812` (code) |
 | `Nexid:Radius:MaxConcurrency` | `256` | — | — | — | `256` (code) |
+
+### Nexid:ResourceServer
+
+Read by: applications using the .NET SDK (Nexid.Authz.Client). Defaults in `src/Sdk/Nexid.AspNetCore.ResourceServer/NexidResourceServerOptions.cs`.
+
+| Key | Default in code | appsettings.json | appsettings.<wbr>Development.json | Deployments | Effective default |
+|---|---|---|---|---|---|
+| `Nexid:ResourceServer:Authority` | `""` | — | — | — | `""` (code) |
+| `Nexid:ResourceServer:Resource` | `""` | — | — | — | `""` (code) |
+| `Nexid:ResourceServer:Scopes` | — | — | — | — | — |
+| `Nexid:ResourceServer:ResourceName` | — | — | — | — | — |
+| `Nexid:ResourceServer:DocumentationUrl` | — | — | — | — | — |
+| `Nexid:ResourceServer:PolicyUrl` | — | — | — | — | — |
+| `Nexid:ResourceServer:TermsUrl` | — | — | — | — | — |
+| `Nexid:ResourceServer:Organisation` | — | — | — | — | — |
+| `Nexid:ResourceServer:MetadataCacheDuration` | `TimeSpan.FromMinutes(5)` | — | — | — | `TimeSpan.FromMinutes(5)` (code) |
+| `Nexid:ResourceServer:AccessTokensOnly` | `true` | — | — | — | `true` (code) |
+| `Nexid:ResourceServer:RequireHttpsMetadata` | `true` | — | — | — | `true` (code) |
 
 ### Nexid:Retention
 

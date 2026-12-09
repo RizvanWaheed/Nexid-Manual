@@ -82,6 +82,7 @@ digraph service_dependencies {
   "ldapserver" -> "totp" [color="#00838F" penwidth=1.0 tooltip="ldapserver → totp: Totp"];
   "oauth" -> "appregistry" [color="#0066CC" penwidth=1.6 tooltip="oauth → appregistry: AppRegistry"];
   "oauth" -> "authz-decision" [color="#2E7D32" penwidth=1.6 tooltip="oauth → authz-decision: authorization bridge"];
+  "oauth" -> "directory" [color="#0066CC" penwidth=1.6 tooltip="oauth → directory: Directory"];
   "oauth" -> "session" [color="#0066CC" penwidth=1.6 tooltip="oauth → session: Session"];
   "oidc" -> "appregistry" [color="#0066CC" penwidth=1.6 tooltip="oidc → appregistry: AppRegistry"];
   "oidc" -> "session" [color="#0066CC" penwidth=1.6 tooltip="oidc → session: Session"];

@@ -2,6 +2,8 @@
 title: Configuring TLS
 summary: Learn how to secure every listener with TLS.
 category: Server
+section: Setup
+order: 7
 ---
 
 # Configuring TLS

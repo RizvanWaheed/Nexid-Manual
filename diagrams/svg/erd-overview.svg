@@ -1,9 +1,9 @@
-<svg width="1383" height="651" style="max-width:100%;height:auto"
- viewBox="0.00 0.00 1037.00 488.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 470)">
+<svg width="1383" height="715" style="max-width:100%;height:auto"
+ viewBox="0.00 0.00 1037.00 536.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 518)">
 <title>erd_overview</title>
-<text text-anchor="start" x="418" y="-440.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Database: schemas and tables</text>
-<text text-anchor="start" x="8" y="-430.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">one database · one schema (PostgreSQL, SQL Server) or table prefix (Oracle, MySQL) per service · identity schemas also have data_protection_keys · authz_* schemas also have revisions and changes · generated from the DbContexts</text>
+<text text-anchor="start" x="418" y="-488.2" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="11.00" fill="#151515">Database: schemas and tables</text>
+<text text-anchor="start" x="8" y="-478.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#6a6e73">one database · one schema (PostgreSQL, SQL Server) or table prefix (Oracle, MySQL) per service · identity schemas also have data_protection_keys · authz_* schemas also have revisions and changes · generated from the DbContexts</text>
 <g id="node1" class="node">
 <title>s_appregistry</title>
 <path fill="#ffffff" stroke="transparent" d="M104,-32C104,-32 197,-32 197,-32 203,-32 209,-38 209,-44 209,-44 209,-56 209,-56 209,-62 203,-68 197,-68 197,-68 104,-68 104,-68 98,-68 92,-62 92,-56 92,-56 92,-44 92,-44 92,-38 98,-32 104,-32"/>
@@ -41,16 +41,16 @@
 </g>
 <g id="node4" class="node">
 <title>s_authz_decision</title>
-<path fill="#ffffff" stroke="transparent" d="M88,-340C88,-340 212,-340 212,-340 218,-340 224,-346 224,-352 224,-352 224,-412 224,-412 224,-418 218,-424 212,-424 212,-424 88,-424 88,-424 82,-424 76,-418 76,-412 76,-412 76,-352 76,-352 76,-346 82,-340 88,-340"/>
-<polygon fill="#eaf6ec" stroke="transparent" points="77,-405 77,-423 223,-423 223,-405 77,-405"/>
-<text text-anchor="start" x="80" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#1b4d1f">authz_decision</text>
-<text text-anchor="start" x="159" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
-<text text-anchor="start" x="163" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">authz&#45;decision</text>
-<text text-anchor="start" x="80" y="-394.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Bindings</text>
-<text text-anchor="start" x="80" y="-378.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Settings</text>
-<text text-anchor="start" x="80" y="-362.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Records</text>
-<text text-anchor="start" x="80" y="-346.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Profiles</text>
-<path fill="none" stroke="#2e7d32" d="M88,-340C88,-340 212,-340 212,-340 218,-340 224,-346 224,-352 224,-352 224,-412 224,-412 224,-418 218,-424 212,-424 212,-424 88,-424 88,-424 82,-424 76,-418 76,-412 76,-412 76,-352 76,-352 76,-346 82,-340 88,-340"/>
+<path fill="#ffffff" stroke="transparent" d="M88,-364C88,-364 212,-364 212,-364 218,-364 224,-370 224,-376 224,-376 224,-436 224,-436 224,-442 218,-448 212,-448 212,-448 88,-448 88,-448 82,-448 76,-442 76,-436 76,-436 76,-376 76,-376 76,-370 82,-364 88,-364"/>
+<polygon fill="#eaf6ec" stroke="transparent" points="77,-429 77,-447 223,-447 223,-429 77,-429"/>
+<text text-anchor="start" x="80" y="-436.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#1b4d1f">authz_decision</text>
+<text text-anchor="start" x="159" y="-436.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="163" y="-436.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">authz&#45;decision</text>
+<text text-anchor="start" x="80" y="-418.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Bindings</text>
+<text text-anchor="start" x="80" y="-402.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Settings</text>
+<text text-anchor="start" x="80" y="-386.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Records</text>
+<text text-anchor="start" x="80" y="-370.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Profiles</text>
+<path fill="none" stroke="#2e7d32" d="M88,-364C88,-364 212,-364 212,-364 218,-364 224,-370 224,-376 224,-376 224,-436 224,-436 224,-442 218,-448 212,-448 212,-448 88,-448 88,-448 82,-448 76,-442 76,-436 76,-436 76,-376 76,-376 76,-370 82,-364 88,-364"/>
 </g>
 <g id="node5" class="node">
 <title>s_authz_groups</title>
@@ -89,13 +89,13 @@
 </g>
 <g id="node8" class="node">
 <title>s_bio_subjects</title>
-<path fill="#ffffff" stroke="transparent" d="M249,-364C249,-364 351,-364 351,-364 357,-364 363,-370 363,-376 363,-376 363,-388 363,-388 363,-394 357,-400 351,-400 351,-400 249,-400 249,-400 243,-400 237,-394 237,-388 237,-388 237,-376 237,-376 237,-370 243,-364 249,-364"/>
-<polygon fill="#f2f2f2" stroke="transparent" points="238,-381 238,-399 362,-399 362,-381 238,-381"/>
-<text text-anchor="start" x="241" y="-388.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#222222">bio_subjects</text>
-<text text-anchor="start" x="308" y="-388.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
-<text text-anchor="start" x="312" y="-388.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">bio.subjects</text>
-<text text-anchor="start" x="241" y="-370.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Subjects</text>
-<path fill="none" stroke="#4f5255" d="M249,-364C249,-364 351,-364 351,-364 357,-364 363,-370 363,-376 363,-376 363,-388 363,-388 363,-394 357,-400 351,-400 351,-400 249,-400 249,-400 243,-400 237,-394 237,-388 237,-388 237,-376 237,-376 237,-370 243,-364 249,-364"/>
+<path fill="#ffffff" stroke="transparent" d="M249,-388C249,-388 351,-388 351,-388 357,-388 363,-394 363,-400 363,-400 363,-412 363,-412 363,-418 357,-424 351,-424 351,-424 249,-424 249,-424 243,-424 237,-418 237,-412 237,-412 237,-400 237,-400 237,-394 243,-388 249,-388"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="238,-405 238,-423 362,-423 362,-405 238,-405"/>
+<text text-anchor="start" x="241" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#222222">bio_subjects</text>
+<text text-anchor="start" x="308" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="312" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">bio.subjects</text>
+<text text-anchor="start" x="241" y="-394.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Subjects</text>
+<path fill="none" stroke="#4f5255" d="M249,-388C249,-388 351,-388 351,-388 357,-388 363,-394 363,-400 363,-400 363,-412 363,-412 363,-418 357,-424 351,-424 351,-424 249,-424 249,-424 243,-424 237,-418 237,-412 237,-412 237,-400 237,-400 237,-394 243,-388 249,-388"/>
 </g>
 <g id="node9" class="node">
 <title>s_biometric</title>
@@ -136,15 +136,15 @@
 </g>
 <g id="node12" class="node">
 <title>s_governance</title>
-<path fill="#ffffff" stroke="transparent" d="M388,-348C388,-348 482,-348 482,-348 488,-348 494,-354 494,-360 494,-360 494,-404 494,-404 494,-410 488,-416 482,-416 482,-416 388,-416 388,-416 382,-416 376,-410 376,-404 376,-404 376,-360 376,-360 376,-354 382,-348 388,-348"/>
-<polygon fill="#fdedec" stroke="transparent" points="377,-397 377,-415 493,-415 493,-397 377,-397"/>
-<text text-anchor="start" x="380" y="-404.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">governance</text>
-<text text-anchor="start" x="441" y="-404.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
-<text text-anchor="start" x="445" y="-404.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">governance</text>
-<text text-anchor="start" x="380" y="-386.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">AccessRequests</text>
-<text text-anchor="start" x="380" y="-370.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Campaigns</text>
-<text text-anchor="start" x="380" y="-354.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">ReviewItems</text>
-<path fill="none" stroke="#c9190b" d="M388,-348C388,-348 482,-348 482,-348 488,-348 494,-354 494,-360 494,-360 494,-404 494,-404 494,-410 488,-416 482,-416 482,-416 388,-416 388,-416 382,-416 376,-410 376,-404 376,-404 376,-360 376,-360 376,-354 382,-348 388,-348"/>
+<path fill="#ffffff" stroke="transparent" d="M388,-372C388,-372 482,-372 482,-372 488,-372 494,-378 494,-384 494,-384 494,-428 494,-428 494,-434 488,-440 482,-440 482,-440 388,-440 388,-440 382,-440 376,-434 376,-428 376,-428 376,-384 376,-384 376,-378 382,-372 388,-372"/>
+<polygon fill="#fdedec" stroke="transparent" points="377,-421 377,-439 493,-439 493,-421 377,-421"/>
+<text text-anchor="start" x="380" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">governance</text>
+<text text-anchor="start" x="441" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="445" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">governance</text>
+<text text-anchor="start" x="380" y="-410.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">AccessRequests</text>
+<text text-anchor="start" x="380" y="-394.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Campaigns</text>
+<text text-anchor="start" x="380" y="-378.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">ReviewItems</text>
+<path fill="none" stroke="#c9190b" d="M388,-372C388,-372 482,-372 482,-372 488,-372 494,-378 494,-384 494,-384 494,-428 494,-428 494,-434 488,-440 482,-440 482,-440 388,-440 388,-440 382,-440 376,-434 376,-428 376,-428 376,-384 376,-384 376,-378 382,-372 388,-372"/>
 </g>
 <g id="node13" class="node">
 <title>s_kerberos</title>
@@ -179,13 +179,19 @@
 </g>
 <g id="node16" class="node">
 <title>s_oauth</title>
-<path fill="#ffffff" stroke="transparent" d="M537,-364C537,-364 578,-364 578,-364 584,-364 590,-370 590,-376 590,-376 590,-388 590,-388 590,-394 584,-400 578,-400 578,-400 537,-400 537,-400 531,-400 525,-394 525,-388 525,-388 525,-376 525,-376 525,-370 531,-364 537,-364"/>
-<polygon fill="#f1eafb" stroke="transparent" points="526.5,-381 526.5,-399 589.5,-399 589.5,-381 526.5,-381"/>
-<text text-anchor="start" x="529.5" y="-388.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">oauth</text>
-<text text-anchor="start" x="560.5" y="-388.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
-<text text-anchor="start" x="564.5" y="-388.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">oauth</text>
-<text text-anchor="start" x="529.5" y="-370.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Clients</text>
-<path fill="none" stroke="#6a3bb8" d="M537,-364C537,-364 578,-364 578,-364 584,-364 590,-370 590,-376 590,-376 590,-388 590,-388 590,-394 584,-400 578,-400 578,-400 537,-400 537,-400 531,-400 525,-394 525,-388 525,-388 525,-376 525,-376 525,-370 531,-364 537,-364"/>
+<path fill="#ffffff" stroke="transparent" d="M523,-340C523,-340 592,-340 592,-340 598,-340 604,-346 604,-352 604,-352 604,-460 604,-460 604,-466 598,-472 592,-472 592,-472 523,-472 523,-472 517,-472 511,-466 511,-460 511,-460 511,-352 511,-352 511,-346 517,-340 523,-340"/>
+<polygon fill="#f1eafb" stroke="transparent" points="512.5,-453 512.5,-471 603.5,-471 603.5,-453 512.5,-453"/>
+<text text-anchor="start" x="515.5" y="-460.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#3a1f6b">oauth</text>
+<text text-anchor="start" x="546.5" y="-460.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="550.5" y="-460.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">oauth</text>
+<text text-anchor="start" x="515.5" y="-442.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Clients</text>
+<text text-anchor="start" x="515.5" y="-426.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">ApiResources</text>
+<text text-anchor="start" x="515.5" y="-410.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">RegistrationPolicies</text>
+<text text-anchor="start" x="515.5" y="-394.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">InitialAccessTokens</text>
+<text text-anchor="start" x="515.5" y="-378.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">CibaRequests</text>
+<text text-anchor="start" x="515.5" y="-362.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">CibaPolicies</text>
+<text text-anchor="start" x="515.5" y="-346.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">CibaUserCodes</text>
+<path fill="none" stroke="#6a3bb8" d="M523,-340C523,-340 592,-340 592,-340 598,-340 604,-346 604,-352 604,-352 604,-460 604,-460 604,-466 598,-472 592,-472 592,-472 523,-472 523,-472 517,-472 511,-466 511,-460 511,-460 511,-352 511,-352 511,-346 517,-340 523,-340"/>
 </g>
 <g id="node17" class="node">
 <title>s_otp</title>
@@ -224,15 +230,15 @@
 </g>
 <g id="node20" class="node">
 <title>s_privacy</title>
-<path fill="#ffffff" stroke="transparent" d="M644,-348C644,-348 700,-348 700,-348 706,-348 712,-354 712,-360 712,-360 712,-404 712,-404 712,-410 706,-416 700,-416 700,-416 644,-416 644,-416 638,-416 632,-410 632,-404 632,-404 632,-360 632,-360 632,-354 638,-348 644,-348"/>
-<polygon fill="#fdedec" stroke="transparent" points="633,-397 633,-415 711,-415 711,-397 633,-397"/>
-<text text-anchor="start" x="636" y="-404.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">privacy</text>
-<text text-anchor="start" x="675" y="-404.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
-<text text-anchor="start" x="679" y="-404.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">privacy</text>
-<text text-anchor="start" x="636" y="-386.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Requests</text>
-<text text-anchor="start" x="636" y="-370.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Purposes</text>
-<text text-anchor="start" x="636" y="-354.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Records</text>
-<path fill="none" stroke="#c9190b" d="M644,-348C644,-348 700,-348 700,-348 706,-348 712,-354 712,-360 712,-360 712,-404 712,-404 712,-410 706,-416 700,-416 700,-416 644,-416 644,-416 638,-416 632,-410 632,-404 632,-404 632,-360 632,-360 632,-354 638,-348 644,-348"/>
+<path fill="#ffffff" stroke="transparent" d="M644,-372C644,-372 700,-372 700,-372 706,-372 712,-378 712,-384 712,-384 712,-428 712,-428 712,-434 706,-440 700,-440 700,-440 644,-440 644,-440 638,-440 632,-434 632,-428 632,-428 632,-384 632,-384 632,-378 638,-372 644,-372"/>
+<polygon fill="#fdedec" stroke="transparent" points="633,-421 633,-439 711,-439 711,-421 633,-421"/>
+<text text-anchor="start" x="636" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#6b0d06">privacy</text>
+<text text-anchor="start" x="675" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="679" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">privacy</text>
+<text text-anchor="start" x="636" y="-410.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Requests</text>
+<text text-anchor="start" x="636" y="-394.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Purposes</text>
+<text text-anchor="start" x="636" y="-378.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Records</text>
+<path fill="none" stroke="#c9190b" d="M644,-372C644,-372 700,-372 700,-372 706,-372 712,-378 712,-384 712,-384 712,-428 712,-428 712,-434 706,-440 700,-440 700,-440 644,-440 644,-440 638,-440 632,-434 632,-428 632,-428 632,-384 632,-384 632,-378 638,-372 644,-372"/>
 </g>
 <g id="node21" class="node">
 <title>s_radius</title>
@@ -272,16 +278,16 @@
 </g>
 <g id="node24" class="node">
 <title>s_session</title>
-<path fill="#ffffff" stroke="transparent" d="M743,-340C743,-340 818,-340 818,-340 824,-340 830,-346 830,-352 830,-352 830,-412 830,-412 830,-418 824,-424 818,-424 818,-424 743,-424 743,-424 737,-424 731,-418 731,-412 731,-412 731,-352 731,-352 731,-346 737,-340 743,-340"/>
-<polygon fill="#e7f1fa" stroke="transparent" points="732.5,-405 732.5,-423 829.5,-423 829.5,-405 732.5,-405"/>
-<text text-anchor="start" x="735.5" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">session</text>
-<text text-anchor="start" x="776.5" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
-<text text-anchor="start" x="780.5" y="-412.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">session</text>
-<text text-anchor="start" x="735.5" y="-394.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Sessions</text>
-<text text-anchor="start" x="735.5" y="-378.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">PendingLogins</text>
-<text text-anchor="start" x="735.5" y="-362.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">UserFactors</text>
-<text text-anchor="start" x="735.5" y="-346.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">ConsumedAssertions</text>
-<path fill="none" stroke="#0066cc" d="M743,-340C743,-340 818,-340 818,-340 824,-340 830,-346 830,-352 830,-352 830,-412 830,-412 830,-418 824,-424 818,-424 818,-424 743,-424 743,-424 737,-424 731,-418 731,-412 731,-412 731,-352 731,-352 731,-346 737,-340 743,-340"/>
+<path fill="#ffffff" stroke="transparent" d="M743,-364C743,-364 818,-364 818,-364 824,-364 830,-370 830,-376 830,-376 830,-436 830,-436 830,-442 824,-448 818,-448 818,-448 743,-448 743,-448 737,-448 731,-442 731,-436 731,-436 731,-376 731,-376 731,-370 737,-364 743,-364"/>
+<polygon fill="#e7f1fa" stroke="transparent" points="732.5,-429 732.5,-447 829.5,-447 829.5,-429 732.5,-429"/>
+<text text-anchor="start" x="735.5" y="-436.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#003366">session</text>
+<text text-anchor="start" x="776.5" y="-436.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="780.5" y="-436.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">session</text>
+<text text-anchor="start" x="735.5" y="-418.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">Sessions</text>
+<text text-anchor="start" x="735.5" y="-402.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">PendingLogins</text>
+<text text-anchor="start" x="735.5" y="-386.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">UserFactors</text>
+<text text-anchor="start" x="735.5" y="-370.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">ConsumedAssertions</text>
+<path fill="none" stroke="#0066cc" d="M743,-364C743,-364 818,-364 818,-364 824,-364 830,-370 830,-376 830,-376 830,-436 830,-436 830,-442 824,-448 818,-448 818,-448 743,-448 743,-448 737,-448 731,-442 731,-436 731,-436 731,-376 731,-376 731,-370 737,-364 743,-364"/>
 </g>
 <g id="node25" class="node">
 <title>s_tenant</title>
@@ -318,15 +324,15 @@
 </g>
 <g id="node28" class="node">
 <title>s_bus</title>
-<path fill="#ffffff" stroke="transparent" d="M850,-348C850,-348 913,-348 913,-348 919,-348 925,-354 925,-360 925,-360 925,-404 925,-404 925,-410 919,-416 913,-416 913,-416 850,-416 850,-416 844,-416 838,-410 838,-404 838,-404 838,-360 838,-360 838,-354 844,-348 850,-348"/>
-<polygon fill="#f2f2f2" stroke="transparent" points="839.5,-397 839.5,-415 924.5,-415 924.5,-397 839.5,-397"/>
-<text text-anchor="start" x="842.5" y="-404.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">bus</text>
-<text text-anchor="start" x="862.5" y="-404.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
-<text text-anchor="start" x="866.5" y="-404.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">shared outbox</text>
-<text text-anchor="start" x="842.5" y="-386.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">events</text>
-<text text-anchor="start" x="842.5" y="-370.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">consumer_offsets</text>
-<text text-anchor="start" x="842.5" y="-354.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">dead_letters</text>
-<path fill="none" stroke="#4f5255" d="M850,-348C850,-348 913,-348 913,-348 919,-348 925,-354 925,-360 925,-360 925,-404 925,-404 925,-410 919,-416 913,-416 913,-416 850,-416 850,-416 844,-416 838,-410 838,-404 838,-404 838,-360 838,-360 838,-354 844,-348 850,-348"/>
+<path fill="#ffffff" stroke="transparent" d="M850,-372C850,-372 913,-372 913,-372 919,-372 925,-378 925,-384 925,-384 925,-428 925,-428 925,-434 919,-440 913,-440 913,-440 850,-440 850,-440 844,-440 838,-434 838,-428 838,-428 838,-384 838,-384 838,-378 844,-372 850,-372"/>
+<polygon fill="#f2f2f2" stroke="transparent" points="839.5,-421 839.5,-439 924.5,-439 924.5,-421 839.5,-421"/>
+<text text-anchor="start" x="842.5" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-weight="bold" font-size="10.50" fill="#151515">bus</text>
+<text text-anchor="start" x="862.5" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="10.50" fill="#151515"> </text>
+<text text-anchor="start" x="866.5" y="-428.6" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="8.00" fill="#6a6e73">shared outbox</text>
+<text text-anchor="start" x="842.5" y="-410.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">events</text>
+<text text-anchor="start" x="842.5" y="-394.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">consumer_offsets</text>
+<text text-anchor="start" x="842.5" y="-378.8" font-family="Inter, Segoe UI, Helvetica, Arial, sans-serif" font-size="9.00" fill="#151515">dead_letters</text>
+<path fill="none" stroke="#4f5255" d="M850,-372C850,-372 913,-372 913,-372 919,-372 925,-378 925,-384 925,-384 925,-428 925,-428 925,-434 919,-440 913,-440 913,-440 850,-440 850,-440 844,-440 838,-434 838,-428 838,-428 838,-384 838,-384 838,-378 844,-372 850,-372"/>
 </g>
 </g>
 </svg>

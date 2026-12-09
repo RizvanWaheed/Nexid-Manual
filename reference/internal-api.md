@@ -11,13 +11,13 @@ public API, blocked at NGINX (`location ^~ /internal/ { return 404; }`) and reac
 They are documented for developers working on Nexid itself and are not a stable contract.
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 64 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 70 endpoints.
 
 ## Overview
 
 | Resource | Methods | Endpoints |
 |---|---|---|
-| [applications](#resource-applications) | GET, POST | 6 |
+| [applications](#resource-applications) | DELETE, GET, POST, PUT | 9 |
 | [biometrics](#resource-biometrics) | GET, POST | 2 |
 | [catalog](#resource-catalog) | GET | 1 |
 | [credentials](#resource-credentials) | POST | 1 |
@@ -29,7 +29,8 @@ They are documented for developers working on Nexid itself and are not a stable 
 | [Identity providers (social and OIDC)](#resource-identity-providers) | GET | 1 |
 | [LDAP / Active Directory connectors](#resource-ldap) | GET, POST | 2 |
 | [login-options](#resource-login-options) | GET | 1 |
-| [oauth](#resource-oauth) | POST | 1 |
+| [oauth](#resource-oauth) | POST | 3 |
+| [otp](#resource-otp) | POST | 1 |
 | [passwords](#resource-passwords) | GET, POST | 5 |
 | [Privacy (DSAR)](#resource-privacy) | GET | 1 |
 | [provisioning](#resource-provisioning) | GET, POST | 11 |
@@ -46,10 +47,13 @@ They are documented for developers working on Nexid itself and are not a stable 
 | Method | Path | Summary |
 |---|---|---|
 | `GET` | [`/internal/applications/by-key/{protocol}/{key}`](#GET--internal-applications-by-key-protocol-key) | Get by key |
+| `POST` | [`/internal/applications/dynamic`](#POST--internal-applications-dynamic) | Create a self-registered application |
 | `GET` | [`/internal/applications/reference`](#GET--internal-applications-reference) | Get the tenant reference application |
 | `POST` | [`/internal/applications/reference`](#POST--internal-applications-reference) | Create the tenant reference application |
 | `GET` | [`/internal/applications/{id}`](#GET--internal-applications-id) | Get application |
 | `POST` | [`/internal/applications/{id}/decide`](#POST--internal-applications-id-decide) | Policy decision for an application |
+| `PUT` | [`/internal/applications/{id}/dynamic`](#PUT--internal-applications-id-dynamic) | Update a self-registered application |
+| `DELETE` | [`/internal/applications/{id}/dynamic`](#DELETE--internal-applications-id-dynamic) | Delete a self-registered application |
 | `POST` | [`/internal/applications/{id}/protocol-key`](#POST--internal-applications-id-protocol-key) | Register the protocol key of an application |
 
 ### Get by key
@@ -73,6 +77,23 @@ GET /internal/applications/by-key/{protocol}/{key}
 | `key` | path | string | yes |
 
 **Response** `200`
+
+### Create a self-registered application
+
+<a id="POST--internal-applications-dynamic"></a>
+
+```http
+POST /internal/applications/dynamic
+```
+
+|  |  |
+|---|---|
+| Authorization | service token (`nexid:{service}`) |
+| Service | `appregistry` |
+
+**Request body** `application/json`: [CreateDynamicAppRequest](#schema-createdynamicapprequestcontracts)
+
+**Response** `200`: [DynamicAppDto](#schema-dynamicappdtocontracts)
 
 ### Get the tenant reference application
 
@@ -149,6 +170,50 @@ POST /internal/applications/{id}/decide
 **Request body** `application/json`: [AppPolicyRequest](#schema-apppolicyrequestcontracts)
 
 **Response** `200`: [AppPolicyDecision](#schema-apppolicydecisioncontracts)
+
+### Update a self-registered application
+
+<a id="PUT--internal-applications-id-dynamic"></a>
+
+```http
+PUT /internal/applications/{id}/dynamic
+```
+
+|  |  |
+|---|---|
+| Authorization | service token (`nexid:{service}`) |
+| Service | `appregistry` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Request body** `application/json`: [UpdateDynamicAppRequest](#schema-updatedynamicapprequestcontracts)
+
+**Response** `204`
+
+### Delete a self-registered application
+
+<a id="DELETE--internal-applications-id-dynamic"></a>
+
+```http
+DELETE /internal/applications/{id}/dynamic
+```
+
+|  |  |
+|---|---|
+| Authorization | service token (`nexid:{service}`) |
+| Service | `appregistry` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Response** `204`
 
 ### Register the protocol key of an application
 
@@ -547,7 +612,49 @@ GET /internal/login-options
 
 | Method | Path | Summary |
 |---|---|---|
+| `POST` | [`/internal/oauth/ciba/{id}/decision`](#POST--internal-oauth-ciba-id-decision) | Record an answer given on a phone |
+| `POST` | [`/internal/oauth/client-metadata-documents`](#POST--internal-oauth-client-metadata-documents) | Register or refresh a client from its metadata document |
 | `POST` | [`/internal/oauth/clients`](#POST--internal-oauth-clients) | Create an OAuth client |
+
+### Record an answer given on a phone
+
+<a id="POST--internal-oauth-ciba-id-decision"></a>
+
+```http
+POST /internal/oauth/ciba/{id}/decision
+```
+
+|  |  |
+|---|---|
+| Authorization | service token (`nexid:{service}`) |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Request body** `application/json`: [CibaInternalDecision](#schema-cibainternaldecisioncontracts)
+
+**Response** `200`: [CibaDecisionResult](#schema-cibadecisionresultcontracts)
+
+### Register or refresh a client from its metadata document
+
+<a id="POST--internal-oauth-client-metadata-documents"></a>
+
+```http
+POST /internal/oauth/client-metadata-documents
+```
+
+|  |  |
+|---|---|
+| Authorization | service token (`nexid:{service}`) |
+| Service | `oauth` |
+
+**Request body** `application/json`: [MetadataDocumentClient](#schema-metadatadocumentclientcontracts)
+
+**Response** `200`: [MetadataDocumentResult](#schema-metadatadocumentresultcontracts)
 
 ### Create an OAuth client
 
@@ -565,6 +672,31 @@ POST /internal/oauth/clients
 **Request body** `application/json`: [RegisterOAuthClientRequest](#schema-registeroauthclientrequestcontracts)
 
 **Response** `200`: [OAuthClientRegistered](#schema-oauthclientregisteredcontracts)
+
+## otp
+
+<a id="resource-otp"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `POST` | [`/internal/otp/approvals`](#POST--internal-otp-approvals) | Reach a user about an approval request |
+
+### Reach a user about an approval request
+
+<a id="POST--internal-otp-approvals"></a>
+
+```http
+POST /internal/otp/approvals
+```
+
+|  |  |
+|---|---|
+| Authorization | service token (`nexid:{service}`) |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [ApprovalNotifyRequest](#schema-approvalnotifyrequestcontracts)
+
+**Response** `200`: [ApprovalNotifyResult](#schema-approvalnotifyresultcontracts)
 
 ## passwords
 
@@ -1560,6 +1692,41 @@ C# type `ApplicationKindDomain`.
 
 Enumeration, serialised as a string: `Web`, `SinglePage`, `Native`, `Machine`.
 
+### ApprovalNotifyRequest
+
+<a id="schema-approvalnotifyrequestcontracts"></a>
+
+C# type `ApprovalNotifyRequestContracts`.
+
+From the OAuth service: reach the user about a client's backchannel authentication request (CIBA) — push to their phones, and/or an e-mail or SMS with a link to My Account › Agent approvals.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `userId` | string (uuid) | yes |  |
+| `requestId` | string (uuid) | yes |  |
+| `clientName` | string | yes |  |
+| `bindingMessage` | string, nullable | no |  |
+| `scopes` | array of string | yes |  |
+| `expiresAt` | string (date-time) | yes |  |
+| `push` | boolean | yes |  |
+| `email` | boolean | yes |  |
+| `sms` | boolean | yes |  |
+| `link` | string | yes |  |
+
+### ApprovalNotifyResult
+
+<a id="schema-approvalnotifyresultcontracts"></a>
+
+C# type `ApprovalNotifyResultContracts`.
+
+How the user was reached: phones notified, e-mail sent, SMS sent.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `pushDevices` | integer | yes |  |
+| `email` | boolean | yes |  |
+| `sms` | boolean | yes |  |
+
 ### AssignmentSource
 
 <a id="schema-assignmentsourcedomain"></a>
@@ -1608,6 +1775,33 @@ C# type `BoolDtoContracts`.
 |---|---|---|---|
 | `value` | boolean | yes |  |
 
+### CibaDecisionResult
+
+<a id="schema-cibadecisionresultcontracts"></a>
+
+C# type `CibaDecisionResultContracts`.
+
+Whether an answer was recorded; otherwise the request was already answered or has expired.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `ok` | boolean | yes |  |
+| `error` | string, nullable | no |  |
+
+### CibaInternalDecision
+
+<a id="schema-cibainternaldecisioncontracts"></a>
+
+C# type `CibaInternalDecisionContracts`.
+
+An answer given on a phone (OTP service, device-signed): the request, the user, approve or deny.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `userId` | string (uuid) | yes |  |
+| `approve` | boolean | yes |  |
+| `via` | string | yes |  |
+
 ### CountDto
 
 <a id="schema-countdtocontracts"></a>
@@ -1617,6 +1811,23 @@ C# type `CountDtoContracts`.
 | Property | Type | Required | Description |
 |---|---|---|---|
 | `value` | integer | yes |  |
+
+### CreateDynamicAppRequest
+
+<a id="schema-createdynamicapprequestcontracts"></a>
+
+C# type `CreateDynamicAppRequestContracts`.
+
+The application behind a client that registered itself (RFC 7591) or is identified by a client metadata document: third-party by nature, so consent is always required.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `tenantId` | string (uuid) | yes |  |
+| `displayName` | string | yes |  |
+| `logoUrl` | string, nullable | no |  |
+| `privacyPolicyUrl` | string, nullable | no |  |
+| `termsUrl` | string, nullable | no |  |
+| `source` | string | yes | `dynamic` (RFC 7591) or `cimd` (client ID metadata document). |
 
 ### CreateReferenceAppRequest
 
@@ -1808,6 +2019,16 @@ C# type `DsarCountsDtoContracts`.
 | `open` | integer | yes |  |
 | `overdue` | integer | yes |  |
 
+### DynamicAppDto
+
+<a id="schema-dynamicappdtocontracts"></a>
+
+C# type `DynamicAppDtoContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+
 ### EntitlementReportRow
 
 <a id="schema-entitlementreportrowcontracts"></a>
@@ -1889,6 +2110,33 @@ C# type `LdapAuthenticateRequestContracts`.
 C# type `LoginMethodsDomain`.
 
 Enumeration, serialised as a string: `None`, `Password`, `Passkey`, `Social`, `Ldap`, `Federation`, `Kerberos`, `Biometric`, `EmailLink`, `All`.
+
+### MetadataDocumentClient
+
+<a id="schema-metadatadocumentclientcontracts"></a>
+
+C# type `MetadataDocumentClientContracts`.
+
+Internal: make sure the client identified by a metadata document URL exists (authorize, OIDC service).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `clientId` | string | yes |  |
+| `tenantId` | string (uuid), nullable | no |  |
+
+### MetadataDocumentResult
+
+<a id="schema-metadatadocumentresultcontracts"></a>
+
+C# type `MetadataDocumentResultContracts`.
+
+Whether the metadata-document client can be used; otherwise an OAuth error and its description.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `ok` | boolean | yes |  |
+| `error` | string, nullable | no |  |
+| `description` | string, nullable | no |  |
 
 ### MfaPolicyMode
 
@@ -2235,6 +2483,21 @@ C# type `TotpCheckRequestContracts`.
 | Property | Type | Required | Description |
 |---|---|---|---|
 | `code` | string | yes |  |
+
+### UpdateDynamicAppRequest
+
+<a id="schema-updatedynamicapprequestcontracts"></a>
+
+C# type `UpdateDynamicAppRequestContracts`.
+
+What a self-registered client may change about its application (RFC 7592 update, or a refreshed metadata document).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `displayName` | string | yes |  |
+| `logoUrl` | string, nullable | no |  |
+| `privacyPolicyUrl` | string, nullable | no |  |
+| `termsUrl` | string, nullable | no |  |
 
 ### UserBriefDto
 

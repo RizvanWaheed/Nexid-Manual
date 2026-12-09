@@ -16,16 +16,46 @@ applications on another origin reach the back-channel endpoints through a same-o
 [Single-page apps](../books/securing-apps.md#openid-connect)).
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 39 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 45 endpoints.
 
 ## Overview
 
 | Resource | Methods | Endpoints |
 |---|---|---|
-| [OpenID Connect and OAuth 2.0](#resource-connect) | GET, POST | 12 |
+| [Discovery](#resource-well-known) | GET | 1 |
+| [OpenID Connect and OAuth 2.0](#resource-connect) | DELETE, GET, POST, PUT | 17 |
 | [SAML 2.0](#resource-saml) | GET, POST | 9 |
 | [SCIM 2.0](#resource-scim) | DELETE, GET, PATCH, POST, PUT | 15 |
 | [WS-Federation](#resource-wsfed) | GET, POST | 3 |
+
+## Discovery
+
+<a id="resource-well-known"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | [`/.well-known/oauth-protected-resource/{**path}`](#GET--well-known-oauth-protected-resource-path) | Protected-resource metadata of a Nexid API (RFC 9728) |
+
+### Protected-resource metadata of a Nexid API (RFC 9728)
+
+<a id="GET--well-known-oauth-protected-resource-path"></a>
+
+```http
+GET /.well-known/oauth-protected-resource/{**path}
+```
+
+|  |  |
+|---|---|
+| Authorization | protocol-specific |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `path` | query | string, nullable | no |
+
+**Response** `200`: map of any, nullable
 
 ## OpenID Connect and OAuth 2.0
 
@@ -35,10 +65,15 @@ applications on another origin reach the back-channel endpoints through a same-o
 |---|---|---|
 | `GET` | [`/connect/authorize`](#GET--connect-authorize) | Authorization endpoint |
 | `POST` | [`/connect/authorize`](#POST--connect-authorize) | Authorization endpoint (form post) |
+| `POST` | [`/connect/ciba`](#POST--connect-ciba) | Backchannel authentication request (OpenID Connect CIBA) |
 | `POST` | [`/connect/device`](#POST--connect-device) | Device authorization endpoint |
 | `GET` | [`/connect/endsession`](#GET--connect-endsession) | End-session (logout) endpoint |
 | `POST` | [`/connect/endsession`](#POST--connect-endsession) | End-session (logout) endpoint (form post) |
 | `POST` | [`/connect/introspect`](#POST--connect-introspect) | Token introspection |
+| `POST` | [`/connect/register`](#POST--connect-register) | Register a client (RFC 7591) |
+| `GET` | [`/connect/register/{clientId}`](#GET--connect-register-clientid) | Read a client registration (RFC 7592) |
+| `PUT` | [`/connect/register/{clientId}`](#PUT--connect-register-clientid) | Update a client registration (RFC 7592) |
+| `DELETE` | [`/connect/register/{clientId}`](#DELETE--connect-register-clientid) | Delete a client registration (RFC 7592) |
 | `POST` | [`/connect/revoke`](#POST--connect-revoke) | Token revocation |
 | `POST` | [`/connect/token`](#POST--connect-token) | Token endpoint |
 | `GET` | [`/connect/userinfo`](#GET--connect-userinfo) | UserInfo endpoint |
@@ -75,6 +110,21 @@ POST /connect/authorize
 | Service | `oidc` |
 
 **Response** `200`
+
+### Backchannel authentication request (OpenID Connect CIBA)
+
+<a id="POST--connect-ciba"></a>
+
+```http
+POST /connect/ciba
+```
+
+|  |  |
+|---|---|
+| Authorization | protocol-specific |
+| Service | `oauth` |
+
+**Response** `200`: [ProtocolResult](#schema-protocolresultcontracts)
 
 ### Device authorization endpoint
 
@@ -135,6 +185,88 @@ POST /connect/introspect
 | Service | `oidc, oauth` |
 
 **Response** `200`
+
+### Register a client (RFC 7591)
+
+<a id="POST--connect-register"></a>
+
+```http
+POST /connect/register
+```
+
+|  |  |
+|---|---|
+| Authorization | protocol-specific |
+| Service | `oauth` |
+
+**Request body** `application/json`: [ClientRegistrationRequest](#schema-clientregistrationrequestcontracts)
+
+**Response** `200`: [RegistrationResult](#schema-registrationresultcontracts)
+
+### Read a client registration (RFC 7592)
+
+<a id="GET--connect-register-clientid"></a>
+
+```http
+GET /connect/register/{clientId}
+```
+
+|  |  |
+|---|---|
+| Authorization | protocol-specific |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `clientId` | path | string | yes |
+
+**Response** `200`: [RegistrationResult](#schema-registrationresultcontracts)
+
+### Update a client registration (RFC 7592)
+
+<a id="PUT--connect-register-clientid"></a>
+
+```http
+PUT /connect/register/{clientId}
+```
+
+|  |  |
+|---|---|
+| Authorization | protocol-specific |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `clientId` | path | string | yes |
+
+**Request body** `application/json`: [ClientRegistrationRequest](#schema-clientregistrationrequestcontracts)
+
+**Response** `200`: [RegistrationResult](#schema-registrationresultcontracts)
+
+### Delete a client registration (RFC 7592)
+
+<a id="DELETE--connect-register-clientid"></a>
+
+```http
+DELETE /connect/register/{clientId}
+```
+
+|  |  |
+|---|---|
+| Authorization | protocol-specific |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `clientId` | path | string | yes |
+
+**Response** `200`: [RegistrationResult](#schema-registrationresultcontracts)
 
 ### Token revocation
 
@@ -864,6 +996,31 @@ GET /wsfed/{tenant}/FederationMetadata/2007-06/FederationMetadata.xml
 
 ## Schemas
 
+### ClientRegistrationRequest
+
+<a id="schema-clientregistrationrequestcontracts"></a>
+
+C# type `ClientRegistrationRequestContracts`.
+
+Client metadata (RFC 7591 §2) a client registers with, or a client ID metadata document holds.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `redirectUris` | array of string, nullable | no |  |
+| `clientName` | string, nullable | no |  |
+| `clientUri` | string, nullable | no |  |
+| `logoUri` | string, nullable | no |  |
+| `policyUri` | string, nullable | no |  |
+| `tosUri` | string, nullable | no |  |
+| `grantTypes` | array of string, nullable | no |  |
+| `responseTypes` | array of string, nullable | no |  |
+| `tokenEndpointAuthMethod` | string, nullable | no |  |
+| `scope` | string, nullable | no |  |
+| `softwareId` | string, nullable | no |  |
+| `softwareVersion` | string, nullable | no |  |
+| `contacts` | array of string, nullable | no |  |
+| `clientId` | string, nullable | no |  |
+
 ### FederationOutcome
 
 <a id="schema-federationoutcomecontracts"></a>
@@ -887,6 +1044,20 @@ C# type `LogoutOutcomeContracts`.
 |---|---|---|---|
 | `outbound` | [SamlOutbound](#schema-samloutboundcontracts), nullable | no |  |
 | `error` | string, nullable | no |  |
+
+### ProtocolResult
+
+<a id="schema-protocolresultcontracts"></a>
+
+C# type `ProtocolResultContracts`.
+
+An OAuth protocol answer: status, JSON body (or none) and an optional `WWW-Authenticate` challenge.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `status` | integer | yes |  |
+| `body` | any, nullable | no |  |
+| `wwwAuthenticate` | string, nullable | no |  |
 
 ### ProvisionedGroup
 
@@ -936,6 +1107,20 @@ C# type `ProvisionedUserContracts`.
 | `createdAt` | string (date-time) | yes |  |
 | `lastModified` | string (date-time) | yes |  |
 | `groups` | array of [ProvisionedRef](#schema-provisionedrefcontracts) | yes |  |
+
+### RegistrationResult
+
+<a id="schema-registrationresultcontracts"></a>
+
+C# type `RegistrationResultContracts`.
+
+An RFC 7591/7592 answer: the HTTP status and the JSON body (client information, or `{"error", "error_description"}`), with a `WWW-Authenticate` value for 401s.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `status` | integer | yes |  |
+| `body` | any, nullable | no |  |
+| `wwwAuthenticate` | string, nullable | no |  |
 
 ### SamlOutbound
 

@@ -2,6 +2,8 @@
 title: Deploying only the modules you need
 summary: Choose the sign-in methods, protocols and access-control models an installation runs with Nexid:Modules — the same list for Aspire, Docker Compose and Docker Swarm — and what happens to the features of the modules you leave out.
 category: Server
+section: Setup
+order: 4
 ---
 
 # Deploying only the modules you need
@@ -42,7 +44,8 @@ The shared cache (Redis, Valkey or Memcached) and the database are always needed
 
 | Module | What it adds | Requires |
 |---|---|---|
-| `totp` | Authenticator apps (TOTP) and recovery codes: MFA (see [MFA](#mfa-needs-totp-or-passkey)) | — |
+| `totp` | Authenticator apps (TOTP) and recovery codes: MFA (see [MFA](#mfa-needs-totp-passkey-otp-or-a-biometric-module)) | — |
+| `otp` | E-mail and SMS codes and push approval (MFA); e-mail links and one-time codes (passwordless) | — |
 | `passkey` | Passkeys and security keys (WebAuthn): passwordless sign-in and MFA | — |
 | `federation` | Social and OpenID Connect identity providers (Google, Microsoft Entra ID, Okta…) | — |
 | `ldap` | Sign-in and synchronisation from LDAP / Active Directory | — |
@@ -194,11 +197,12 @@ container, including the gateway and the authorization services.
 | Privacy export | Collects data from the deployed services and lists the others under `notDeployed`. |
 | Authorization profile | A tenant's effective models are its enabled models that are deployed. The settings API refuses to enable a model that is not deployed, and warns about one that is enabled but missing. |
 
-### MFA needs `totp` or `passkey`
+### MFA needs `totp`, `passkey`, `otp` or a biometric module
 
-The second factor comes from an authenticator app (`totp`, which also issues recovery codes) or a passkey (`passkey`). A
-passkey sign-in counts as MFA on its own. If a tenant or application requires MFA, deploy at least one of the two. If
-neither runs, users who must pass MFA cannot finish signing in.
+The second factor comes from an authenticator app (`totp`, which also issues recovery codes), a passkey (`passkey`),
+an e-mail or SMS code or push approval (`otp`, once the organisation turns them on), or a biometric. A passkey sign-in
+counts as MFA on its own. If a tenant or application requires MFA, deploy at least one of them. If none runs, users who
+must pass MFA cannot finish signing in.
 
 RADIUS and the LDAP server have no browser, so their MFA is a TOTP code. If you use `radius` or `ldapserver` with MFA,
 deploy `totp`.

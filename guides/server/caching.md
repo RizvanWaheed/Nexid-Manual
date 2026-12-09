@@ -2,6 +2,8 @@
 title: Configuring caching
 summary: Learn what Nexid caches, and how to run the shared cache on Redis OSS, Valkey or Memcached — self-hosted, or managed on AWS, Azure, Google Cloud or Oracle Cloud.
 category: Server
+section: Configuration
+order: 8
 ---
 
 # Configuring caching

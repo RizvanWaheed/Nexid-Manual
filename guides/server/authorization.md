@@ -3,7 +3,7 @@ title: Configuring authorization
 summary: Run the authorization services, connect them to Nexid, choose access-control models and entitlement delivery per organisation.
 category: Server
 section: Configuration
-order: 2
+order: 4
 ---
 
 # Configuring authorization

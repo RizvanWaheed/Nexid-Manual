@@ -16,8 +16,8 @@ This tab lists the value every setting has when you do not set it, and where tha
 
 | Page | What it lists |
 |---|---|
-| [Server settings](server.md) | Every key of the .NET services (181 keys): its default in code, in `appsettings.json` and `appsettings.Development.json`, and the value the container deployments set. Also the keys the code reads directly and the Aspire AppHost settings. |
-| [Fixed in code](fixed-in-code.md) | 97 lifetimes, intervals and limits compiled into the .NET services. No setting changes them. |
+| [Server settings](server.md) | Every key of the .NET services (210 keys): its default in code, in `appsettings.json` and `appsettings.Development.json`, and the value the container deployments set. Also the keys the code reads directly and the Aspire AppHost settings. |
+| [Fixed in code](fixed-in-code.md) | 102 lifetimes, intervals and limits compiled into the .NET services. No setting changes them. |
 | [Web console](web-console.md) | The Angular console: environment files, build configurations, dev server, proxy, npm scripts, server links and 12 values fixed in its code. |
 | [Kubernetes](kubernetes.md) | Every Helm chart value with its default, the secrets and settings each service receives, and the defaults of the Kustomize base. |
 

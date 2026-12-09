@@ -2,6 +2,8 @@
 title: Configuring the hostname and tenant routing
 summary: Learn how to configure the public origin and how requests are routed to tenants.
 category: Server
+section: Setup
+order: 5
 ---
 
 # Configuring the hostname and tenant routing

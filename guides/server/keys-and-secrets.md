@@ -2,6 +2,8 @@
 title: Managing keys and secrets
 summary: Learn which keys Nexid uses, where they are stored and how to rotate them.
 category: Server
+section: Configuration
+order: 9
 ---
 
 # Managing keys and secrets

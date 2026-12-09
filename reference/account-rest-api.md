@@ -11,13 +11,14 @@ The Account REST API backs the account console: profile, credentials, sessions, 
 **Base URL** `https://{host}/api/account`. **Authentication** the user's session cookie. Every call acts on the caller only.
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 46 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 51 endpoints.
 
 ## Overview
 
 | Resource | Methods | Endpoints |
 |---|---|---|
 | [Access requests](#resource-access-requests) | GET, POST | 3 |
+| [agent-approvals](#resource-agent-approvals) | DELETE, GET, POST, PUT | 5 |
 | [approvals](#resource-approvals) | GET, POST | 2 |
 | [biometrics](#resource-biometrics) | DELETE, GET, POST | 3 |
 | [catalog](#resource-catalog) | GET | 1 |
@@ -93,6 +94,103 @@ POST /api/account/access-requests/{id}/cancel
 | Name | In | Type | Required |
 |---|---|---|---|
 | `id` | path | string (uuid) | yes |
+
+**Response** `204`
+
+## agent-approvals
+
+<a id="resource-agent-approvals"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | [`/api/account/agent-approvals`](#GET--api-account-agent-approvals) | Approval requests from applications waiting for me (CIBA) |
+| `GET` | [`/api/account/agent-approvals/user-code`](#GET--api-account-agent-approvals-user-code) | Whether I set an approval code |
+| `PUT` | [`/api/account/agent-approvals/user-code`](#PUT--api-account-agent-approvals-user-code) | Set my approval code (CIBA user_code) |
+| `DELETE` | [`/api/account/agent-approvals/user-code`](#DELETE--api-account-agent-approvals-user-code) | Remove my approval code |
+| `POST` | [`/api/account/agent-approvals/{id}`](#POST--api-account-agent-approvals-id) | Approve or deny an application's request |
+
+### Approval requests from applications waiting for me (CIBA)
+
+<a id="GET--api-account-agent-approvals"></a>
+
+```http
+GET /api/account/agent-approvals
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `oauth` |
+
+**Response** `200`: array of [CibaApprovalView](#schema-cibaapprovalviewcontracts)
+
+### Whether I set an approval code
+
+<a id="GET--api-account-agent-approvals-user-code"></a>
+
+```http
+GET /api/account/agent-approvals/user-code
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `oauth` |
+
+**Response** `200`: [CibaUserCodeView](#schema-cibausercodeviewcontracts)
+
+### Set my approval code (CIBA user_code)
+
+<a id="PUT--api-account-agent-approvals-user-code"></a>
+
+```http
+PUT /api/account/agent-approvals/user-code
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `oauth` |
+
+**Request body** `application/json`: [CibaUserCodeInput](#schema-cibausercodeinputcontracts)
+
+**Response** `200`
+
+### Remove my approval code
+
+<a id="DELETE--api-account-agent-approvals-user-code"></a>
+
+```http
+DELETE /api/account/agent-approvals/user-code
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `oauth` |
+
+**Response** `204`
+
+### Approve or deny an application's request
+
+<a id="POST--api-account-agent-approvals-id"></a>
+
+```http
+POST /api/account/agent-approvals/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Request body** `application/json`: [CibaDecisionInput](#schema-cibadecisioninputcontracts)
 
 **Response** `204`
 
@@ -1079,6 +1177,60 @@ C# type `ChangePasswordRequestContracts`.
 |---|---|---|---|
 | `currentPassword` | string, nullable | no |  |
 | `newPassword` | string | yes |  |
+
+### CibaApprovalView
+
+<a id="schema-cibaapprovalviewcontracts"></a>
+
+C# type `CibaApprovalViewContracts`.
+
+A request waiting for the signed-in user's answer (My Account › Agent approvals).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+| `clientName` | string | yes |  |
+| `logoUrl` | string, nullable | no |  |
+| `bindingMessage` | string, nullable | no |  |
+| `scopes` | array of string | yes |  |
+| `resourceName` | string, nullable | no |  |
+| `createdAt` | string (date-time) | yes |  |
+| `expiresAt` | string (date-time) | yes |  |
+
+### CibaDecisionInput
+
+<a id="schema-cibadecisioninputcontracts"></a>
+
+C# type `CibaDecisionInputContracts`.
+
+The user's answer to an approval request.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `approve` | boolean | yes |  |
+
+### CibaUserCodeInput
+
+<a id="schema-cibausercodeinputcontracts"></a>
+
+C# type `CibaUserCodeInputContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `code` | string | yes |  |
+
+### CibaUserCodeView
+
+<a id="schema-cibausercodeviewcontracts"></a>
+
+C# type `CibaUserCodeViewContracts`.
+
+Whether the user has set a CIBA user code (its value is never shown again).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `isSet` | boolean | yes |  |
+| `updatedAt` | string (date-time), nullable | no |  |
 
 ### ConsentChoice
 

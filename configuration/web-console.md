@@ -107,6 +107,9 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.account.accessRequestCancel` | `{apiBaseUrl}/api/account/access-requests/{id}/cancel` |  |
 | `API.account.approvals` | `{apiBaseUrl}/api/account/approvals` |  |
 | `API.account.approval` | `{apiBaseUrl}/api/account/approvals/{id}` |  |
+| `API.account.agentApprovals` | `{apiBaseUrl}/api/account/agent-approvals` | CIBA: applications (agents) asking the user's approval, and the user's own user_code. |
+| `API.account.agentApproval` | `{apiBaseUrl}/api/account/agent-approvals/{id}` |  |
+| `API.account.agentApprovalUserCode` | `{apiBaseUrl}/api/account/agent-approvals/user-code` |  |
 | `API.account.catalog` | `{apiBaseUrl}/api/account/catalog` |  |
 | `API.account.entitlements` | `{apiBaseUrl}/api/account/entitlements` |  |
 | `API.account.externalLogins` | `{apiBaseUrl}/api/account/external-logins` |  |
@@ -146,6 +149,14 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.admin.appRoles` | `{apiBaseUrl}/api/admin/apps/{id}/roles` |  |
 | `API.admin.appRole` | `{apiBaseUrl}/api/admin/apps/{id}/roles/{roleId}` |  |
 | `API.admin.appOAuth` | `{apiBaseUrl}/api/admin/apps/{id}/oauth{subPath}` | OIDC / OAuth registration of an application; `subPath` such as `/secret`. |
+| `API.admin.apiResources` | `{apiBaseUrl}/api/admin/api-resources` |  |
+| `API.admin.apiResource` | `{apiBaseUrl}/api/admin/api-resources/{id}` |  |
+| `API.admin.clientRegistration` | `{apiBaseUrl}/api/admin/oauth/registration` | Client registration (RFC 7591/7592, client ID metadata documents): rules, initial access tokens, clients. |
+| `API.admin.registrationTokens` | `{apiBaseUrl}/api/admin/oauth/registration/tokens` |  |
+| `API.admin.registrationToken` | `{apiBaseUrl}/api/admin/oauth/registration/tokens/{id}` |  |
+| `API.admin.registeredClients` | `{apiBaseUrl}/api/admin/oauth/registration/clients` |  |
+| `API.admin.registeredClient` | `{apiBaseUrl}/api/admin/oauth/registration/clients/{applicationId}` |  |
+| `API.admin.ciba` | `{apiBaseUrl}/api/admin/oauth/ciba` | Backchannel authentication (OpenID Connect CIBA) rules. |
 | `API.admin.appSaml` | `{apiBaseUrl}/api/admin/apps/{id}/saml{subPath}` |  |
 | `API.admin.appWsFed` | `{apiBaseUrl}/api/admin/apps/{id}/wsfed` |  |
 | `API.admin.appLdap` | `{apiBaseUrl}/api/admin/apps/{id}/ldap{subPath}` |  |
