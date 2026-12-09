@@ -2,6 +2,8 @@
 title: Configuring Kerberos
 summary: Learn how to enable silent Windows sign-in with Kerberos (SPNEGO).
 category: Server
+section: Configuration
+order: 10
 ---
 
 # Configuring Kerberos

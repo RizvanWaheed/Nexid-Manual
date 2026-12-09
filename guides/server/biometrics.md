@@ -2,6 +2,8 @@
 title: Configuring biometrics
 summary: Learn how to run the biometric services, enable biometric sign-in (primary, MFA, identify-only) and integrate applications with the biometric API.
 category: Server
+section: Configuration
+order: 6
 ---
 
 # Configuring biometrics

@@ -932,6 +932,10 @@ C# type `DeviceChallengeViewContracts`.
 | `organisation` | string | yes |  |
 | `createdAt` | string (date-time) | yes |  |
 | `expiresAt` | string (date-time) | yes |  |
+| `kind` | string | yes | `signin` (a second factor) or `ciba` (an application asks for the user's approval). Default `"signin"`. |
+| `client` | string, nullable | no | CIBA: the application asking. |
+| `bindingMessage` | string, nullable | no | CIBA: the text the application also shows, to compare. |
+| `scopes` | array of string, nullable | no | CIBA: what the application asks for (API name first when one is named). |
 
 ### DeviceRespondRequest
 

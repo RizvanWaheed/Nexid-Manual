@@ -2,6 +2,8 @@
 title: Configuring languages
 summary: Offer the sign-in pages, consoles and e-mails in English and 25 more languages, and add or extend translations.
 category: Server
+section: Configuration
+order: 12
 ---
 
 # Configuring languages

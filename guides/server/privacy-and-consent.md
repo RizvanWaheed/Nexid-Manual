@@ -3,7 +3,7 @@ title: Configuring privacy and consent
 summary: Record per-purpose consent (GDPR art. 6 and 7) with the version, time and source of every answer, ask users after sign-in, and make third-party applications ask for the user's approval before they get access.
 category: Server
 section: Configuration
-order: 12
+order: 13
 ---
 
 # Configuring privacy and consent

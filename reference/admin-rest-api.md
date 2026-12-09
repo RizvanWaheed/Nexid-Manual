@@ -18,13 +18,14 @@ The tenant is always taken from the session, never from the request. A tenant ad
 return `{ items, total, page, pageSize }`. Errors use RFC 7807 problem details (`400` validation, `403` forbidden, `404` not found, `409` conflict).
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 152 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 165 endpoints.
 
 ## Overview
 
 | Resource | Methods | Endpoints |
 |---|---|---|
 | [Access requests](#resource-access-requests) | GET, POST | 2 |
+| [api-resources](#resource-api-resources) | DELETE, GET, POST, PUT | 4 |
 | [Applications](#resource-apps) | DELETE, GET, POST, PUT | 5 |
 | [apps/{appId}/assignments](#resource-apps-appid-assignments) | GET | 1 |
 | [apps/{appId}/claims](#resource-apps-appid-claims) | PUT | 1 |
@@ -41,6 +42,7 @@ return `{ items, total, page, pageSize }`. Errors use RFC 7807 problem details (
 | [Identity providers (social and OIDC)](#resource-identity-providers) | DELETE, GET, POST, PUT | 5 |
 | [Kerberos realms](#resource-kerberos) | DELETE, GET, POST, PUT | 4 |
 | [LDAP / Active Directory connectors](#resource-ldap) | DELETE, GET, POST, PUT | 6 |
+| [oauth](#resource-oauth) | DELETE, GET, POST, PUT | 9 |
 | [Privacy (DSAR)](#resource-privacy) | DELETE, GET, POST, PUT | 15 |
 | [Compliance reports](#resource-reports) | GET | 5 |
 | [Access reviews](#resource-reviews) | GET, POST | 5 |
@@ -103,6 +105,93 @@ POST /api/admin/access-requests/{id}/decision
 | `id` | path | string (uuid) | yes |
 
 **Request body** `application/json`: [DecisionInput](#schema-decisioninputcontracts)
+
+**Response** `204`
+
+## api-resources
+
+<a id="resource-api-resources"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | [`/api/admin/api-resources`](#GET--api-admin-api-resources) | List API resources (RFC 8707) |
+| `POST` | [`/api/admin/api-resources`](#POST--api-admin-api-resources) | Add an API resource |
+| `PUT` | [`/api/admin/api-resources/{id}`](#PUT--api-admin-api-resources-id) | Update an API resource |
+| `DELETE` | [`/api/admin/api-resources/{id}`](#DELETE--api-admin-api-resources-id) | Delete an API resource |
+
+### List API resources (RFC 8707)
+
+<a id="GET--api-admin-api-resources"></a>
+
+```http
+GET /api/admin/api-resources
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `oauth` |
+
+**Response** `200`: array of [ApiResourceView](#schema-apiresourceviewcontracts)
+
+### Add an API resource
+
+<a id="POST--api-admin-api-resources"></a>
+
+```http
+POST /api/admin/api-resources
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `oauth` |
+
+**Request body** `application/json`: [ApiResourceInput](#schema-apiresourceinputcontracts)
+
+**Response** `201`
+
+### Update an API resource
+
+<a id="PUT--api-admin-api-resources-id"></a>
+
+```http
+PUT /api/admin/api-resources/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Request body** `application/json`: [ApiResourceInput](#schema-apiresourceinputcontracts)
+
+**Response** `200`
+
+### Delete an API resource
+
+<a id="DELETE--api-admin-api-resources-id"></a>
+
+```http
+DELETE /api/admin/api-resources/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
 
 **Response** `204`
 
@@ -1682,6 +1771,175 @@ POST /api/admin/ldap/{id}/test
 | `id` | path | string (uuid) | yes |
 
 **Response** `200`: [LdapTestResult](#schema-ldaptestresultcontracts)
+
+## oauth
+
+<a id="resource-oauth"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | [`/api/admin/oauth/ciba`](#GET--api-admin-oauth-ciba) | Agent approval (CIBA) rules |
+| `PUT` | [`/api/admin/oauth/ciba`](#PUT--api-admin-oauth-ciba) | Update the agent approval (CIBA) rules |
+| `GET` | [`/api/admin/oauth/registration`](#GET--api-admin-oauth-registration) | Client registration rules |
+| `PUT` | [`/api/admin/oauth/registration`](#PUT--api-admin-oauth-registration) | Update the client registration rules |
+| `GET` | [`/api/admin/oauth/registration/clients`](#GET--api-admin-oauth-registration-clients) | List self-registered clients |
+| `DELETE` | [`/api/admin/oauth/registration/clients/{applicationId}`](#DELETE--api-admin-oauth-registration-clients-applicationid) | Delete a self-registered client |
+| `GET` | [`/api/admin/oauth/registration/tokens`](#GET--api-admin-oauth-registration-tokens) | List initial access tokens |
+| `POST` | [`/api/admin/oauth/registration/tokens`](#POST--api-admin-oauth-registration-tokens) | Create an initial access token |
+| `DELETE` | [`/api/admin/oauth/registration/tokens/{id}`](#DELETE--api-admin-oauth-registration-tokens-id) | Revoke an initial access token |
+
+### Agent approval (CIBA) rules
+
+<a id="GET--api-admin-oauth-ciba"></a>
+
+```http
+GET /api/admin/oauth/ciba
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `oauth` |
+
+**Response** `200`: [CibaPolicyView](#schema-cibapolicyviewcontracts)
+
+### Update the agent approval (CIBA) rules
+
+<a id="PUT--api-admin-oauth-ciba"></a>
+
+```http
+PUT /api/admin/oauth/ciba
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `oauth` |
+
+**Request body** `application/json`: [CibaPolicyInput](#schema-cibapolicyinputcontracts)
+
+**Response** `200`
+
+### Client registration rules
+
+<a id="GET--api-admin-oauth-registration"></a>
+
+```http
+GET /api/admin/oauth/registration
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `oauth` |
+
+**Response** `200`: [RegistrationPolicyView](#schema-registrationpolicyviewcontracts)
+
+### Update the client registration rules
+
+<a id="PUT--api-admin-oauth-registration"></a>
+
+```http
+PUT /api/admin/oauth/registration
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `oauth` |
+
+**Request body** `application/json`: [RegistrationPolicyInput](#schema-registrationpolicyinputcontracts)
+
+**Response** `200`
+
+### List self-registered clients
+
+<a id="GET--api-admin-oauth-registration-clients"></a>
+
+```http
+GET /api/admin/oauth/registration/clients
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `oauth` |
+
+**Response** `200`: array of [SelfRegisteredClientView](#schema-selfregisteredclientviewcontracts)
+
+### Delete a self-registered client
+
+<a id="DELETE--api-admin-oauth-registration-clients-applicationid"></a>
+
+```http
+DELETE /api/admin/oauth/registration/clients/{applicationId}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `applicationId` | path | string (uuid) | yes |
+
+**Response** `204`
+
+### List initial access tokens
+
+<a id="GET--api-admin-oauth-registration-tokens"></a>
+
+```http
+GET /api/admin/oauth/registration/tokens
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `oauth` |
+
+**Response** `200`: array of [InitialAccessTokenView](#schema-initialaccesstokenviewcontracts)
+
+### Create an initial access token
+
+<a id="POST--api-admin-oauth-registration-tokens"></a>
+
+```http
+POST /api/admin/oauth/registration/tokens
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `oauth` |
+
+**Request body** `application/json`: [InitialAccessTokenInput](#schema-initialaccesstokeninputcontracts)
+
+**Response** `201`
+
+### Revoke an initial access token
+
+<a id="DELETE--api-admin-oauth-registration-tokens-id"></a>
+
+```http
+DELETE /api/admin/oauth/registration/tokens/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `oauth` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Response** `204`
 
 ## Privacy (DSAR)
 
@@ -3547,6 +3805,50 @@ C# type `AdminUpdateUserRequestContracts`.
 | `adminRole` | [AdminRole](#schema-adminroledomain) (enum) | yes |  |
 | `emailConfirmed` | boolean | yes |  |
 
+### ApiResourceInput
+
+<a id="schema-apiresourceinputcontracts"></a>
+
+C# type `ApiResourceInputContracts`.
+
+An API resource (RFC 8707) as an administrator defines it.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `identifier` | string | yes | Absolute https URI (or URN) clients send as `resource=`; it becomes the token audience. |
+| `name` | string | yes |  |
+| `description` | string, nullable | no |  |
+| `scopes` | array of string, nullable | no | Scopes the API accepts; a token for it carries only these (plus `openid`, `offline_access`). |
+| `enabled` | boolean | no | Default `true`. |
+| `documentationUrl` | string, nullable | no | RFC 9728 metadata: `resource_documentation`; likewise `resource_policy_uri`, `resource_tos_uri`. |
+| `policyUrl` | string, nullable | no |  |
+| `termsUrl` | string, nullable | no |  |
+| `dynamicClients` | boolean | no | Default `false`. |
+
+### ApiResourceView
+
+<a id="schema-apiresourceviewcontracts"></a>
+
+C# type `ApiResourceViewContracts`.
+
+An API resource with where it comes from (`admin`; `configuration` and `nexid` are read-only), how many applications may request it, and where its RFC 9728 metadata is hosted by Nexid.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid), nullable | no |  |
+| `identifier` | string | yes |  |
+| `name` | string | yes |  |
+| `description` | string, nullable | no |  |
+| `scopes` | array of string | yes |  |
+| `enabled` | boolean | yes |  |
+| `source` | string | yes |  |
+| `applications` | integer | yes |  |
+| `documentationUrl` | string, nullable | no |  |
+| `policyUrl` | string, nullable | no |  |
+| `termsUrl` | string, nullable | no |  |
+| `metadataUrl` | string, nullable | no |  |
+| `dynamicClients` | boolean | no | Default `false`. |
+
 ### AppDetailView
 
 <a id="schema-appdetailviewcontracts"></a>
@@ -3575,6 +3877,7 @@ Protocol settings are served by the protocol service at /api/admin/apps/{id}/{pr
 | `requireConsent` | boolean | yes |  |
 | `privacyPolicyUrl` | string, nullable | no |  |
 | `termsUrl` | string, nullable | no |  |
+| `source` | string | no | Default `"admin"`. |
 
 ### AppDetailsInput
 
@@ -3967,6 +4270,45 @@ C# type `ChildTenantViewContracts`.
 | `createdAt` | string (date-time) | yes |  |
 | `activeUsers` | integer | yes |  |
 | `grandchildren` | integer | yes |  |
+
+### CibaPolicyInput
+
+<a id="schema-cibapolicyinputcontracts"></a>
+
+C# type `CibaPolicyInputContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | yes |  |
+| `push` | boolean | yes |  |
+| `email` | boolean | yes |  |
+| `sms` | boolean | yes |  |
+| `account` | boolean | yes |  |
+| `requireBindingMessage` | boolean | yes |  |
+| `defaultExpirySeconds` | integer | yes |  |
+
+### CibaPolicyView
+
+<a id="schema-cibapolicyviewcontracts"></a>
+
+C# type `CibaPolicyViewContracts`.
+
+An organisation's CIBA rules, with the installation's switch and limits (read-only here).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `enabled` | boolean | yes |  |
+| `push` | boolean | yes |  |
+| `email` | boolean | yes |  |
+| `sms` | boolean | yes |  |
+| `account` | boolean | yes |  |
+| `requireBindingMessage` | boolean | yes |  |
+| `defaultExpirySeconds` | integer | yes |  |
+| `installationEnabled` | boolean | yes |  |
+| `maxExpirySeconds` | integer | yes |  |
+| `interval` | integer | yes |  |
+| `maxPendingPerUser` | integer | yes |  |
+| `endpoint` | string | yes |  |
 
 ### ClaimMapping
 
@@ -4482,6 +4824,39 @@ What an administrator enters at the service provider: Nexid's IdP endpoints and 
 | `acsUrl` | string | yes |  |
 | `signingCertificates` | array of [CertificateView](#schema-certificateviewcontracts) | yes |  |
 
+### InitialAccessTokenInput
+
+<a id="schema-initialaccesstokeninputcontracts"></a>
+
+C# type `InitialAccessTokenInputContracts`.
+
+A new initial access token (RFC 7591 §3): a name, and optionally an expiry and a number of registrations.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `name` | string | yes |  |
+| `expiresInDays` | integer, nullable | no |  |
+| `maxUses` | integer, nullable | no |  |
+
+### InitialAccessTokenView
+
+<a id="schema-initialaccesstokenviewcontracts"></a>
+
+C# type `InitialAccessTokenViewContracts`.
+
+An initial access token without its value (shown only once, at creation).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+| `name` | string | yes |  |
+| `createdAt` | string (date-time) | yes |  |
+| `expiresAt` | string (date-time), nullable | no |  |
+| `maxUses` | integer, nullable | no |  |
+| `uses` | integer | yes |  |
+| `revokedAt` | string (date-time), nullable | no |  |
+| `usable` | boolean | yes |  |
+
 ### ItemDecisionInput
 
 <a id="schema-itemdecisioninputcontracts"></a>
@@ -4743,6 +5118,14 @@ C# type `OAuthSettingsInputContracts`.
 | `allowRefreshTokens` | boolean | yes |  |
 | `allowDeviceFlow` | boolean | yes |  |
 | `authorizationScopes` | array of string, nullable | no | Scopes of the authorization services this client may request (`authz.check`, `authz.read`, `authz.admin`); tokens granted them carry the audience `nexid-authz`. Null or empty: none. |
+| `resources` | array of string, nullable | no | API resources (RFC 8707 identifiers) the client may request tokens for with `resource=`. Null: unchanged. |
+| `tokenExchange` | boolean, nullable | no | RFC 8693: allow this client to exchange tokens (confidential clients only). Null: unchanged. |
+| `tokenExchangeMode` | string, nullable | no | `delegation` (records the caller in `act`) or `impersonation`. Null: unchanged. |
+| `servedResources` | array of string, nullable | no | API resources this client serves: tokens issued for them are the ones it may exchange. Null: unchanged. |
+| `ciba` | boolean, nullable | no |  |
+| `cibaDeliveryMode` | string, nullable | no |  |
+| `cibaNotificationEndpoint` | string, nullable | no |  |
+| `cibaUserCode` | boolean, nullable | no |  |
 
 ### OAuthSettingsView
 
@@ -4760,6 +5143,14 @@ C# type `OAuthSettingsViewContracts`.
 | `allowRefreshTokens` | boolean | yes |  |
 | `allowDeviceFlow` | boolean | yes |  |
 | `authorizationScopes` | array of string, nullable | no |  |
+| `resources` | array of string, nullable | no |  |
+| `tokenExchange` | boolean | no | Default `false`. |
+| `tokenExchangeMode` | string | no | Default `"delegation"`. |
+| `servedResources` | array of string, nullable | no |  |
+| `ciba` | boolean | no | Default `false`. |
+| `cibaDeliveryMode` | string | no | Default `"poll"`. |
+| `cibaNotificationEndpoint` | string, nullable | no |  |
+| `cibaUserCode` | boolean | no | Default `false`. |
 
 ### Paged
 
@@ -5030,6 +5421,40 @@ C# type `RegistrationPolicyDomain`.
 | `allowedEmailDomains` | array of string | yes |  |
 | `privacyPolicyVersion` | string, nullable | no |  |
 
+### RegistrationPolicyInput
+
+<a id="schema-registrationpolicyinputcontracts"></a>
+
+C# type `RegistrationPolicyInputContracts`.
+
+An organisation's client-registration rules.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `mode` | string | yes | `off`, `token` (initial access token required) or `open` (anonymous MCP clients, restricted). |
+| `clientMetadataDocuments` | boolean | yes |  |
+| `trustedClientDomains` | array of string, nullable | no |  |
+| `unusedClientDays` | integer | yes |  |
+
+### RegistrationPolicyView
+
+<a id="schema-registrationpolicyviewcontracts"></a>
+
+C# type `RegistrationPolicyViewContracts`.
+
+The rules, plus what the installation allows (`Nexid:OAuth:Registration`) and the endpoints clients use: an organisation cannot turn on what the installation has turned off.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `mode` | string | yes |  |
+| `clientMetadataDocuments` | boolean | yes |  |
+| `trustedClientDomains` | array of string | yes |  |
+| `unusedClientDays` | integer | yes |  |
+| `installationEnabled` | boolean | yes |  |
+| `installationMetadataDocuments` | boolean | yes |  |
+| `isDefaultTenant` | boolean | yes |  |
+| `registrationEndpoint` | string | yes |  |
+
 ### RelyingPartyInput
 
 <a id="schema-relyingpartyinputcontracts"></a>
@@ -5166,6 +5591,26 @@ C# type `SecretResponseContracts`.
 | Property | Type | Required | Description |
 |---|---|---|---|
 | `clientSecret` | string | yes |  |
+
+### SelfRegisteredClientView
+
+<a id="schema-selfregisteredclientviewcontracts"></a>
+
+C# type `SelfRegisteredClientViewContracts`.
+
+A client that registered itself (`dynamic`) or is identified by its metadata document (`cimd`).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `applicationId` | string (uuid) | yes |  |
+| `clientId` | string | yes |  |
+| `name` | string, nullable | no |  |
+| `source` | string | yes |  |
+| `redirectUris` | array of string | yes |  |
+| `softwareId` | string, nullable | no |  |
+| `createdAt` | string (date-time) | yes |  |
+| `lastUsedAt` | string (date-time), nullable | no |  |
+| `expiresAt` | string (date-time) | yes |  |
 
 ### ServiceAccountCreated
 

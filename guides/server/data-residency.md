@@ -3,7 +3,7 @@ title: Configuring data residency
 summary: Keep each organisation's personal data in its region — one installation per region, a region chosen at sign-up, requests for another region's organisations redirected there, and outbound transfers (SIEM webhooks, e-mail, SMS and push providers) limited to allowed destinations.
 category: Server
 section: Configuration
-order: 13
+order: 14
 ---
 
 # Configuring data residency

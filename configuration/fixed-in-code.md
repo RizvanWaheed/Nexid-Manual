@@ -39,6 +39,7 @@ These values are constants in the source code. They are not configuration: chang
 | [gateway](#gateway) | 2 |
 | [ldap](#ldap) | 1 |
 | [ldapserver](#ldapserver) | 2 |
+| [oauth](#oauth) | 5 |
 | [oidc, oauth](#oidc-oauth) | 1 |
 | [privacy](#privacy) | 1 |
 | [radius](#radius) | 5 |
@@ -54,12 +55,12 @@ In `src/Services/Protocol.Shared/Nexid.Protocols.OpenIddict`.
 
 | Constant | Value | Meaning | File |
 |---|---|---|---|
-| `SetAccessTokenLifetime` | 15 min | Lifetime of OAuth / OIDC access tokens. Clients renew them with the refresh token. | `OpenIddictServerSetup.cs:49` |
-| `SetAuthorizationCodeLifetime` | 2 min | Lifetime of an OAuth authorization code (between the redirect and the token request). | `OpenIddictServerSetup.cs:48` |
-| `SetDeviceCodeLifetime` | 10 min | Lifetime of a device code (RFC 8628). | `OpenIddictServerSetup.cs:52` |
-| `SetIdentityTokenLifetime` | 15 min | Lifetime of OIDC ID tokens. | `OpenIddictServerSetup.cs:50` |
-| `SetRefreshTokenLifetime` | 14 days | Lifetime of a refresh token. Each refresh returns a new one, which gets a new lifetime. A refresh is also refused once the user's Nexid session has ended. | `OpenIddictServerSetup.cs:51` |
-| `SetUserCodeLifetime` | 10 min | Lifetime of the user code shown by a device. | `OpenIddictServerSetup.cs:53` |
+| `SetAccessTokenLifetime` | 15 min | Lifetime of OAuth / OIDC access tokens. Clients renew them with the refresh token. | `OpenIddictServerSetup.cs:69` |
+| `SetAuthorizationCodeLifetime` | 2 min | Lifetime of an OAuth authorization code (between the redirect and the token request). | `OpenIddictServerSetup.cs:68` |
+| `SetDeviceCodeLifetime` | 10 min | Lifetime of a device code (RFC 8628). | `OpenIddictServerSetup.cs:72` |
+| `SetIdentityTokenLifetime` | 15 min | Lifetime of OIDC ID tokens. | `OpenIddictServerSetup.cs:70` |
+| `SetRefreshTokenLifetime` | 14 days | Lifetime of a refresh token. Each refresh returns a new one, which gets a new lifetime. A refresh is also refused once the user's Nexid session has ended. | `OpenIddictServerSetup.cs:71` |
+| `SetUserCodeLifetime` | 10 min | Lifetime of the user code shown by a device. | `OpenIddictServerSetup.cs:73` |
 
 ## Nexid.Auth.Application (identity services)
 
@@ -300,6 +301,18 @@ In `src/Services/Protocol.LdapServer/Nexid.Protocol.LdapServer.Infrastructure/Pr
 |---|---|---|---|
 | `LdapCodecProtocol.MaxFilterDepth` | 32 | Deepest nesting of an LDAP search filter. | `LdapCodecProtocol.cs:12` |
 | `Pbkdf2SecretHasherSecurity.Iterations` | 20,000 | PBKDF2 iterations for LDAP bind secrets. | `Pbkdf2SecretHasherSecurity.cs:14` |
+
+## oauth
+
+In `src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Domain`.
+
+| Constant | Value | Meaning | File |
+|---|---|---|---|
+| `ApiResourcePolicy.MaxScopes` | 50 |  | `ApiResourcePolicy.cs:9` |
+| `CibaRules.MaxBindingMessage` | 64 |  | `CibaRules.cs:23` |
+| `CibaRules.MaxUserCode` | 32 |  | `CibaRules.cs:25` |
+| `CibaRules.MinUserCode` | 4 |  | `CibaRules.cs:24` |
+| `SelfRegistrationRules.MaxRedirectUris` | 10 |  | `SelfRegistrationRules.cs:15` |
 
 ## oidc, oauth
 

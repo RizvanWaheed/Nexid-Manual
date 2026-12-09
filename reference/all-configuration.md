@@ -283,6 +283,60 @@ Read by: `ldapserver`. Defined in `src/Services/Protocol.LdapServer/Nexid.Protoc
 | `Nexid:LdapServer:CacheSeconds` | `60` | integer | How long a directory view is cached per application. |
 | `Nexid:LdapServer:MaxFailedBinds` | `5` | integer | Failed binds after which a connection is closed. |
 
+## Nexid:OAuth
+
+`Nexid:OAuth`: API resources (RFC 8707) defined by the installation. They appear in every organisation's Admin → API resources (or only in the organisations listed in `Tenants`), read-only, next to the ones the organisation adds itself — for APIs shared by all organisations, such as a hosted MCP server.
+
+Read by: `oauth`. Defined in `src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Application/Options/ResourceCatalogOptions.cs`.
+
+| Key | Default | Type | Description |
+|---|---|---|---|
+| `Nexid:OAuth:Resources` | — | array of ApiResourceSeed |  |
+
+## Nexid:OAuth:Ciba
+
+`Nexid:OAuth:Ciba`: OpenID Connect Client-Initiated Backchannel Authentication for the whole installation. Each organisation turns it on and chooses how its users are asked in Admin › Agent approvals.
+
+Read by: `oauth`. Defined in `src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Application/Options/CibaOptions.cs`.
+
+| Key | Default | Type | Description |
+|---|---|---|---|
+| `Nexid:OAuth:Ciba:Enabled` | `true` | boolean | Off: no backchannel authentication endpoint, whatever the organisations chose (and none advertised). |
+| `Nexid:OAuth:Ciba:MaxExpiry` | `TimeSpan.FromMinutes(10)` | string (duration) | Longest lifetime of a request, whatever the client or the organisation asks. |
+| `Nexid:OAuth:Ciba:Interval` | `5` | integer | Seconds a polling client waits between token requests (grows by 5 on `slow_down`). |
+| `Nexid:OAuth:Ciba:MaxPendingPerUser` | `3` | integer | Pending requests one user can have at a time; more are refused (protects users from prompt floods). |
+| `Nexid:OAuth:Ciba:NotificationTimeout` | `TimeSpan.FromSeconds(5)` | string (duration) | Ping mode: time allowed to deliver a notification to the client. |
+| `Nexid:OAuth:Ciba:AllowHttpLoopbackNotifications` | `false` | boolean | Development only: allow http notification endpoints on loopback addresses. |
+
+## Nexid:OAuth:Registration
+
+`Nexid:OAuth:Registration`: OAuth 2.0 Dynamic Client Registration (RFC 7591/7592) and client ID metadata documents for the whole installation. Each organisation then chooses its own mode in Admin → Client registration.
+
+Read by: `oauth`. Defined in `src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Application/Options/ClientRegistrationOptions.cs`.
+
+| Key | Default | Type | Description |
+|---|---|---|---|
+| `Nexid:OAuth:Registration:Enabled` | `true` | boolean | Off: no registration endpoint and no metadata documents, whatever the organisations chose. |
+| `Nexid:OAuth:Registration:ClientMetadataDocuments` | `true` | boolean | Off: client ID metadata documents are refused everywhere (and not advertised). |
+| `Nexid:OAuth:Registration:DefaultTenant` | — | string (optional) | The organisation (slug) self-registering clients belong to when the request names none (no `?tenant=`, no organisation hostname, no initial access token). Empty: such registrations are refused. |
+| `Nexid:OAuth:Registration:MaxRegistrationsPerHour` | `20` | integer | Registrations per client IP address per hour (each replica counts its own). |
+| `Nexid:OAuth:Registration:MetadataDocumentTimeout` | `TimeSpan.FromSeconds(5)` | string (duration) | Metadata documents: time allowed to fetch one, largest accepted, and how long a fetched one is reused. |
+| `Nexid:OAuth:Registration:MetadataDocumentMaxBytes` | `5 * 1024` | integer |  |
+| `Nexid:OAuth:Registration:MetadataDocumentRefresh` | `TimeSpan.FromHours(1)` | string (duration) |  |
+| `Nexid:OAuth:Registration:AllowPrivateNetworks` | `false` | boolean | Development only: allow metadata documents on private or loopback addresses (refused otherwise, against SSRF). |
+
+## Nexid:OAuth:TokenExchange
+
+`Nexid:OAuth:TokenExchange`: limits of OAuth 2.0 Token Exchange (RFC 8693) for the whole installation.
+
+Read by: `oauth`. Defined in `src/Services/Protocol.OAuth/Nexid.Protocol.OAuth.Application/Options/TokenExchangeOptions.cs`.
+
+| Key | Default | Type | Description |
+|---|---|---|---|
+| `Nexid:OAuth:TokenExchange:Enabled` | `true` | boolean | Off: no client can exchange tokens, whatever its settings. |
+| `Nexid:OAuth:TokenExchange:MaxDelegationDepth` | `3` | integer | Most actors one token may record (nested `act`): an agent calling an API calling an API… (1–10). |
+| `Nexid:OAuth:TokenExchange:MaxLifetime` | `TimeSpan.FromMinutes(15)` | string (duration) | Longest lifetime of an exchanged token; it never outlives the subject token either. |
+
 ## Nexid:Otp
 
 One-time codes, magic links and push approval (section `Nexid:Otp`). Organisations choose which methods they use (Admin → Settings → Sign-in methods); this section configures how codes are made and how they are delivered.
@@ -334,6 +388,26 @@ Read by: `radius`. Defined in `src/Services/Protocol.Radius/Nexid.Protocol.Radiu
 | `Nexid:Radius:PublicHost` | `localhost` | string | Host name shown to administrators for NAS configuration. |
 | `Nexid:Radius:PublicPort` | `1812` | integer | Port shown to administrators for NAS configuration. |
 | `Nexid:Radius:MaxConcurrency` | `256` | integer | Concurrent Access-Requests being processed; excess datagrams are dropped (the NAS retransmits). |
+
+## Nexid:ResourceServer
+
+Configuration of an API protected by Nexid (section `Nexid:ResourceServer`).
+
+Read by: `authorization services`. Defined in `src/Sdk/Nexid.AspNetCore.ResourceServer/NexidResourceServerOptions.cs`.
+
+| Key | Default | Type | Description |
+|---|---|---|---|
+| `Nexid:ResourceServer:Authority` | `""` | string | Nexid's issuer, e.g. `https://id.contoso.com`. Keys and discovery are fetched from it. |
+| `Nexid:ResourceServer:Resource` | `""` | string | This API's resource identifier (RFC 8707), exactly as registered in Admin → API resources, e.g. `https://mcp.contoso.com/mcp`. Tokens must carry it as their audience; it is also the public URL the metadata document is derived from. |
+| `Nexid:ResourceServer:Scopes` | — | array of string | Scopes this API accepts (published as `scopes_supported`). |
+| `Nexid:ResourceServer:ResourceName` | — | string (optional) | RFC 9728 optional fields. |
+| `Nexid:ResourceServer:DocumentationUrl` | — | string (optional) |  |
+| `Nexid:ResourceServer:PolicyUrl` | — | string (optional) |  |
+| `Nexid:ResourceServer:TermsUrl` | — | string (optional) |  |
+| `Nexid:ResourceServer:Organisation` | — | string (optional) | The Nexid organisation (slug) the resource belongs to. When set, the metadata document is the one Nexid hosts for the resource (so changes made in the admin console reach clients without redeploying), cached for `MetadataCacheDuration`; the local settings above are the fallback when Nexid cannot be reached. |
+| `Nexid:ResourceServer:MetadataCacheDuration` | `TimeSpan.FromMinutes(5)` | string (duration) |  |
+| `Nexid:ResourceServer:AccessTokensOnly` | `true` | boolean | Only access tokens (`typ: at+jwt`, RFC 9068), never ID tokens. On by default. |
+| `Nexid:ResourceServer:RequireHttpsMetadata` | `true` | boolean | Off only for a local Nexid over plain http. |
 
 ## Nexid:Retention
 

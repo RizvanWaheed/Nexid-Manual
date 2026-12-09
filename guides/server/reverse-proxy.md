@@ -2,6 +2,8 @@
 title: Using a reverse proxy
 summary: Learn how to run Nexid behind NGINX and Keepalived.
 category: Server
+section: Setup
+order: 6
 ---
 
 # Using a reverse proxy

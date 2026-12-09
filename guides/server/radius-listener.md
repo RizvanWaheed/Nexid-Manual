@@ -2,6 +2,8 @@
 title: Configuring the RADIUS listener
 summary: Learn how to run the RADIUS server for VPN, Wi-Fi and network devices.
 category: Server
+section: Listeners
+order: 2
 ---
 
 # Configuring the RADIUS listener
