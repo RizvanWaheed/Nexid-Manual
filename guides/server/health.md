@@ -2,8 +2,6 @@
 title: Enabling health checks
 summary: Learn how to use the liveness and readiness endpoints.
 category: Server
-section: Monitoring
-order: 1
 ---
 
 # Enabling health checks

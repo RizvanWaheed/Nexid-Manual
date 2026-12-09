@@ -3,7 +3,7 @@ title: Configuring e-mail
 summary: Send e-mail confirmations, password resets and invitations through your SMTP server or a relay service.
 category: Server
 section: Configuration
-order: 8
+order: 10
 ---
 
 # Configuring e-mail

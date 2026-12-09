@@ -2,8 +2,6 @@
 title: Configuring the database
 summary: Learn how to run Nexid on PostgreSQL, SQL Server, Oracle or MySQL.
 category: Server
-section: Configuration
-order: 4
 ---
 
 # Configuring the database

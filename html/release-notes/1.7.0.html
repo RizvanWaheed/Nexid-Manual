@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexid 1.7.0 - Nexid 1.7.0</title>
+<meta name="description" content="Privacy and GDPR — per-purpose consent records, a consent screen for third-party applications, connected apps, data residency per region. MFA by e-mail and SMS code and push approval with number matching; passwordless e-mail links and one-time codes (new otp module). Enterprise SSO — home-realm discovery routes users to their company&#x27;s identity provider from their e-mail domain, with DNS-verified domains and SSO-only enforcement. All managed from configuration and the admin console.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/highlight.css">
+<script src="../assets/js/search-index.js" defer></script>
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body class="kind-release-notes" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../index.html">Documentation</a><a href="../guides/index.html">Guides</a><a href="../diagrams/index.html">Diagrams</a><a href="../reference/admin-rest-api.html">API</a><a href="../configuration/index.html">Configuration</a><a href="1.7.0.html" class="active">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.7.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="book-layout">
+  <aside class="booktoc" id="sidenav" aria-label="Table of contents">
+    <div class="booktoc-head"><div class="booktoc-product">Nexid 1.7.0</div><div class="booktoc-title">Nexid 1.7.0</div>
+      <input type="search" class="toc-filter" placeholder="Filter contents" aria-label="Filter table of contents"></div>
+    <ul class="toc-list numbered"><li><a href="#multi-factor-authentication-e-mail-and-sms-codes-push-approval">Multi-factor authentication: e-mail and SMS codes, push approval</a></li><li><a href="#passwordless-e-mail-links-and-one-time-codes">Passwordless: e-mail links and one-time codes</a></li><li><a href="#enterprise-sso-home-realm-discovery">Enterprise SSO: home-realm discovery</a></li><li><a href="#privacy-and-gdpr">Privacy and GDPR</a></li><li><a href="#admin-console">Admin console</a></li><li><a href="#apis">APIs</a></li><li><a href="#upgrading">Upgrading</a></li><li><a href="#fixes">Fixes</a></li></ul>
+  </aside>
+  <main id="main" class="book-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Documentation</a><span class="sep">›</span><span>Release notes</span></nav>
+    <header class="book-head"><div class="book-product">Nexid 1.7.0</div><h1>Nexid 1.7.0</h1><p class="lead">Privacy and GDPR — per-purpose consent records, a consent screen for third-party applications, connected apps, data residency per region. MFA by e-mail and SMS code and push approval with number matching; passwordless e-mail links and one-time codes (new otp module). Enterprise SSO — home-realm discovery routes users to their company&#x27;s identity provider from their e-mail domain, with DNS-verified domains and SSO-only enforcement. All managed from configuration and the admin console.</p></header>
+    <article class="content book"><p>Everything new is off until it is configured: the <code>otp</code> module is optional, organisations turn methods on in Admin → Settings, and applications opt in to consent and e-mail sign-in in their policy. Upgrading changes nothing for existing organisations.</p>
+<h2 id="multi-factor-authentication-e-mail-and-sms-codes-push-approval"><a class="anchor" href="#multi-factor-authentication-e-mail-and-sms-codes-push-approval" aria-hidden="true">#</a>Multi-factor authentication: e-mail and SMS codes, push approval</h2>
+<p>New module <code>otp</code> (<code>src/Services/Auth.Otp</code>; Compose profile <code>otp</code>, Helm, Kustomize, Swarm), see <a href="../guides/server/codes-and-push.html">Configuring codes, e-mail links and push</a>:</p>
+<ul>
+<li><strong>E-mail codes</strong> to the confirmed address, <strong>SMS codes</strong> to a confirmed phone number, <strong>push approval</strong> on a registered phone, offered on the MFA page next to authenticator apps, passkeys and biometrics. The second factor is always of another kind than the first.</li>
+<li><strong>SMS providers</strong> (<code>Nexid:Otp:Sms</code>): Twilio, a signed webhook, any HTTP SMS API from a URL/body template (national bulk-SMS gateways), or <code>Log</code> for development (refused in Production). Per-organisation allow-list of country codes.</li>
+<li><strong>Push providers</strong> (<code>Nexid:Otp:Push</code>): Firebase Cloud Messaging, Apple Push Notification service, a signed webhook, or polling. <strong>Number matching</strong> (on by default) against MFA fatigue. Phones are registered by QR code; every phone request is signed with a P-256 device key and a strictly increasing timestamp.</li>
+<li>Account → Security → <em>Codes and phone approval</em>: turn e-mail codes on, add and confirm a phone number, add or remove phones.</li>
+<li>A reference phone authenticator, <code>examples/node/src/clients/push-authenticator.ts</code>, documents the device protocol and lets you try push approval without a mobile app.</li>
+</ul>
+<p>Codes are 6–10 digits, hashed and bound to their challenge, limited in attempts, resends and sends per hour. Asking for a code for an unknown address answers as for a known one and sends nothing.</p>
+<h2 id="passwordless-e-mail-links-and-one-time-codes"><a class="anchor" href="#passwordless-e-mail-links-and-one-time-codes" aria-hidden="true">#</a>Passwordless: e-mail links and one-time codes</h2>
+<ul>
+<li><strong>E-mail links</strong> (magic links), optionally bound to the browser that asked for them, and <strong>one-time sign-in codes</strong> by e-mail. An application allows them with the new <em>E-mail link</em> sign-in method (<code>LoginMethods</code> flag <code>128</code>).</li>
+<li>Users with a second factor are still asked for it after a passwordless sign-in.</li>
+</ul>
+<h2 id="enterprise-sso-home-realm-discovery"><a class="anchor" href="#enterprise-sso-home-realm-discovery" aria-hidden="true">#</a>Enterprise SSO: home-realm discovery</h2>
+<p>See <a href="../guides/server/enterprise-sso.html">Routing users to their company's identity provider</a>:</p>
+<ul>
+<li>Admin → Settings → <em>Domain routing</em> routes an e-mail domain (optionally with subdomains) to an OpenID Connect or SAML identity provider. The sign-in page asks for the address first and sends routed users straight to their provider with a <code>login_hint</code>. An OpenID Connect <code>login_hint</code> from the application does the same without the extra step.</li>
+<li>Domains are proven with a DNS TXT record (<code>_nexid-verification.&lt;domain&gt;</code>) before they are used (<code>Nexid:DomainRouting:RequireVerification</code>).</li>
+<li><strong>SSO only</strong>: the domain's users cannot sign in with a password, e-mail link or e-mail code (<code>sso_required</code>); administrators keep password sign-in for break-glass.</li>
+</ul>
+<h2 id="privacy-and-gdpr"><a class="anchor" href="#privacy-and-gdpr" aria-hidden="true">#</a>Privacy and GDPR</h2>
+<p>See <a href="../guides/server/privacy-and-consent.html">Configuring privacy and consent</a> and <a href="../guides/server/data-residency.html">Configuring data residency</a>:</p>
+<ul>
+<li><strong>Processing purposes</strong> with their legal basis (GDPR art. 6) and a version. Consent purposes are asked after sign-in; users agree or withdraw in Account → Privacy at any time. Every answer is a new record with the purpose version, time, source, IP address and browser, and an audit event. A material change asks everyone again. Per-purpose counts in Admin → Privacy; consents are in the privacy export and deleted on erasure.</li>
+<li><strong>Consent screen for third-party applications.</strong> Applications were all treated as already consented; an OpenID Connect application with <em>Require user consent</em> now shows the user what it asks for, with its privacy policy and terms, and stores the grant. <code>prompt=consent</code> asks again, <code>prompt=none</code> without a grant returns <code>consent_required</code>.</li>
+<li><strong>Connected apps</strong> in Account → Security: see and revoke grants; revoking also revokes the application's tokens.</li>
+<li><strong>Data residency</strong> (<code>Nexid:Residency</code>): one installation per region; new organisations are stamped with the region; the sign-up page offers the regions; requests for another region's organisation answer <code>421 data_residency</code> and the console moves there. Organisations can <strong>restrict transfers</strong>: SIEM webhooks only to allowed hosts, and e-mail, SMS and push only through processors declared in the region.</li>
+</ul>
+<h2 id="admin-console"><a class="anchor" href="#admin-console" aria-hidden="true">#</a>Admin console</h2>
+<p>Admin → Settings has three new tabs: <em>Sign-in methods</em>, <em>Domain routing</em> and <em>Privacy &amp; residency</em>. Admin → Privacy has <em>Processing purposes</em>. The application policy has <em>E-mail link</em>, <em>Require user consent</em>, <em>Privacy policy URL</em> and <em>Terms of service URL</em>.</p>
+<h2 id="apis"><a class="anchor" href="#apis" aria-hidden="true">#</a>APIs</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Endpoints</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Sign-in</td>
+<td><code>POST /api/auth/otp/email/start</code>, <code>…/email/verify</code>, <code>…/link/redeem</code>, <code>…/mfa/send</code>, <code>…/mfa/verify</code>, <code>…/mfa/push/start</code>, <code>…/mfa/push/status</code>; <code>POST /api/auth/discover</code>; <code>GET</code>/<code>POST /api/auth/consent</code></td>
+</tr>
+<tr class="even">
+<td>Phone app</td>
+<td><code>POST /api/auth/otp/push/devices/activate</code>, <code>GET …/devices/{id}/challenges</code>, <code>POST …/challenges/{id}/respond</code>, <code>PUT …/devices/{id}/token</code></td>
+</tr>
+<tr class="odd">
+<td>Account</td>
+<td><code>/api/account/otp/**</code>, <code>/api/account/connected-apps</code>, <code>/api/account/privacy/consents</code></td>
+</tr>
+<tr class="even">
+<td>Admin</td>
+<td><code>/api/admin/tenant/sign-in-methods</code>, <code>/api/admin/tenant/residency</code>, <code>/api/admin/tenant/domains/**</code>, <code>/api/admin/privacy/purposes/**</code>, <code>/api/admin/privacy/consents/**</code></td>
+</tr>
+<tr class="odd">
+<td>Public</td>
+<td><code>GET /api/onboarding/regions</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="upgrading"><a class="anchor" href="#upgrading" aria-hidden="true">#</a>Upgrading</h2>
+<ul>
+<li>Database: new schema <code>otp</code>; new tenant columns (sign-in methods, data residency) and table <code>DomainRoutes</code>; new privacy tables for purposes and consent records. They are created at start-up like every Nexid schema.</li>
+<li>Images and manifests are tagged <code>1.7.0</code>. Add <code>otp</code> to <code>Nexid:Modules</code> to use codes, links and push.</li>
+<li>Assertions from the otp service are accepted by the session service: e-mail code or link as a first factor; e-mail or SMS code or push as a second factor. SMS and push never sign anyone in.</li>
+</ul>
+<h2 id="fixes"><a class="anchor" href="#fixes" aria-hidden="true">#</a>Fixes</h2>
+<ul>
+<li>Every e-mail Nexid sends (confirmations, password resets, invitations) now honours the organisation's transfer restrictions, not only codes and links.</li>
+</ul>
+</article>
+    <footer class="sitefoot"><span>Nexid 1.7.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../release-notes/1.7.0.md">View source</a></span></footer>
+  </main>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

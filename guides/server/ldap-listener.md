@@ -2,8 +2,6 @@
 title: Configuring the LDAP listener
 summary: Learn how to run the LDAPv3 server that legacy applications bind to.
 category: Server
-section: Listeners
-order: 1
 ---
 
 # Configuring the LDAP listener

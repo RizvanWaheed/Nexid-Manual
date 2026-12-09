@@ -2,8 +2,6 @@
 title: Logging, monitoring and alerts
 summary: Learn how to collect logs, watch the event bus and alert on problems.
 category: Server
-section: Monitoring
-order: 2
 ---
 
 # Logging, monitoring and alerts

@@ -62,7 +62,7 @@ Java, Python and PHP (plus Angular and React SPAs), with a seed script for the l
 
 ## Release notes
 
-[1.6.0](release-notes/1.6.0.md) · [1.5.0](release-notes/1.5.0.md) · [1.4.1](release-notes/1.4.1.md) · [1.4.0](release-notes/1.4.0.md) · [1.3.0](release-notes/1.3.0.md) · [1.2.0](release-notes/1.2.0.md) · [1.1.0](release-notes/1.1.0.md) · [1.0.0](release-notes/1.0.0.md)
+[1.7.0](release-notes/1.7.0.md) · [1.6.0](release-notes/1.6.0.md) · [1.5.0](release-notes/1.5.0.md) · [1.4.1](release-notes/1.4.1.md) · [1.4.0](release-notes/1.4.0.md) · [1.3.0](release-notes/1.3.0.md) · [1.2.0](release-notes/1.2.0.md) · [1.1.0](release-notes/1.1.0.md) · [1.0.0](release-notes/1.0.0.md)
 
 ## Writing documentation
 

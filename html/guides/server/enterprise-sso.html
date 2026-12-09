@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing users to their company&#x27;s identity provider - Nexid 1.7.0</title>
+<meta name="description" content="Home-realm discovery — users type their e-mail address and are sent straight to their company&#x27;s OpenID Connect or SAML identity provider. Prove each domain with a DNS TXT record, and make domains SSO-only.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.7.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.7.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li><li><a href="../applications/native-apps.html">Configuring mobile and native apps</a></li></ul><div class="side-cat">Server</div><ul><li class="side-sub">Setup</li><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li class="side-sub">Configuration</li><li><a href="authentication.html">Configuring authentication</a></li><li><a href="codes-and-push.html">Configuring codes, e-mail links and push</a></li><li><a href="enterprise-sso.html" class="current" aria-current="page">Routing users to their company&#x27;s identity provider</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="biometrics.html">Configuring biometrics</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="email.html">Configuring e-mail</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="privacy-and-consent.html">Configuring privacy and consent</a></li><li><a href="data-residency.html">Configuring data residency</a></li><li><a href="data-retention.html">Configuring data retention</a></li><li class="side-sub">Listeners</li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li class="side-sub">Monitoring</li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Routing users to their company&#x27;s identity provider</h1><p class="lead">Home-realm discovery — users type their e-mail address and are sent straight to their company&#x27;s OpenID Connect or SAML identity provider. Prove each domain with a DNS TXT record, and make domains SSO-only.</p></header>
+    <article class="content"><p>With domain routing, the sign-in page asks for the e-mail address first. When its domain belongs to a company with its own identity provider (Microsoft Entra ID, Okta, Google Workspace, ADFS, any OpenID Connect or SAML 2.0 provider), the browser goes straight there, with the address passed on as a login hint. Everyone else continues with the methods the application allows.</p>
+<p>It needs the <code>federation</code> module (OpenID Connect providers) or the <code>saml</code> module (SAML providers), and at least one provider added in Admin → <strong>Social &amp; OIDC federation</strong> or <strong>SAML federation</strong>.</p>
+<h2 id="adding-a-domain"><a class="anchor" href="#adding-a-domain" aria-hidden="true">#</a>Adding a domain</h2>
+<p>Admin → <strong>Settings</strong> → <em>Domain routing</em>:</p>
+<ol type="1">
+<li><p>Enter the e-mail domain (<code>contoso.com</code>) and pick the identity provider. <em>Include subdomains</em> also routes <code>eu.contoso.com</code>, <code>uk.contoso.com</code> and so on.</p></li>
+<li><p>Create the TXT record the page shows at the domain's DNS provider:</p>
+<pre class="text"><code>_nexid-verification.contoso.com.  TXT  &quot;nexid-verification=6Jq…&quot;</code></pre></li>
+<li><p>Select <em>Verify</em>. Nexid looks the record up; when it carries the token, the domain is verified and routing starts. DNS changes can take a while to appear; verify again later if the record is not found yet.</p></li>
+</ol>
+<p>Until it is verified, a domain is not used: an organisation cannot route, or lock out, addresses of a domain it does not control. A domain can be routed once per organisation; different organisations may each route it.</p>
+<p>Domains are stored lower-case, internationalised names in punycode (<code>bücher.de</code> → <code>xn--bcher-kva.de</code>). Wildcards are not accepted: use <em>Include subdomains</em>. A suffix is never a subdomain: a route for <code>contoso.com</code> does not match <code>evilcontoso.com</code>.</p>
+<h2 id="sso-only"><a class="anchor" href="#sso-only" aria-hidden="true">#</a>SSO only</h2>
+<p><em>SSO only</em> makes the identity provider the only way in for the domain's users:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>With <em>SSO only</em></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Password (including LDAP-backed passwords)</td>
+<td>Refused with <code>sso_required</code> after the password is checked, so it reveals nothing to someone who does not know the password</td>
+</tr>
+<tr class="even">
+<td>E-mail links and e-mail sign-in codes</td>
+<td>Not sent (the page answers as for an unknown address)</td>
+</tr>
+<tr class="odd">
+<td>Passkeys, biometrics, Windows sign-in</td>
+<td>Unchanged: they are bound to an account the user already set up</td>
+</tr>
+</tbody>
+</table></div>
+<p>Administrators of the organisation keep password sign-in, so a broken identity provider cannot lock everyone out (break-glass). Protect those accounts with MFA.</p>
+<h2 id="installation-settings"><a class="anchor" href="#installation-settings" aria-hidden="true">#</a>Installation settings</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:DomainRouting:RequireVerification</code></td>
+<td><code>true</code></td>
+<td><code>false</code> routes a domain as soon as it is added. Only for development or installations with a single, trusted organisation.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:DomainRouting:RecordName</code></td>
+<td><code>_nexid-verification</code></td>
+<td>The DNS label of the TXT record, in front of the domain.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The tenant service resolves the TXT record with the host's DNS resolvers.</p>
+<h2 id="for-applications"><a class="anchor" href="#for-applications" aria-hidden="true">#</a>For applications</h2>
+<p>Applications can skip the e-mail step: an OpenID Connect request with <code>login_hint=alice@contoso.com</code> goes to Nexid's sign-in page with the address filled in, and a SAML provider can be started directly with the path the discovery API returns. <code>POST /api/auth/discover</code> with <code>{"email": "…"}</code> (header <code>X-Tenant</code>) answers <code>{"startPath", "providerName", "forceSso"}</code>, or nulls when the domain is not routed.</p>
+<h2 id="related-guides"><a class="anchor" href="#related-guides" aria-hidden="true">#</a>Related guides</h2>
+<ul>
+<li><a href="authentication.html">Configuring authentication</a>: federation with OpenID Connect and SAML providers.</li>
+<li><a href="codes-and-push.html">Configuring codes, e-mail links and push</a>: the passwordless methods <em>SSO only</em> turns off.</li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="codes-and-push.html"><small>Previous</small>Configuring codes, e-mail links and push</a><a class="next" href="authorization.html"><small>Next</small>Configuring authorization</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.7.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/enterprise-sso.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#adding-a-domain">Adding a domain</a></li><li><a href="#sso-only">SSO only</a></li><li><a href="#installation-settings">Installation settings</a></li><li><a href="#for-applications">For applications</a></li><li><a href="#related-guides">Related guides</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

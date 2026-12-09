@@ -11,7 +11,7 @@ The Account REST API backs the account console: profile, credentials, sessions, 
 **Base URL** `https://{host}/api/account`. **Authentication** the user's session cookie. Every call acts on the caller only.
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 34 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 46 endpoints.
 
 ## Overview
 
@@ -21,13 +21,15 @@ The Account REST API backs the account console: profile, credentials, sessions, 
 | [approvals](#resource-approvals) | GET, POST | 2 |
 | [biometrics](#resource-biometrics) | DELETE, GET, POST | 3 |
 | [catalog](#resource-catalog) | GET | 1 |
+| [connected-apps](#resource-connected-apps) | GET | 1 |
 | [entitlements](#resource-entitlements) | GET | 1 |
 | [Linked sign-in providers](#resource-external-logins) | DELETE, GET | 2 |
 | [me](#resource-me) | GET, PUT | 2 |
 | [MFA (authenticator app)](#resource-mfa) | DELETE, GET, POST | 5 |
+| [otp](#resource-otp) | DELETE, GET, POST | 8 |
 | [Passkeys](#resource-passkeys) | DELETE, GET, PATCH, POST | 5 |
 | [Password](#resource-password) | GET, POST | 2 |
-| [Privacy (DSAR)](#resource-privacy) | GET, POST | 3 |
+| [Privacy (DSAR)](#resource-privacy) | GET, POST, PUT | 6 |
 | [Access reviews](#resource-reviews) | GET, POST | 2 |
 | [Sessions](#resource-sessions) | DELETE, GET, POST | 3 |
 
@@ -231,6 +233,29 @@ GET /api/account/catalog
 
 **Response** `200`
 
+## connected-apps
+
+<a id="resource-connected-apps"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | [`/api/account/connected-apps`](#GET--api-account-connected-apps) | List connected apps |
+
+### List connected apps
+
+<a id="GET--api-account-connected-apps"></a>
+
+```http
+GET /api/account/connected-apps
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous |
+| Service | `oidc` |
+
+**Response** `200`
+
 ## entitlements
 
 <a id="resource-entitlements"></a>
@@ -429,6 +454,151 @@ POST /api/account/mfa/totp/setup
 
 **Response** `200`: [TotpSetupResponse](#schema-totpsetupresponsecontracts)
 
+## otp
+
+<a id="resource-otp"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | [`/api/account/otp`](#GET--api-account-otp) | Get otp |
+| `POST` | [`/api/account/otp/email`](#POST--api-account-otp-email) | Email |
+| `DELETE` | [`/api/account/otp/email`](#DELETE--api-account-otp-email) | Delete email |
+| `POST` | [`/api/account/otp/push/activations`](#POST--api-account-otp-push-activations) | Create activation |
+| `DELETE` | [`/api/account/otp/push/devices/{deviceId}`](#DELETE--api-account-otp-push-devices-deviceid) | Delete device |
+| `POST` | [`/api/account/otp/sms`](#POST--api-account-otp-sms) | Create sm |
+| `DELETE` | [`/api/account/otp/sms`](#DELETE--api-account-otp-sms) | Delete sm |
+| `POST` | [`/api/account/otp/sms/confirm`](#POST--api-account-otp-sms-confirm) | Confirm |
+
+### Get otp
+
+<a id="GET--api-account-otp"></a>
+
+```http
+GET /api/account/otp
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.otp` |
+
+**Response** `200`: [OtpStatusView](#schema-otpstatusviewcontracts)
+
+### Email
+
+<a id="POST--api-account-otp-email"></a>
+
+```http
+POST /api/account/otp/email
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.otp` |
+
+**Response** `204`
+
+### Delete email
+
+<a id="DELETE--api-account-otp-email"></a>
+
+```http
+DELETE /api/account/otp/email
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.otp` |
+
+**Response** `204`
+
+### Create activation
+
+<a id="POST--api-account-otp-push-activations"></a>
+
+```http
+POST /api/account/otp/push/activations
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.otp` |
+
+**Response** `200`
+
+### Delete device
+
+<a id="DELETE--api-account-otp-push-devices-deviceid"></a>
+
+```http
+DELETE /api/account/otp/push/devices/{deviceId}
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.otp` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `deviceId` | path | string (uuid) | yes |
+
+**Response** `204`
+
+### Create sm
+
+<a id="POST--api-account-otp-sms"></a>
+
+```http
+POST /api/account/otp/sms
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [SmsStartRequest](#schema-smsstartrequestcontracts)
+
+**Response** `200`
+
+### Delete sm
+
+<a id="DELETE--api-account-otp-sms"></a>
+
+```http
+DELETE /api/account/otp/sms
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.otp` |
+
+**Response** `204`
+
+### Confirm
+
+<a id="POST--api-account-otp-sms-confirm"></a>
+
+```http
+POST /api/account/otp/sms/confirm
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [SmsConfirmRequest](#schema-smsconfirmrequestcontracts)
+
+**Response** `204`
+
 ## Passkeys
 
 <a id="resource-passkeys"></a>
@@ -579,9 +749,59 @@ POST /api/account/password
 
 | Method | Path | Summary |
 |---|---|---|
+| `GET` | [`/api/account/privacy/consents`](#GET--api-account-privacy-consents) | List consents |
+| `PUT` | [`/api/account/privacy/consents`](#PUT--api-account-privacy-consents) | Update consent |
+| `GET` | [`/api/account/privacy/consents/pending`](#GET--api-account-privacy-consents-pending) | Get pending |
 | `GET` | [`/api/account/privacy/export`](#GET--api-account-privacy-export) | Download my data |
 | `GET` | [`/api/account/privacy/requests`](#GET--api-account-privacy-requests) | List my privacy requests |
 | `POST` | [`/api/account/privacy/requests`](#POST--api-account-privacy-requests) | Submit a privacy request |
+
+### List consents
+
+<a id="GET--api-account-privacy-consents"></a>
+
+```http
+GET /api/account/privacy/consents
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `privacy` |
+
+**Response** `200`: array of [MyConsentView](#schema-myconsentviewcontracts)
+
+### Update consent
+
+<a id="PUT--api-account-privacy-consents"></a>
+
+```http
+PUT /api/account/privacy/consents
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `privacy` |
+
+**Request body** `application/json`: [ConsentChoicesInput](#schema-consentchoicesinputcontracts)
+
+**Response** `204`
+
+### Get pending
+
+<a id="GET--api-account-privacy-consents-pending"></a>
+
+```http
+GET /api/account/privacy/consents/pending
+```
+
+|  |  |
+|---|---|
+| Authorization | signed-in user |
+| Service | `privacy` |
+
+**Response** `200`: array of [ConsentPurposeView](#schema-consentpurposeviewcontracts)
 
 ### Download my data
 
@@ -860,6 +1080,52 @@ C# type `ChangePasswordRequestContracts`.
 | `currentPassword` | string, nullable | no |  |
 | `newPassword` | string | yes |  |
 
+### ConsentChoice
+
+<a id="schema-consentchoicecontracts"></a>
+
+C# type `ConsentChoiceContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `key` | string | yes |  |
+| `granted` | boolean | yes |  |
+
+### ConsentChoicesInput
+
+<a id="schema-consentchoicesinputcontracts"></a>
+
+C# type `ConsentChoicesInputContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `choices` | array of [ConsentChoice](#schema-consentchoicecontracts) | yes |  |
+| `source` | string, nullable | no | `sign-in` (the prompt after signing in) or `account`. |
+
+### ConsentLegalBasis
+
+<a id="schema-consentlegalbasis"></a>
+
+Enumeration, serialised as a string: `Consent`, `Contract`, `LegalObligation`, `VitalInterests`, `PublicTask`, `LegitimateInterests`.
+
+### ConsentPurposeView
+
+<a id="schema-consentpurposeviewcontracts"></a>
+
+C# type `ConsentPurposeViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+| `key` | string | yes |  |
+| `name` | string | yes |  |
+| `description` | string | yes |  |
+| `legalBasis` | [ConsentLegalBasis](#schema-consentlegalbasis) (enum) | yes |  |
+| `version` | integer | yes |  |
+| `askAtSignIn` | boolean | yes |  |
+| `active` | boolean | yes |  |
+| `updatedAt` | string (date-time) | yes |  |
+
 ### DecisionInput
 
 <a id="schema-decisioninputcontracts"></a>
@@ -897,6 +1163,19 @@ Enumeration, serialised as a string: `Received`, `InProgress`, `Completed`, `Rej
 C# type `DsarTypeDomain`.
 
 Enumeration, serialised as a string: `Access`, `Rectification`, `Erasure`, `Portability`.
+
+### EmailFactorView
+
+<a id="schema-emailfactorviewcontracts"></a>
+
+C# type `EmailFactorViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `available` | boolean | yes | The organisation allows e-mail codes and the installation can send e-mail. |
+| `enabled` | boolean | yes |  |
+| `address` | string, nullable | no |  |
+| `addressConfirmed` | boolean | yes |  |
 
 ### EnableTotpRequest
 
@@ -1058,6 +1337,19 @@ C# type `MyAccessRequestViewContracts`.
 | `decisionComment` | string, nullable | no |  |
 | `target` | string | yes |  |
 
+### MyConsentView
+
+<a id="schema-myconsentviewcontracts"></a>
+
+C# type `MyConsentViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `purpose` | [ConsentPurposeView](#schema-consentpurposeviewcontracts) | yes |  |
+| `granted` | boolean, nullable | no | The latest answer (null: never answered). |
+| `recordedAt` | string (date-time), nullable | no |  |
+| `upToDate` | boolean | yes | The latest answer is for the current version of the purpose. |
+
 ### MyDsarView
 
 <a id="schema-mydsarviewcontracts"></a>
@@ -1090,6 +1382,18 @@ C# type `MyReviewItemViewContracts`.
 | `campaign` | string | yes |  |
 | `dueAt` | string (date-time) | yes |  |
 | `user` | [PersonView](#schema-personviewcontracts) | yes |  |
+
+### OtpStatusView
+
+<a id="schema-otpstatusviewcontracts"></a>
+
+C# type `OtpStatusViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `email` | [EmailFactorView](#schema-emailfactorviewcontracts) | yes |  |
+| `sms` | [SmsFactorView](#schema-smsfactorviewcontracts) | yes |  |
+| `push` | [PushFactorView](#schema-pushfactorviewcontracts) | yes |  |
 
 ### PasskeyView
 
@@ -1146,6 +1450,31 @@ C# type `ProfileUpdateRequestContracts`.
 | `familyName` | string, nullable | no |  |
 | `locale` | string, nullable | no |  |
 | `phoneNumber` | string, nullable | no |  |
+
+### PushDeviceView
+
+<a id="schema-pushdeviceviewcontracts"></a>
+
+C# type `PushDeviceViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+| `name` | string | yes |  |
+| `platform` | string | yes |  |
+| `createdAt` | string (date-time) | yes |  |
+| `lastUsedAt` | string (date-time), nullable | no |  |
+
+### PushFactorView
+
+<a id="schema-pushfactorviewcontracts"></a>
+
+C# type `PushFactorViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `available` | boolean | yes |  |
+| `devices` | array of [PushDeviceView](#schema-pushdeviceviewcontracts) | yes |  |
 
 ### RecoveryCodesResponse
 
@@ -1235,6 +1564,41 @@ C# type `SessionViewContracts`.
 | `persistent` | boolean | yes |  |
 | `mfa` | boolean | yes |  |
 | `current` | boolean | yes |  |
+
+### SmsConfirmRequest
+
+<a id="schema-smsconfirmrequestcontracts"></a>
+
+C# type `SmsConfirmRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `challengeId` | string (uuid) | yes |  |
+| `code` | string | yes |  |
+
+### SmsFactorView
+
+<a id="schema-smsfactorviewcontracts"></a>
+
+C# type `SmsFactorViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `available` | boolean | yes |  |
+| `enabled` | boolean | yes |  |
+| `phone` | string, nullable | no |  |
+| `allowedCountryCodes` | array of string | yes |  |
+
+### SmsStartRequest
+
+<a id="schema-smsstartrequestcontracts"></a>
+
+C# type `SmsStartRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `phone` | string | yes | International format, e.g. `+92 300 1234567`. |
+| `locale` | string, nullable | no |  |
 
 ### SubscriptionPlan
 

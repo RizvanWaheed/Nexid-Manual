@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring codes, e-mail links and push - Nexid 1.7.0</title>
+<meta name="description" content="Turn on e-mail and SMS codes and push approval as second factors, and e-mail links and one-time codes as passwordless sign-in. Connect an SMS gateway (Twilio, a webhook or any HTTP SMS API) and a push provider (FCM, APNs, a webhook or polling).">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.7.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.7.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li><li><a href="../applications/native-apps.html">Configuring mobile and native apps</a></li></ul><div class="side-cat">Server</div><ul><li class="side-sub">Setup</li><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li class="side-sub">Configuration</li><li><a href="authentication.html">Configuring authentication</a></li><li><a href="codes-and-push.html" class="current" aria-current="page">Configuring codes, e-mail links and push</a></li><li><a href="enterprise-sso.html">Routing users to their company&#x27;s identity provider</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="biometrics.html">Configuring biometrics</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="email.html">Configuring e-mail</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="privacy-and-consent.html">Configuring privacy and consent</a></li><li><a href="data-residency.html">Configuring data residency</a></li><li><a href="data-retention.html">Configuring data retention</a></li><li class="side-sub">Listeners</li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li class="side-sub">Monitoring</li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring codes, e-mail links and push</h1><p class="lead">Turn on e-mail and SMS codes and push approval as second factors, and e-mail links and one-time codes as passwordless sign-in. Connect an SMS gateway (Twilio, a webhook or any HTTP SMS API) and a push provider (FCM, APNs, a webhook or polling).</p></header>
+    <article class="content"><p>The <code>otp</code> module adds five sign-in methods. Each is off until an organisation turns it on.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Kind</th>
+<th>What the user does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E-mail codes</td>
+<td>Second factor</td>
+<td>Types a code sent to their confirmed e-mail address</td>
+</tr>
+<tr class="even">
+<td>SMS codes</td>
+<td>Second factor</td>
+<td>Types a code sent by text message to a phone number they confirmed</td>
+</tr>
+<tr class="odd">
+<td>Push approval</td>
+<td>Second factor</td>
+<td>Approves the sign-in on a registered phone, optionally picking the number shown on screen</td>
+</tr>
+<tr class="even">
+<td>E-mail links (magic links)</td>
+<td>Passwordless sign-in</td>
+<td>Opens a link sent to their e-mail address</td>
+</tr>
+<tr class="odd">
+<td>E-mail sign-in codes</td>
+<td>Passwordless sign-in</td>
+<td>Types a code sent to their e-mail address</td>
+</tr>
+</tbody>
+</table></div>
+<p>They are configured at three levels:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>What</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Modules</code> and <code>Nexid:Otp</code></td>
+<td>That the <code>otp</code> service runs; code length and lifetimes; the SMS and push providers</td>
+<td>The installation</td>
+</tr>
+<tr class="even">
+<td>Admin → <strong>Settings</strong> → <em>Sign-in methods</em></td>
+<td>Which of the five methods the organisation uses; SMS countries; number matching; same-browser links</td>
+<td>One organisation</td>
+</tr>
+<tr class="odd">
+<td>Admin → <strong>Applications</strong> → an application → <em>Policy</em></td>
+<td>Whether <em>E-mail link</em> is an allowed sign-in method for the application</td>
+<td>One application</td>
+</tr>
+</tbody>
+</table></div>
+<p>E-mail is sent with the installation's SMTP settings (<a href="email.html">Configuring e-mail</a>), in the user's language.</p>
+<h2 id="turning-the-module-on"><a class="anchor" href="#turning-the-module-on" aria-hidden="true">#</a>Turning the module on</h2>
+<p>Add <code>otp</code> to <code>Nexid:Modules</code> (Compose profile <code>otp</code>, Helm <code>modules: [otp]</code>; see <a href="deployment-profiles.html">Deploying only the modules you need</a>). The gateway then routes <code>/api/auth/otp/**</code> and <code>/api/account/otp/**</code> to it, and Admin → Settings shows the <em>Sign-in methods</em> tab.</p>
+<h2 id="organisation-settings"><a class="anchor" href="#organisation-settings" aria-hidden="true">#</a>Organisation settings</h2>
+<p>Admin → <strong>Settings</strong> → <em>Sign-in methods</em>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>E-mail codes</td>
+<td>off</td>
+<td>Second factor by e-mail. Users turn it on in Account → Security once their address is confirmed.</td>
+</tr>
+<tr class="even">
+<td>SMS codes</td>
+<td>off</td>
+<td>Second factor by SMS. Needs an SMS provider (below). Users add and confirm a phone number in Account → Security.</td>
+</tr>
+<tr class="odd">
+<td>Allowed SMS country codes</td>
+<td>all</td>
+<td>Comma-separated calling codes (<code>92, 44, 1</code>). Numbers from other countries are refused, which limits toll fraud.</td>
+</tr>
+<tr class="even">
+<td>Push approval</td>
+<td>off</td>
+<td>Second factor on a registered phone. Needs a push provider (below).</td>
+</tr>
+<tr class="odd">
+<td>Number matching</td>
+<td>on</td>
+<td>The phone asks the user to pick the number shown on the sign-in page, so a request they did not start cannot be approved by reflex (MFA fatigue).</td>
+</tr>
+<tr class="even">
+<td>E-mail links</td>
+<td>off</td>
+<td>Passwordless sign-in with a link.</td>
+</tr>
+<tr class="odd">
+<td>Links only work in the browser that asked for them</td>
+<td>on</td>
+<td>The link is bound to a cookie of the browser that requested it. A link forwarded to, or opened by, someone else does not sign them in. Turn it off only if your users often request on a computer and open mail on a phone.</td>
+</tr>
+<tr class="even">
+<td>One-time sign-in codes by e-mail</td>
+<td>off</td>
+<td>Passwordless sign-in with a code.</td>
+</tr>
+</tbody>
+</table></div>
+<p>A user with a second factor (authenticator app, passkey, biometric, push…) is still asked for it after a passwordless sign-in. After an e-mail first factor, e-mail codes are not offered as the second factor: it would be the same inbox.</p>
+<p>The sign-in page offers passwordless e-mail only when the application allows <em>E-mail link</em> (Admin → Applications → <em>Policy</em> → <em>Allowed sign-in methods</em>) and the organisation has turned on links or codes.</p>
+<h2 id="codes-and-lifetimes"><a class="anchor" href="#codes-and-lifetimes" aria-hidden="true">#</a>Codes and lifetimes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Otp:CodeLength</code></td>
+<td><code>6</code></td>
+<td>Digits per code (6–10).</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Otp:CodeLifetime</code></td>
+<td><code>00:05:00</code></td>
+<td>How long an e-mail or SMS code is valid.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Otp:MaxAttempts</code></td>
+<td><code>5</code></td>
+<td>Wrong codes before the code is burnt and a new one must be sent.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Otp:ResendAfter</code></td>
+<td><code>00:00:30</code></td>
+<td>Minimum time between two codes to the same destination.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Otp:MaxSendsPerHour</code></td>
+<td><code>10</code></td>
+<td>Codes and links sent to one user per hour, all channels together (then <code>429</code>).</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Otp:MagicLinkLifetime</code></td>
+<td><code>00:15:00</code></td>
+<td>How long an e-mail link is valid. Links work once.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Codes and link tokens are stored only as hashes. Asking for a code or link for an address that has no account returns the same answer as for a real one, and nothing is sent, so the form cannot be used to find out who has an account.</p>
+<h2 id="sms-providers"><a class="anchor" href="#sms-providers" aria-hidden="true">#</a>SMS providers</h2>
+<p><code>Nexid:Otp:Sms:Provider</code> picks how text messages are sent. With <code>None</code> (the default), SMS codes cannot be turned on.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Provider</th>
+<th>Keys</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Twilio</code></td>
+<td><code>Sms:Twilio:AccountSid</code>, <code>Sms:Twilio:AuthToken</code>, and <code>Sms:Twilio:From</code> (a number) or <code>Sms:Twilio:MessagingServiceSid</code></td>
+<td>Twilio Programmable Messaging.</td>
+</tr>
+<tr class="even">
+<td><code>Webhook</code></td>
+<td><code>Sms:Webhook:Url</code>, <code>Sms:Webhook:Secret</code></td>
+<td>Nexid POSTs <code>{"to","text","tenant"}</code> to your gateway with <code>X-Nexid-Signature: sha256=&lt;hex HMAC-SHA256 of the body&gt;</code>. Verify it before sending.</td>
+</tr>
+<tr class="odd">
+<td><code>Http</code></td>
+<td><code>Sms:Http:Url</code>, <code>Sms:Http:Method</code> (<code>POST</code>), <code>Sms:Http:Body</code>, <code>Sms:Http:ContentType</code> (<code>application/json</code>), <code>Sms:Http:Headers:&lt;name&gt;</code></td>
+<td>Any HTTP SMS API, such as a national bulk-SMS gateway. <code>{to}</code>, <code>{text}</code> and <code>{sender}</code> in the URL and body are replaced and encoded.</td>
+</tr>
+<tr class="even">
+<td><code>Log</code></td>
+<td>—</td>
+<td>Development only: the message, code included, is written to the log. The service refuses to start with it in Production. The Aspire AppHost uses it, with push <code>Polling</code>.</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>Nexid:Otp:Sms:SenderId</code> sets the alphanumeric sender name where the gateway and country allow it. The settings of the chosen provider are checked at start-up; webhook and HTTP URLs must be <code>https</code> in Production.</p>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="c1"># A bulk-SMS gateway with a GET API</span>
+<span class="nv">Nexid__Otp__Sms__Provider</span><span class="o">=</span>Http
+<span class="nv">Nexid__Otp__Sms__SenderId</span><span class="o">=</span>ACME
+<span class="nv">Nexid__Otp__Sms__Http__Method</span><span class="o">=</span>GET
+<span class="nv">Nexid__Otp__Sms__Http__Url</span><span class="o">=</span>https://sms.example.pk/api/send?to<span class="o">={</span>to<span class="o">}</span><span class="p">&amp;</span><span class="nv">mask</span><span class="o">={</span>sender<span class="o">}</span><span class="p">&amp;</span><span class="nv">msg</span><span class="o">={</span>text<span class="o">}</span><span class="p">&amp;</span><span class="nv">key</span><span class="o">=</span>…
+</code></pre></div>
+<h2 id="push-providers"><a class="anchor" href="#push-providers" aria-hidden="true">#</a>Push providers</h2>
+<p><code>Nexid:Otp:Push:Provider</code> picks how a phone is woken up when a sign-in waits for approval. With <code>None</code> (the default), push approval cannot be turned on.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Provider</th>
+<th>Keys</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Fcm</code></td>
+<td><code>Push:Fcm:ProjectId</code>, <code>Push:Fcm:ServiceAccount</code> (the service-account JSON)</td>
+<td>Firebase Cloud Messaging HTTP v1, Android and iOS.</td>
+</tr>
+<tr class="even">
+<td><code>Apns</code></td>
+<td><code>Push:Apns:TeamId</code>, <code>Push:Apns:KeyId</code>, <code>Push:Apns:PrivateKey</code> (the <code>.p8</code> key), <code>Push:Apns:BundleId</code>, <code>Push:Apns:Production</code> (<code>true</code>)</td>
+<td>Apple Push Notification service with a token-based key.</td>
+</tr>
+<tr class="odd">
+<td><code>Webhook</code></td>
+<td><code>Push:Webhook:Url</code>, <code>Push:Webhook:Secret</code></td>
+<td>Nexid POSTs <code>{"deviceId","platform","pushToken","challengeId","tenant"}</code> with <code>X-Nexid-Signature</code>, for your own notification service.</td>
+</tr>
+<tr class="even">
+<td><code>Polling</code></td>
+<td>—</td>
+<td>No notification: the phone app checks for requests while it is open. Good for trials and kiosks.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Otp:Push:ApprovalLifetime</code></td>
+<td><code>00:02:00</code></td>
+<td>How long a request waits on the phone.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Otp:Push:ActivationLifetime</code></td>
+<td><code>00:10:00</code></td>
+<td>How long the QR code for adding a phone is valid.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Otp:Push:ClockSkew</code></td>
+<td><code>00:05:00</code></td>
+<td>How far a phone's clock may be off.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The notification only wakes the app; it carries no sign-in details. The app then fetches the request with a signed call.</p>
+<h2 id="the-phone-app"><a class="anchor" href="#the-phone-app" aria-hidden="true">#</a>The phone app</h2>
+<p>Nexid does not ship a phone app: you publish your own, branded, or use the reference authenticator in <a href="../../../../examples/node/src/clients/push-authenticator.ts">examples/node</a> to try push approval. The protocol:</p>
+<ol type="1">
+<li><strong>Activation.</strong> Account → Security → <em>Add a phone</em> shows a QR code for <code>nexid-push://activate?origin=…&amp;tenant=…&amp;code=…</code>. The app makes a P-256 key pair on the phone and calls <code>POST {origin}/api/auth/otp/push/devices/activate</code> (header <code>X-Tenant: {tenant}</code>) with <code>{code, publicKey, name, platform, pushToken}</code>; <code>publicKey</code> is the SubjectPublicKeyInfo, DER, in base64. The answer holds the <code>deviceId</code>.</li>
+<li><strong>Requests.</strong> <code>GET /api/auth/otp/push/devices/{deviceId}/challenges</code> with headers <code>X-Nexid-Device-Timestamp</code> (Unix milliseconds) and <code>X-Nexid-Device-Signature</code>, the signature of <code>challenges\n{deviceId}\n{timestamp}</code>. Each request shows the organisation, IP address, browser and, with number matching, three numbers to pick from.</li>
+<li><strong>Answer.</strong> <code>POST /api/auth/otp/push/challenges/{challengeId}/respond</code> with <code>{deviceId, approve, number, timestamp, signature}</code>, signing <code>respond\n{challengeId}\n{deviceId}\n{approve|deny}\n{number}\n{timestamp}</code>.</li>
+<li><strong>Push token.</strong> <code>PUT /api/auth/otp/push/devices/{deviceId}/token</code> with <code>{pushToken, timestamp, signature}</code>, signing <code>token\n{deviceId}\n{pushToken}\n{timestamp}</code>, whenever FCM or APNs issues a new token.</li>
+</ol>
+<p>Signatures are ECDSA P-256 with SHA-256, raw (64 bytes) or DER, in base64. Timestamps must be within the clock skew and larger than the device's previous one, so a captured request cannot be replayed. The private key never leaves the phone; keep it in the Secure Enclave or Android Keystore.</p>
+<h2 id="data-residency"><a class="anchor" href="#data-residency" aria-hidden="true">#</a>Data residency</h2>
+<p>When an organisation restricts transfers (<a href="data-residency.html">Configuring data residency</a>), Nexid sends its e-mail, SMS and push messages only through providers listed in <code>Nexid:Residency:ProcessorsInRegion</code> (<code>email</code>, <code>sms</code>, <code>push</code>). A provider that is not listed is refused, so the code cannot be sent rather than sent out of the region.</p>
+<h2 id="related-guides"><a class="anchor" href="#related-guides" aria-hidden="true">#</a>Related guides</h2>
+<ul>
+<li><a href="authentication.html">Configuring authentication</a>: every sign-in method and the MFA policy of applications.</li>
+<li><a href="enterprise-sso.html">Routing users to their company's identity provider</a>: SSO-only domains, where e-mail links are refused.</li>
+<li><a href="email.html">Configuring e-mail</a>: the SMTP server.</li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="authentication.html"><small>Previous</small>Configuring authentication</a><a class="next" href="enterprise-sso.html"><small>Next</small>Routing users to their company&#x27;s identity provider</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.7.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/codes-and-push.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#turning-the-module-on">Turning the module on</a></li><li><a href="#organisation-settings">Organisation settings</a></li><li><a href="#codes-and-lifetimes">Codes and lifetimes</a></li><li><a href="#sms-providers">SMS providers</a></li><li><a href="#push-providers">Push providers</a></li><li><a href="#the-phone-app">The phone app</a></li><li><a href="#data-residency">Data residency</a></li><li><a href="#related-guides">Related guides</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

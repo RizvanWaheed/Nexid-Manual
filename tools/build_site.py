@@ -110,7 +110,6 @@ def discover() -> list[Page]:
             continue
         out = PurePosixPath(*rel.with_suffix(".html").parts)
         pages.append(Page(md, out, kind, meta.get("title", rel.stem), meta.get("summary", ""), meta.get("category", ""),
-                          int(meta.get("order", 100)), meta.get("section", ""), meta))
     return pages
 
 
@@ -549,12 +548,8 @@ def render_guides_index(guides: list[Page], version: str) -> str:
         items = [g for g in guides if g.category == c]
         groups = []
         for section in dict.fromkeys(g.section for g in items):
-            cards = "".join(f'<a class="card" href="{rel_url(out, g.out)}"><span class="card-title">{html.escape(g.title)}</span>'
-                            f'<span class="card-desc">{html.escape(g.summary)}</span></a>' for g in items if g.section == section)
-            head = f'<h3 class="guide-sub">{html.escape(section)}</h3>' if section else ""
-            groups.append(f'{head}<div class="cards">{cards}</div>')
+        cards = "".join(f'<a class="card" href="{rel_url(out, g.out)}"><span class="card-title">{html.escape(g.title)}</span>'
         secs.append(f'<section class="guide-cat" id="{re.sub(r"[^a-z0-9]+", "-", c.lower())}"><h2>{html.escape(c)}</h2>'
-                    f'<p class="section-intro">{html.escape(CATEGORY_BLURBS[c])}</p>{"".join(groups)}</section>')
     body = f"""<main id="main" class="guides-index">
   {crumbs(out, [("Documentation", "index.html"), ("Guides", None)])}
   <header class="page-head"><h1>Guides</h1><p class="lead">Task-focused guides. Each one covers a single topic and takes a few minutes to read.</p></header>
@@ -628,11 +623,6 @@ def main():
 
     pages = discover()
     link_map = {p.src.resolve(): p.out for p in pages}
-    def section_rank(p: Page) -> int:
-        sections = GUIDE_SECTIONS.get(p.category, [])
-        return 0 if not p.section else (sections.index(p.section) + 1 if p.section in sections else 99)
-    guides = sorted([p for p in pages if p.kind == "guide"],
-                    key=lambda p: (GUIDE_CATEGORIES.index(p.category) if p.category in GUIDE_CATEGORIES else 99, section_rank(p), p.order, p.title))
     books = sorted([p for p in pages if p.kind == "book"], key=lambda p: p.order)
     refs = sorted([p for p in pages if p.kind == "reference"], key=lambda p: REFERENCE_ORDER.index(p.src.stem) if p.src.stem in REFERENCE_ORDER else 99)
     dpages = sorted([p for p in pages if p.kind in ("diagram", "diagram-index")], key=lambda p: p.order)

@@ -51,6 +51,7 @@ digraph service_dependencies {
   "directory" -> "audit" [style=invis weight=10];
   "appregistry" -> "directory" [color="#0066CC" penwidth=1.6 tooltip="appregistry → directory: Directory"];
   "appregistry" -> "oauth" [color="#6A3BB8" penwidth=1.0 tooltip="appregistry → oauth: OAuth"];
+  "auth.otp" -> "directory" [color="#0066CC" penwidth=1.6 tooltip="auth.otp → directory: Directory"];
   "authz-abac" -> "authz-decision" [color="#2E7D32" penwidth=1.6 tooltip="authz-abac → authz-decision: access profile"];
   "authz-abac" -> "authz-groups" [color="#2E7D32" penwidth=1.0 tooltip="authz-abac → authz-groups: group facts"];
   "authz-abac" -> "authz-rbac" [color="#2E7D32" penwidth=1.0 tooltip="authz-abac → authz-rbac: role facts"];

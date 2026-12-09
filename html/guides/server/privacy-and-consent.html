@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring privacy and consent - Nexid 1.7.0</title>
+<meta name="description" content="Record per-purpose consent (GDPR art. 6 and 7) with the version, time and source of every answer, ask users after sign-in, and make third-party applications ask for the user&#x27;s approval before they get access.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.7.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.7.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li><li><a href="../applications/native-apps.html">Configuring mobile and native apps</a></li></ul><div class="side-cat">Server</div><ul><li class="side-sub">Setup</li><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li class="side-sub">Configuration</li><li><a href="authentication.html">Configuring authentication</a></li><li><a href="codes-and-push.html">Configuring codes, e-mail links and push</a></li><li><a href="enterprise-sso.html">Routing users to their company&#x27;s identity provider</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="biometrics.html">Configuring biometrics</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="email.html">Configuring e-mail</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="privacy-and-consent.html" class="current" aria-current="page">Configuring privacy and consent</a></li><li><a href="data-residency.html">Configuring data residency</a></li><li><a href="data-retention.html">Configuring data retention</a></li><li class="side-sub">Listeners</li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li class="side-sub">Monitoring</li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring privacy and consent</h1><p class="lead">Record per-purpose consent (GDPR art. 6 and 7) with the version, time and source of every answer, ask users after sign-in, and make third-party applications ask for the user&#x27;s approval before they get access.</p></header>
+    <article class="content"><p>Nexid keeps two kinds of consent:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>What</th>
+<th>Configured in</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Processing purposes</strong></td>
+<td>What the organisation uses personal data for, on which legal basis, and each user's answer</td>
+<td>Admin → <strong>Privacy</strong></td>
+<td>the <code>privacy</code> module</td>
+</tr>
+<tr class="even">
+<td><strong>Application consent</strong></td>
+<td>Which data and access a third-party application may have, approved by the user</td>
+<td>Admin → <strong>Applications</strong> → an application → <em>Policy</em></td>
+<td>the <code>oidc</code> module</td>
+</tr>
+</tbody>
+</table></div>
+<p>Data-subject requests (access, rectification, portability, erasure) are on the same Admin → Privacy page.</p>
+<h2 id="processing-purposes"><a class="anchor" href="#processing-purposes" aria-hidden="true">#</a>Processing purposes</h2>
+<p>Admin → <strong>Privacy</strong> → <em>Processing purposes</em> → <em>Add purpose</em>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Key</td>
+<td>A stable identifier (<code>marketing-email</code>), used by the API and in exports. It cannot be changed.</td>
+</tr>
+<tr class="even">
+<td>Name and description</td>
+<td>Shown to users. Say plainly what the data is used for.</td>
+</tr>
+<tr class="odd">
+<td>Legal basis</td>
+<td><em>Consent</em>, <em>Contract</em>, <em>Legal obligation</em>, <em>Vital interests</em>, <em>Public task</em> or <em>Legitimate interests</em> (GDPR art. 6(1)). Only <em>Consent</em> purposes are asked for; the others are listed for transparency.</td>
+</tr>
+<tr class="even">
+<td>Ask users after they sign in</td>
+<td>A consent purpose the user has not answered is asked for once they are signed in.</td>
+</tr>
+<tr class="odd">
+<td>Material change: ask everyone again</td>
+<td>Raises the purpose's version. Answers given for an older version no longer count as current, and users are asked again.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Retire</em> removes a purpose from the pages and from the questions. Its records are kept as evidence.</p>
+<p>The table shows, per purpose, how many users currently agree and how many refused or withdrew.</p>
+<h2 id="what-users-see"><a class="anchor" href="#what-users-see" aria-hidden="true">#</a>What users see</h2>
+<ul>
+<li><strong>After sign-in</strong>, a page lists the consent purposes they have not answered (or that changed). Nothing is pre-ticked. <em>Decide later</em> continues without an answer; they are asked again at the next sign-in.</li>
+<li><strong>Account → Privacy → Your choices</strong> shows every purpose. They can agree or withdraw at any time; withdrawing is as easy as agreeing (GDPR art. 7(3)).</li>
+<li><strong>Account → Privacy → Download your data</strong> includes their consent records and the organisation's data region.</li>
+</ul>
+<p>Erasing a user deletes their consent records with the rest of their personal data.</p>
+<h2 id="consent-records"><a class="anchor" href="#consent-records" aria-hidden="true">#</a>Consent records</h2>
+<p>Every answer is a new record; nothing is overwritten. A record holds the purpose key and version, the answer, when it was given, where (<code>sign-in</code> for the page after sign-in, <code>account</code> otherwise), the IP address and the browser. Each answer is also an audit event (<code>privacy.consent.granted</code>, <code>privacy.consent.withdrawn</code>), so it reaches SIEM webhooks.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>API</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>GET /api/admin/privacy/purposes</code></td>
+<td>Purposes (<code>?includeRetired=true</code> for all)</td>
+</tr>
+<tr class="even">
+<td><code>GET /api/admin/privacy/consents?userId=…</code></td>
+<td>A user's full consent history</td>
+</tr>
+<tr class="odd">
+<td><code>GET /api/admin/privacy/consents/summary</code></td>
+<td>Agreed / withdrawn counts per purpose</td>
+</tr>
+<tr class="even">
+<td><code>GET /api/account/privacy/consents</code></td>
+<td>The signed-in user's current answers</td>
+</tr>
+<tr class="odd">
+<td><code>PUT /api/account/privacy/consents</code></td>
+<td><code>{"choices": [{"key": "…", "granted": true}], "source": "account"}</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The admin endpoints need an administrator session. To act on answers in your own systems (stop a mailing list when consent is withdrawn), subscribe a SIEM webhook to the <code>privacy.consent.*</code> events (Admin → <strong>SIEM webhooks</strong>).</p>
+<h2 id="application-consent"><a class="anchor" href="#application-consent" aria-hidden="true">#</a>Application consent</h2>
+<p>Applications are your organisation's own by default: users are not asked, because the organisation already decided the application may use their account. For an application from someone else (a partner's app, a marketplace integration), turn on Admin → <strong>Applications</strong> → the application → <em>Policy</em> → <strong>Require user consent</strong>, and set its <em>Privacy policy URL</em> and <em>Terms of service URL</em>.</p>
+<p>Then, the first time a user signs in to the application, Nexid shows what it asks for (profile, e-mail address, phone number, offline access, roles…) with links to its privacy policy and terms, and the user allows or denies it:</p>
+<ul>
+<li><strong>Allow</strong> stores a grant for those scopes. The application is not asked about again unless it asks for more scopes or sends <code>prompt=consent</code>.</li>
+<li><strong>Deny</strong> returns <code>access_denied</code> to the application.</li>
+<li><code>prompt=none</code> without a grant returns <code>consent_required</code>.</li>
+</ul>
+<p>Users see and revoke these grants in Account → Security → <strong>Connected apps</strong>. Revoking also ends the tokens the application holds. Grants and denials are audit events (<code>oidc.consent.granted</code>, <code>oidc.consent.denied</code>).</p>
+<h2 id="related-guides"><a class="anchor" href="#related-guides" aria-hidden="true">#</a>Related guides</h2>
+<ul>
+<li><a href="data-residency.html">Configuring data residency</a>: keep an organisation's data in its region.</li>
+<li><a href="data-retention.html">Configuring data retention</a>: how long sign-in events, audit records and requests are kept.</li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="localization.html"><small>Previous</small>Configuring languages</a><a class="next" href="data-residency.html"><small>Next</small>Configuring data residency</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.7.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/privacy-and-consent.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#processing-purposes">Processing purposes</a></li><li><a href="#what-users-see">What users see</a></li><li><a href="#consent-records">Consent records</a></li><li><a href="#application-consent">Application consent</a></li><li><a href="#related-guides">Related guides</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

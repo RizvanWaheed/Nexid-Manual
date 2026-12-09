@@ -10,14 +10,14 @@ The Sign-in API is called by the login pages. It creates and steps up sessions. 
 lockout and anti-automation checks. Applications should not call it directly: integrate through a protocol (OIDC, SAML, WS-Fed) instead.
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 25 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 40 endpoints.
 
 ## Overview
 
 | Resource | Methods | Endpoints |
 |---|---|---|
-| [auth](#resource-auth) | GET, POST | 18 |
-| [Onboarding](#resource-onboarding) | GET, POST | 3 |
+| [auth](#resource-auth) | GET, POST, PUT | 32 |
+| [Onboarding](#resource-onboarding) | GET, POST | 4 |
 | [Session](#resource-session) | POST | 4 |
 
 ## auth
@@ -27,11 +27,25 @@ lockout and anti-automation checks. Applications should not call it directly: in
 | Method | Path | Summary |
 |---|---|---|
 | `GET` | [`/api/auth/biometric/options`](#GET--api-auth-biometric-options) | List options |
+| `GET` | [`/api/auth/consent`](#GET--api-auth-consent) | What an application asks the user to approve |
+| `POST` | [`/api/auth/consent`](#POST--api-auth-consent) | Allow or deny an application |
 | `GET` | [`/api/auth/context`](#GET--api-auth-context) | Get context |
+| `POST` | [`/api/auth/discover`](#POST--api-auth-discover) | Find the identity provider for an e-mail address (home-realm discovery) |
 | `GET` | [`/api/auth/external/callback`](#GET--api-auth-external-callback) | Identity provider callback |
 | `POST` | [`/api/auth/external/callback`](#POST--api-auth-external-callback) | Identity provider callback (form post) |
 | `GET` | [`/api/auth/external/{providerId}`](#GET--api-auth-external-providerid) | Start sign-in with an identity provider |
 | `GET` | [`/api/auth/kerberos`](#GET--api-auth-kerberos) | List kerberos |
+| `POST` | [`/api/auth/otp/email/start`](#POST--api-auth-otp-email-start) | E-mail a sign-in link or code |
+| `POST` | [`/api/auth/otp/email/verify`](#POST--api-auth-otp-email-verify) | Sign in with an e-mailed code |
+| `POST` | [`/api/auth/otp/link/redeem`](#POST--api-auth-otp-link-redeem) | Sign in with an e-mailed link |
+| `POST` | [`/api/auth/otp/mfa/push/start`](#POST--api-auth-otp-mfa-push-start) | Ask the user's phones for approval |
+| `POST` | [`/api/auth/otp/mfa/push/status`](#POST--api-auth-otp-mfa-push-status) | Poll a push approval |
+| `POST` | [`/api/auth/otp/mfa/send`](#POST--api-auth-otp-mfa-send) | Send an e-mail or SMS code as second factor |
+| `POST` | [`/api/auth/otp/mfa/verify`](#POST--api-auth-otp-mfa-verify) | Verify an e-mail or SMS code as second factor |
+| `POST` | [`/api/auth/otp/push/challenges/{challengeId}/respond`](#POST--api-auth-otp-push-challenges-challengeid-respond) | Respond |
+| `POST` | [`/api/auth/otp/push/devices/activate`](#POST--api-auth-otp-push-devices-activate) | Activate |
+| `GET` | [`/api/auth/otp/push/devices/{deviceId}/challenges`](#GET--api-auth-otp-push-devices-deviceid-challenges) | Get challenges of device |
+| `PUT` | [`/api/auth/otp/push/devices/{deviceId}/token`](#PUT--api-auth-otp-push-devices-deviceid-token) | Update token of device |
 | `POST` | [`/api/auth/passkey/mfa/options`](#POST--api-auth-passkey-mfa-options) | Get passkey options for step-up |
 | `POST` | [`/api/auth/passkey/mfa/verify`](#POST--api-auth-passkey-mfa-verify) | Verify passkey as second factor |
 | `POST` | [`/api/auth/passkey/options`](#POST--api-auth-passkey-options) | Get passkey sign-in options |
@@ -60,6 +74,36 @@ GET /api/auth/biometric/options
 
 **Response** `200`: [BiometricLoginOptions](#schema-biometricloginoptionscontracts)
 
+### What an application asks the user to approve
+
+<a id="GET--api-auth-consent"></a>
+
+```http
+GET /api/auth/consent
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous |
+| Service | `oidc` |
+
+**Response** `200`
+
+### Allow or deny an application
+
+<a id="POST--api-auth-consent"></a>
+
+```http
+POST /api/auth/consent
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous |
+| Service | `oidc` |
+
+**Response** `200`
+
 ### Get context
 
 <a id="GET--api-auth-context"></a>
@@ -80,6 +124,23 @@ GET /api/auth/context
 | `returnUrl` | query | string, nullable | no |
 
 **Response** `200`: [AuthContextResponse](#schema-authcontextresponsecontracts)
+
+### Find the identity provider for an e-mail address (home-realm discovery)
+
+<a id="POST--api-auth-discover"></a>
+
+```http
+POST /api/auth/discover
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `tenant` |
+
+**Request body** `application/json`: [DiscoverRequest](#schema-discoverrequestcontracts)
+
+**Response** `200`: [DiscoverResponse](#schema-discoverresponsecontracts)
 
 ### Identity provider callback
 
@@ -137,6 +198,7 @@ HTTP edge: the handler builds the challenge; this stores it in the protected sta
 | `providerId` | path | string (uuid) | yes |
 | `returnUrl` | query | string, nullable | no |
 | `mode` | query | string, nullable | no |
+| `loginHint` | query | string, nullable | no |
 
 **Response** `200`: [ExternalLoginStart](#schema-externalloginstartexternallogins)
 
@@ -160,6 +222,209 @@ GET /api/auth/kerberos
 | `returnUrl` | query | string, nullable | no |
 
 **Response** `200`: [KerberosSignInResult](#schema-kerberossigninresultcontracts)
+
+### E-mail a sign-in link or code
+
+<a id="POST--api-auth-otp-email-start"></a>
+
+```http
+POST /api/auth/otp/email/start
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [EmailStartRequest](#schema-emailstartrequestcontracts)
+
+**Response** `200`
+
+### Sign in with an e-mailed code
+
+<a id="POST--api-auth-otp-email-verify"></a>
+
+```http
+POST /api/auth/otp/email/verify
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [EmailVerifyRequest](#schema-emailverifyrequestcontracts)
+
+**Response** `200`
+
+### Sign in with an e-mailed link
+
+<a id="POST--api-auth-otp-link-redeem"></a>
+
+```http
+POST /api/auth/otp/link/redeem
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [LinkRedeemRequest](#schema-linkredeemrequestcontracts)
+
+**Response** `200`
+
+### Ask the user's phones for approval
+
+<a id="POST--api-auth-otp-mfa-push-start"></a>
+
+```http
+POST /api/auth/otp/mfa/push/start
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [PushStartRequest](#schema-pushstartrequestcontracts)
+
+**Response** `200`
+
+### Poll a push approval
+
+<a id="POST--api-auth-otp-mfa-push-status"></a>
+
+```http
+POST /api/auth/otp/mfa/push/status
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [PushStatusRequest](#schema-pushstatusrequestcontracts)
+
+**Response** `200`
+
+### Send an e-mail or SMS code as second factor
+
+<a id="POST--api-auth-otp-mfa-send"></a>
+
+```http
+POST /api/auth/otp/mfa/send
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [MfaSendRequest](#schema-mfasendrequestcontracts)
+
+**Response** `200`
+
+### Verify an e-mail or SMS code as second factor
+
+<a id="POST--api-auth-otp-mfa-verify"></a>
+
+```http
+POST /api/auth/otp/mfa/verify
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [MfaVerifyRequest](#schema-mfaverifyrequestcontracts)
+
+**Response** `200`
+
+### Respond
+
+<a id="POST--api-auth-otp-push-challenges-challengeid-respond"></a>
+
+```http
+POST /api/auth/otp/push/challenges/{challengeId}/respond
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `challengeId` | path | string (uuid) | yes |
+
+**Request body** `application/json`: [DeviceRespondRequest](#schema-devicerespondrequestcontracts)
+
+**Response** `204`
+
+### Activate
+
+<a id="POST--api-auth-otp-push-devices-activate"></a>
+
+```http
+POST /api/auth/otp/push/devices/activate
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Request body** `application/json`: [DeviceActivateRequest](#schema-deviceactivaterequestcontracts)
+
+**Response** `201`
+
+### Get challenges of device
+
+<a id="GET--api-auth-otp-push-devices-deviceid-challenges"></a>
+
+```http
+GET /api/auth/otp/push/devices/{deviceId}/challenges
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `deviceId` | path | string (uuid) | yes |
+
+**Response** `200`: array of [DeviceChallengeView](#schema-devicechallengeviewcontracts)
+
+### Update token of device
+
+<a id="PUT--api-auth-otp-push-devices-deviceid-token"></a>
+
+```http
+PUT /api/auth/otp/push/devices/{deviceId}/token
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `auth.otp` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `deviceId` | path | string (uuid) | yes |
+
+**Request body** `application/json`: [DeviceTokenRequest](#schema-devicetokenrequestcontracts)
+
+**Response** `204`
 
 ### Get passkey options for step-up
 
@@ -377,6 +642,7 @@ POST /api/auth/totp/verify
 | Method | Path | Summary |
 |---|---|---|
 | `GET` | [`/api/onboarding/reference-client`](#GET--api-onboarding-reference-client) | Get reference client |
+| `GET` | [`/api/onboarding/regions`](#GET--api-onboarding-regions) | Data regions a new organisation can be created in |
 | `POST` | [`/api/onboarding/signup`](#POST--api-onboarding-signup) | Sign up a new organisation |
 | `GET` | [`/api/onboarding/slug-available`](#GET--api-onboarding-slug-available) | Get slug available |
 
@@ -394,6 +660,21 @@ GET /api/onboarding/reference-client
 | Service | `appregistry` |
 
 **Response** `200`: [ReferenceClientResponse](#schema-referenceclientresponsecontracts)
+
+### Data regions a new organisation can be created in
+
+<a id="GET--api-onboarding-regions"></a>
+
+```http
+GET /api/onboarding/regions
+```
+
+|  |  |
+|---|---|
+| Authorization | anonymous or signed-in user |
+| Service | `tenant` |
+
+**Response** `200`: array of [RegionView](#schema-regionviewcontracts)
 
 ### Sign up a new organisation
 
@@ -622,6 +903,121 @@ C# type `ConfirmEmailRequestContracts`.
 | `userId` | string (uuid) | yes |  |
 | `token` | string | yes |  |
 
+### DeviceActivateRequest
+
+<a id="schema-deviceactivaterequestcontracts"></a>
+
+C# type `DeviceActivateRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `code` | string | yes |  |
+| `publicKey` | string | yes | SubjectPublicKeyInfo (DER, base64) of a P-256 key generated on the phone. |
+| `name` | string | yes |  |
+| `platform` | string | yes |  |
+| `pushToken` | string, nullable | no |  |
+
+### DeviceChallengeView
+
+<a id="schema-devicechallengeviewcontracts"></a>
+
+C# type `DeviceChallengeViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+| `choices` | array of integer, nullable | no | Three numbers to pick from (number matching), or null: approve or deny only. |
+| `ipAddress` | string, nullable | no |  |
+| `userAgent` | string, nullable | no |  |
+| `organisation` | string | yes |  |
+| `createdAt` | string (date-time) | yes |  |
+| `expiresAt` | string (date-time) | yes |  |
+
+### DeviceRespondRequest
+
+<a id="schema-devicerespondrequestcontracts"></a>
+
+C# type `DeviceRespondRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `deviceId` | string (uuid) | yes |  |
+| `approve` | boolean | yes |  |
+| `number` | integer, nullable | no |  |
+| `timestamp` | integer (int64) | yes |  |
+| `signature` | string | yes | Base64 ECDSA P-256/SHA-256 signature of `respond\n{challengeId}\n{deviceId}\n{approve\|deny}\n{number}\n{timestamp}`. |
+
+### DeviceTokenRequest
+
+<a id="schema-devicetokenrequestcontracts"></a>
+
+C# type `DeviceTokenRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `pushToken` | string, nullable | no |  |
+| `timestamp` | integer (int64) | yes |  |
+| `signature` | string | yes | Signature of `token\n{deviceId}\n{pushToken}\n{timestamp}`. |
+
+### DiscoverRequest
+
+<a id="schema-discoverrequestcontracts"></a>
+
+C# type `DiscoverRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `email` | string | yes |  |
+
+### DiscoverResponse
+
+<a id="schema-discoverresponsecontracts"></a>
+
+C# type `DiscoverResponseContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `startPath` | string, nullable | no | Start the sign-in here (add `tenant`, `returnUrl` and `login_hint`), or null: sign in at Nexid. |
+| `providerName` | string, nullable | no |  |
+| `forceSso` | boolean | yes |  |
+
+### EmailLoginView
+
+<a id="schema-emailloginviewcontracts"></a>
+
+C# type `EmailLoginViewContracts`.
+
+Passwordless e-mail sign-in offered on the login page: a magic link, a one-time code, or both.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `magicLink` | boolean | yes |  |
+| `code` | boolean | yes |  |
+
+### EmailStartRequest
+
+<a id="schema-emailstartrequestcontracts"></a>
+
+C# type `EmailStartRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `login` | string | yes |  |
+| `mode` | string | yes | `link` (magic link) or `code`. |
+| `returnUrl` | string, nullable | no |  |
+| `locale` | string, nullable | no |  |
+
+### EmailVerifyRequest
+
+<a id="schema-emailverifyrequestcontracts"></a>
+
+C# type `EmailVerifyRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `flowId` | string (uuid) | yes |  |
+| `code` | string | yes |  |
+
 ### EstablishSessionRequest
 
 <a id="schema-establishsessionrequestcontracts"></a>
@@ -700,6 +1096,17 @@ C# type `KerberosSignInResultContracts`.
 | `assertion` | string, nullable | no |  |
 | `error` | string, nullable | no |  |
 
+### LinkRedeemRequest
+
+<a id="schema-linkredeemrequestcontracts"></a>
+
+C# type `LinkRedeemRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `token` | string | yes |  |
+| `flowSecret` | string, nullable | no |  |
+
 ### LoginMethodsView
 
 <a id="schema-loginmethodsviewcontracts"></a>
@@ -714,6 +1121,8 @@ C# type `LoginMethodsViewContracts`.
 | `kerberos` | boolean | yes | Windows integrated sign-in (SPNEGO) is configured for this tenant. |
 | `providers` | array of [LoginProviderView](#schema-loginproviderviewcontracts) | yes |  |
 | `biometric` | [BiometricLoginView](#schema-biometricloginviewcontracts), nullable | no |  |
+| `email` | [EmailLoginView](#schema-emailloginviewcontracts), nullable | no | Passwordless e-mail sign-in (magic link and/or code), when the organisation and the application allow it. |
+| `domainRouting` | boolean | yes | E-mail domains are routed to identity providers: ask for the address first (identifier-first sign-in). Default `false`. |
 
 ### LoginProviderView
 
@@ -727,6 +1136,30 @@ C# type `LoginProviderViewContracts`.
 | `displayName` | string | yes |  |
 | `kind` | string | yes |  |
 | `startPath` | string | yes | Where the browser starts the redirect to the provider (Federation or SAML service). |
+
+### MfaSendRequest
+
+<a id="schema-mfasendrequestcontracts"></a>
+
+C# type `MfaSendRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `pendingToken` | string | yes |  |
+| `channel` | string | yes | `email` or `sms`. |
+| `locale` | string, nullable | no |  |
+
+### MfaVerifyRequest
+
+<a id="schema-mfaverifyrequestcontracts"></a>
+
+C# type `MfaVerifyRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `pendingToken` | string | yes |  |
+| `challengeId` | string (uuid) | yes |  |
+| `code` | string | yes |  |
 
 ### PasskeyOptionsRequest
 
@@ -796,6 +1229,27 @@ C# type `PendingStatusResponseContracts`.
 | `displayName` | string | yes |  |
 | `email` | string, nullable | no |  |
 
+### PushStartRequest
+
+<a id="schema-pushstartrequestcontracts"></a>
+
+C# type `PushStartRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `pendingToken` | string | yes |  |
+
+### PushStatusRequest
+
+<a id="schema-pushstatusrequestcontracts"></a>
+
+C# type `PushStatusRequestContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `pendingToken` | string | yes |  |
+| `challengeId` | string (uuid) | yes |  |
+
 ### ReferenceClientResponse
 
 <a id="schema-referenceclientresponsecontracts"></a>
@@ -810,6 +1264,19 @@ C# type `ReferenceClientResponseContracts`.
 | `redirectUri` | string | yes |  |
 | `postLogoutRedirectUri` | string | yes |  |
 | `scopes` | string | yes |  |
+
+### RegionView
+
+<a id="schema-regionviewcontracts"></a>
+
+C# type `RegionViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `code` | string | yes |  |
+| `name` | string | yes |  |
+| `publicOrigin` | string, nullable | no |  |
+| `current` | boolean | yes |  |
 
 ### RegisterRequest
 

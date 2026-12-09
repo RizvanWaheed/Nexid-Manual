@@ -101,7 +101,7 @@ as environment variables. Swarm's `__FROM_FILE__` placeholder is not used here.
    modules: [oidc, totp, saml, authz-rbac]
    image:
      registry: registry.example.com
-     tag: "1.6.0"
+     tag: "1.7.0"
    publicOrigin: https://id.example.com
    baseDomain: id.example.com
    smtp:
@@ -156,7 +156,7 @@ Main values:
 
    ```bash
    python3 scripts/select-modules.py oidc,totp,saml,authz-rbac \
-     --kustomize deploy/k8s/overlays/production --registry registry.example.com --tag 1.6.0
+     --kustomize deploy/k8s/overlays/production --registry registry.example.com --tag 1.7.0
    ```
 
 2. Edit `deploy/k8s/overlays/production/kustomization.yaml`. In the `nexid-config` and `nexid-authz-config` generators,

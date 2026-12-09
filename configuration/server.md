@@ -16,7 +16,7 @@ For each key: the **default in code** (the `*Options` class), the value in **`ap
 
 ## Summary
 
-144 keys in 21 sections. *From code*: the default is the property initializer. *From appsettings*: `appsettings.json` sets it. *Not set*: empty unless you set it (optional, or required by the deployment).
+181 keys in 23 sections. *From code*: the default is the property initializer. *From appsettings*: `appsettings.json` sets it. *Not set*: empty unless you set it (optional, or required by the deployment).
 
 | Section | Read by | Keys | From code | From appsettings | Not set |
 |---|---|---|---|---|---|
@@ -28,13 +28,15 @@ For each key: the **default in code** (the `*Options` class), the value in **`ap
 | [Authz:Rebac](#authzrebac) | authz-rebac | 1 | 1 | 0 | 0 |
 | [Cache](#cache) | all authorization services, all identity services | 19 | 6 | 0 | 13 |
 | [Database](#database) | all authorization services, all identity services | 11 | 8 | 1 | 2 |
-| [Nexid](#nexid) | all identity services, oidc, oauth | 7 | 6 | 0 | 1 |
+| [Nexid](#nexid) | all identity services, oidc, oauth | 10 | 7 | 0 | 3 |
 | [Nexid:Authorization](#nexidauthorization) | all identity services | 4 | 2 | 0 | 2 |
 | [Nexid:Biometrics:Api](#nexidbiometricsapi) | all identity services | 4 | 0 | 2 | 2 |
 | [Nexid:Biometrics:Policy](#nexidbiometricspolicy) | all identity services | 15 | 1 | 13 | 1 |
 | [Nexid:Bootstrap](#nexidbootstrap) | tenant | 5 | 4 | 0 | 1 |
+| [Nexid:DomainRouting](#nexiddomainrouting) | tenant | 2 | 2 | 0 | 0 |
 | [Nexid:Internal](#nexidinternal) | all identity services | 2 | 1 | 0 | 1 |
 | [Nexid:LdapServer](#nexidldapserver) | ldapserver | 15 | 13 | 0 | 2 |
+| [Nexid:Otp](#nexidotp) | auth.otp | 32 | 15 | 0 | 17 |
 | [Nexid:Radius](#nexidradius) | radius | 4 | 4 | 0 | 0 |
 | [Nexid:Retention](#nexidretention) | audit | 3 | 3 | 0 | 0 |
 | [Nexid:Signing](#nexidsigning) | oidc, oauth | 4 | 0 | 0 | 4 |
@@ -157,6 +159,9 @@ Read by: all identity services, oidc, oauth. Defaults in `src/SideCar/Authentica
 | `Nexid:HibpFailClosed` | `false` | — | — | — | `false` (code) |
 | `Nexid:AllowInsecureWebhooks` | `false` | — | — | — | `false` (code) |
 | `Nexid:SessionCookieName` | `nexid_session` | — | — | — | `nexid_session` (code) |
+| `Nexid:Residency:Region` | — | — | — | — | — |
+| `Nexid:Residency:Regions` | `new(StringComparer.OrdinalIgnoreCase)` | — | — | — | `new(StringComparer.OrdinalIgnoreCase)` (code) |
+| `Nexid:Residency:ProcessorsInRegion` | — | — | — | — | — |
 
 ### Nexid:Authorization
 
@@ -214,6 +219,15 @@ Read by: tenant. Defaults in `src/Services/Tenant/Nexid.Tenant.Application/Optio
 | `Nexid:Bootstrap:AdminPassword` | — | — | — | Compose | — |
 | `Nexid:Bootstrap:Plan` | `Enterprise` | — | — | Compose | `Enterprise` (code) |
 
+### Nexid:DomainRouting
+
+Read by: tenant. Defaults in `src/Services/Tenant/Nexid.Tenant.Application/Options/DomainRoutingOptions.cs`.
+
+| Key | Default in code | appsettings.json | appsettings.<wbr>Development.json | Deployments | Effective default |
+|---|---|---|---|---|---|
+| `Nexid:DomainRouting:RequireVerification` | `true` | — | — | — | `true` (code) |
+| `Nexid:DomainRouting:RecordName` | `_nexid-verification` | — | — | — | `_nexid-verification` (code) |
+
 ### Nexid:Internal
 
 Read by: all identity services. Defaults in `src/SideCar/Authentication/Nexid.Auth.Application/Security/InternalTokenOptionsSecurity.cs`.
@@ -244,6 +258,45 @@ Read by: ldapserver. Defaults in `src/Services/Protocol.LdapServer/Nexid.Protoco
 | `Nexid:LdapServer:MaxSizeLimit` | `5000` | — | — | — | `5000` (code) |
 | `Nexid:LdapServer:CacheSeconds` | `60` | — | — | — | `60` (code) |
 | `Nexid:LdapServer:MaxFailedBinds` | `5` | — | — | — | `5` (code) |
+
+### Nexid:Otp
+
+Read by: auth.otp. Defaults in `src/Services/Auth.Otp/Nexid.Auth.Otp.Application/Options/OtpSettingsOptions.cs`.
+
+| Key | Default in code | appsettings.json | appsettings.<wbr>Development.json | Deployments | Effective default |
+|---|---|---|---|---|---|
+| `Nexid:Otp:CodeLength` | `6` | — | — | — | `6` (code) |
+| `Nexid:Otp:CodeLifetime` | `TimeSpan.FromMinutes(5)` | — | — | — | `TimeSpan.FromMinutes(5)` (code) |
+| `Nexid:Otp:MaxAttempts` | `5` | — | — | — | `5` (code) |
+| `Nexid:Otp:ResendAfter` | `TimeSpan.FromSeconds(30)` | — | — | — | `TimeSpan.FromSeconds(30)` (code) |
+| `Nexid:Otp:MaxSendsPerHour` | `10` | — | — | — | `10` (code) |
+| `Nexid:Otp:MagicLinkLifetime` | `TimeSpan.FromMinutes(15)` | — | — | — | `TimeSpan.FromMinutes(15)` (code) |
+| `Nexid:Otp:Sms:Provider` | `None` | — | — | — | `None` (code) |
+| `Nexid:Otp:Sms:SenderId` | — | — | — | — | — |
+| `Nexid:Otp:Sms:Twilio:AccountSid` | — | — | — | — | — |
+| `Nexid:Otp:Sms:Twilio:AuthToken` | — | — | — | — | — |
+| `Nexid:Otp:Sms:Twilio:From` | — | — | — | — | — |
+| `Nexid:Otp:Sms:Twilio:MessagingServiceSid` | — | — | — | — | — |
+| `Nexid:Otp:Sms:Webhook:Url` | — | — | — | — | — |
+| `Nexid:Otp:Sms:Webhook:Secret` | — | — | — | — | — |
+| `Nexid:Otp:Sms:Http:Url` | — | — | — | — | — |
+| `Nexid:Otp:Sms:Http:Method` | `POST` | — | — | — | `POST` (code) |
+| `Nexid:Otp:Sms:Http:Body` | — | — | — | — | — |
+| `Nexid:Otp:Sms:Http:ContentType` | `application/json` | — | — | — | `application/json` (code) |
+| `Nexid:Otp:Sms:Http:Headers` | `new(StringComparer.OrdinalIgnoreCase)` | — | — | — | `new(StringComparer.OrdinalIgnoreCase)` (code) |
+| `Nexid:Otp:Push:Provider` | `None` | — | — | — | `None` (code) |
+| `Nexid:Otp:Push:ApprovalLifetime` | `TimeSpan.FromMinutes(2)` | — | — | — | `TimeSpan.FromMinutes(2)` (code) |
+| `Nexid:Otp:Push:ActivationLifetime` | `TimeSpan.FromMinutes(10)` | — | — | — | `TimeSpan.FromMinutes(10)` (code) |
+| `Nexid:Otp:Push:ClockSkew` | `TimeSpan.FromMinutes(5)` | — | — | — | `TimeSpan.FromMinutes(5)` (code) |
+| `Nexid:Otp:Push:Webhook:Url` | — | — | — | — | — |
+| `Nexid:Otp:Push:Webhook:Secret` | — | — | — | — | — |
+| `Nexid:Otp:Push:Fcm:ProjectId` | — | — | — | — | — |
+| `Nexid:Otp:Push:Fcm:ServiceAccount` | — | — | — | — | — |
+| `Nexid:Otp:Push:Apns:TeamId` | — | — | — | — | — |
+| `Nexid:Otp:Push:Apns:KeyId` | — | — | — | — | — |
+| `Nexid:Otp:Push:Apns:PrivateKey` | — | — | — | — | — |
+| `Nexid:Otp:Push:Apns:BundleId` | — | — | — | — | — |
+| `Nexid:Otp:Push:Apns:Production` | `true` | — | — | — | `true` (code) |
 
 ### Nexid:Radius
 
@@ -417,48 +470,48 @@ Environment variables in `docker-compose.yml` and `deploy/docker-stack.yml`, sho
 
 | Key | docker-compose.yml | deploy/docker-stack.yml |
 |---|---|---|
-| `ASPNETCORE_ENVIRONMENT` | `Development` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `Production` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `ASPNETCORE_ENVIRONMENT` | `Development` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `Production` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
 | `Authz:Authentication:Authority` | `http://localhost:8080` (all authorization services) | `${PUBLIC_ORIGIN}` (all authorization services) |
 | `Authz:Authentication:BackchannelAddress` | `http://gateway:8080` (all authorization services) | `http://gateway:8080` (all authorization services) |
 | `Authz:Authentication:DevelopmentMode` | `${AUTHZ_DEV_AUTH:-false}` (all authorization services) | — |
 | `Authz:Authentication:RequireHttpsMetadata` | `false` (all authorization services) | — |
 | `Authz:Internal:SigningKey` | `${AUTHZ_INTERNAL_KEY:-}` (all authorization services) | — |
 | `AUTHZ_INTERNAL_KEY_FILE` | — | `/run/secrets/nexid_authz_internal_key` (all authorization services, oauth, tenant) |
-| `Cache:Endpoints:0` | `redis:6379` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `redis:6379` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
-| `Cache:Kind` | `Redis` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `Redis` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `Cache:Endpoints:0` | `redis:6379` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `redis:6379` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `Cache:Kind` | `Redis` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `Redis` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
 | `ConnectionStrings:Authz` | `${NEXID_DB_CONNECTION:-Host=postgres;Database=nexid;Username=nexid;Password=nexid-local-only}` (all authorization services) | `${DB_CONNECTION:-Host=${PG_HOST};Database=nexid;Username=nexid;Password=__FROM_FILE__}` (all authorization services) |
 | `ConnectionStrings:AuthzRead` | — | `${DB_READ_CONNECTION:-}` (all authorization services) |
-| `ConnectionStrings:Nexid` | `${NEXID_DB_CONNECTION:-Host=postgres;Database=nexid;Username=nexid;Password=nexid-local-only}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `${DB_CONNECTION:-Host=${PG_HOST};Database=nexid;Username=nexid;Password=__FROM_FILE__}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
-| `ConnectionStrings:NexidRead` | — | `${DB_READ_CONNECTION:-}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
-| `Database:CreateDatabaseIfMissing` | `${NEXID_DB_CREATE:-false}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | — |
-| `Database:EnableRetryOnFailure` | — | `${DB_RETRY:-true}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
-| `Database:Provider` | `${NEXID_DB_PROVIDER:-PostgreSql}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `${DB_PROVIDER:-PostgreSql}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `ConnectionStrings:Nexid` | `${NEXID_DB_CONNECTION:-Host=postgres;Database=nexid;Username=nexid;Password=nexid-local-only}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `${DB_CONNECTION:-Host=${PG_HOST};Database=nexid;Username=nexid;Password=__FROM_FILE__}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `ConnectionStrings:NexidRead` | — | `${DB_READ_CONNECTION:-}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `Database:CreateDatabaseIfMissing` | `${NEXID_DB_CREATE:-false}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | — |
+| `Database:EnableRetryOnFailure` | — | `${DB_RETRY:-true}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `Database:Provider` | `${NEXID_DB_PROVIDER:-PostgreSql}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `${DB_PROVIDER:-PostgreSql}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
 | `Database:StartupConnectAttempts` | `120` (all authorization services) | — |
 | `KRB5_CONFIG` | — | `/run/secrets/krb5.conf` (kerberos) |
 | `KRB5_KTNAME` | `/etc/krb5/http.keytab` (kerberos) | `/run/secrets/http.keytab` (kerberos) |
 | `Nexid:AllowPublicSignup` | — | `${ALLOW_PUBLIC_SIGNUP:-false}` (tenant) |
-| `Nexid:Authorization:SigningKey` | `${AUTHZ_INTERNAL_KEY:-}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | — |
-| `Nexid:BaseDomain` | — | `${BASE_DOMAIN}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `Nexid:Authorization:SigningKey` | `${AUTHZ_INTERNAL_KEY:-}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | — |
+| `Nexid:BaseDomain` | — | `${BASE_DOMAIN}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
 | `Nexid:Bootstrap:AdminEmail` | `admin@acme.test` (tenant) | — |
 | `Nexid:Bootstrap:AdminPassword` | `${NEXID_ADMIN_PASSWORD:-Nexid-Dev-Only-Pa55phrase!}` (tenant) | — |
 | `Nexid:Bootstrap:Name` | `Acme Corp` (tenant) | — |
 | `Nexid:Bootstrap:Plan` | `Enterprise` (tenant) | — |
 | `Nexid:Bootstrap:Slug` | `acme` (tenant) | — |
-| `Nexid:Internal:SigningKey` | `${NEXID_INTERNAL_KEY:-}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | — |
+| `Nexid:Internal:SigningKey` | `${NEXID_INTERNAL_KEY:-}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | — |
 | `Nexid:LdapServer:CertificatePassword` | — | `${LDAPS_CERT_PASSWORD}` (ldapserver) |
 | `Nexid:LdapServer:CertificatePath` | — | `/run/secrets/nexid_ldaps_cert` (ldapserver) |
 | `Nexid:LdapServer:PublicHost` | `localhost` (ldapserver) | `${LDAP_PUBLIC_HOST}` (ldapserver) |
 | `Nexid:LdapServer:RequireSecureBind` | `false` (ldapserver) | — |
-| `Nexid:Modules` | `${NEXID_MODULES:-${COMPOSE_PROFILES:-core}}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `${NEXID_MODULES:-*}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
-| `Nexid:PublicOrigin` | `http://localhost:8080` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `${PUBLIC_ORIGIN}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `Nexid:Modules` | `${NEXID_MODULES:-${COMPOSE_PROFILES:-core}}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `${NEXID_MODULES:-*}` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `Nexid:PublicOrigin` | `http://localhost:8080` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) | `${PUBLIC_ORIGIN}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
 | `Nexid:Radius:PublicHost` | `localhost` (radius) | `${RADIUS_PUBLIC_HOST}` (radius) |
 | `Nexid:Signing:SigningCertificatePassword` | — | `${OIDC_CERT_PASSWORD}` (oauth, oidc) |
 | `Nexid:Signing:SigningCertificatePath` | — | `/run/secrets/nexid_oidc_signing` (oauth, oidc) |
-| `Nexid:Smtp:Host` | — | `${SMTP_HOST}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
-| `Nexid:WebAuthn:Origins:0` | `http://localhost:4200` (passkey) | `${PUBLIC_ORIGIN}` (passkey) |
+| `Nexid:Smtp:Host` | — | `${SMTP_HOST}` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `Nexid:WebAuthn:Origins:1` | `http://localhost:4200` (passkey) | `${PUBLIC_ORIGIN}` (passkey) |
 | `Nexid:WebAuthn:RelyingPartyId` | `localhost` (passkey) | `${BASE_DOMAIN}` (passkey) |
-| `NEXID_DB_PASSWORD_FILE` | — | `/run/secrets/nexid_db_password` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
-| `NEXID_INTERNAL_KEY_FILE` | — | `/run/secrets/nexid_internal_key` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `NEXID_DB_PASSWORD_FILE` | — | `/run/secrets/nexid_db_password` (all authorization services, appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
+| `NEXID_INTERNAL_KEY_FILE` | — | `/run/secrets/nexid_internal_key` (appregistry, audit, bio-ear, bio-face, bio-finger-vein, bio-fingerprint, bio-gait, bio-hand-geometry, bio-iris, bio-palm-print, bio-palm-vein, bio-retina, bio-subjects, biometric, directory, federation, gateway, governance, kerberos, ldap, ldapserver, oauth, oidc, otp, passkey, password, privacy, radius, saml, scim, session, tenant, totp, wsfed) |
 | `Services:abac` | `""` (all authorization services) | — |
 | `Services:decision` | `""` (all authorization services) | — |
 | `Services:groups` | `""` (all authorization services) | — |
@@ -500,6 +553,7 @@ Settings of the database images that the Compose file can start for local use (p
 | appregistry | `http://localhost:5108` | `ASPNETCORE_ENVIRONMENT=Development` |
 | audit | `http://localhost:5119` | `ASPNETCORE_ENVIRONMENT=Development` |
 | auth.biometric | `http://localhost:5121` | `ASPNETCORE_ENVIRONMENT=Development` |
+| auth.otp | `http://localhost:5122` | `ASPNETCORE_ENVIRONMENT=Development` |
 | authz-abac | `http://localhost:5304` | `ASPNETCORE_ENVIRONMENT=Development` |
 | authz-decision | `http://localhost:5301` | `ASPNETCORE_ENVIRONMENT=Development` |
 | authz-groups | `http://localhost:5303` | `ASPNETCORE_ENVIRONMENT=Development` |

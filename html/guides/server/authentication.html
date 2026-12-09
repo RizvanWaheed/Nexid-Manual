@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring authentication - Nexid 1.7.0</title>
+<meta name="description" content="Choose how users sign in — passwords, authenticator apps, passkeys, e-mail and SMS codes, push approval, e-mail links, social and enterprise federation, LDAP / Active Directory, Windows sign-in and biometrics — and set password, lockout, session, registration and MFA policies.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.7.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.7.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li><li><a href="../applications/native-apps.html">Configuring mobile and native apps</a></li></ul><div class="side-cat">Server</div><ul><li class="side-sub">Setup</li><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li class="side-sub">Configuration</li><li><a href="authentication.html" class="current" aria-current="page">Configuring authentication</a></li><li><a href="codes-and-push.html">Configuring codes, e-mail links and push</a></li><li><a href="enterprise-sso.html">Routing users to their company&#x27;s identity provider</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="biometrics.html">Configuring biometrics</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="email.html">Configuring e-mail</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="privacy-and-consent.html">Configuring privacy and consent</a></li><li><a href="data-residency.html">Configuring data residency</a></li><li><a href="data-retention.html">Configuring data retention</a></li><li class="side-sub">Listeners</li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li class="side-sub">Monitoring</li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring authentication</h1><p class="lead">Choose how users sign in — passwords, authenticator apps, passkeys, e-mail and SMS codes, push approval, e-mail links, social and enterprise federation, LDAP / Active Directory, Windows sign-in and biometrics — and set password, lockout, session, registration and MFA policies.</p></header>
+    <article class="content"><p>Authentication is set in three places:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Where</th>
+<th>What</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Modules</code> and server settings</td>
+<td>Which sign-in methods the installation runs, and installation-wide values (passkey relying party, breached-password check)</td>
+<td>The installation</td>
+</tr>
+<tr class="even">
+<td>Admin → <strong>Settings &amp; branding</strong></td>
+<td>Password policy, lockout, sessions, registration; e-mail, SMS, push and passwordless methods; routed e-mail domains</td>
+<td>One organisation</td>
+</tr>
+<tr class="odd">
+<td>Admin → <strong>Applications</strong> → an application → <em>Policy</em></td>
+<td>Which sign-in methods the application accepts, and when it requires MFA</td>
+<td>One application</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="sign-in-methods"><a class="anchor" href="#sign-in-methods" aria-hidden="true">#</a>Sign-in methods</h2>
+<p>Each method is a module. Leave a module out of <code>Nexid:Modules</code> and its sign-in button, console pages and routes disappear (see <a href="deployment-profiles.html">Deploying only the modules you need</a>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Module</th>
+<th>First factor</th>
+<th>Second factor (MFA)</th>
+<th>Configured in</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Password</td>
+<td>always on</td>
+<td>yes</td>
+<td>—</td>
+<td>Admin → Settings &amp; branding → <em>Password policy</em></td>
+</tr>
+<tr class="even">
+<td>Authenticator app (TOTP) and recovery codes</td>
+<td><code>totp</code></td>
+<td>—</td>
+<td>yes</td>
+<td>Users enrol it themselves: Account → Security</td>
+</tr>
+<tr class="odd">
+<td>E-mail and SMS codes, push approval</td>
+<td><code>otp</code></td>
+<td>—</td>
+<td>yes</td>
+<td><a href="codes-and-push.html">Configuring codes, e-mail links and push</a></td>
+</tr>
+<tr class="even">
+<td>E-mail links and e-mail sign-in codes</td>
+<td><code>otp</code></td>
+<td>yes (passwordless)</td>
+<td>—</td>
+<td><a href="codes-and-push.html">Configuring codes, e-mail links and push</a></td>
+</tr>
+<tr class="odd">
+<td>Passkeys and security keys (WebAuthn)</td>
+<td><code>passkey</code></td>
+<td>yes (passwordless)</td>
+<td>yes</td>
+<td><a href="#passkeys"><code>Nexid:WebAuthn</code></a></td>
+</tr>
+<tr class="even">
+<td>Social and OpenID Connect providers</td>
+<td><code>federation</code></td>
+<td>yes</td>
+<td>—</td>
+<td>Admin → Social &amp; OIDC federation</td>
+</tr>
+<tr class="odd">
+<td>SAML identity providers</td>
+<td><code>saml</code></td>
+<td>yes</td>
+<td>—</td>
+<td>Admin → SAML federation; route e-mail domains to them with <a href="enterprise-sso.html">domain routing</a></td>
+</tr>
+<tr class="even">
+<td>LDAP / Active Directory</td>
+<td><code>ldap</code></td>
+<td>yes</td>
+<td>—</td>
+<td>Admin → LDAP / Active Directory</td>
+</tr>
+<tr class="odd">
+<td>Windows sign-in (Kerberos / SPNEGO)</td>
+<td><code>kerberos</code></td>
+<td>yes (silent)</td>
+<td>—</td>
+<td><a href="kerberos.html">Configuring Kerberos</a></td>
+</tr>
+<tr class="even">
+<td>Biometrics</td>
+<td><code>biometric</code> and <code>bio-*</code></td>
+<td>yes (1:1 or identify-only)</td>
+<td>yes</td>
+<td><a href="biometrics.html">Configuring biometrics</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>MFA needs at least one of <code>totp</code>, <code>passkey</code>, <code>otp</code> (with e-mail, SMS or push turned on) or the biometric modules. Without them, an application that requires MFA cannot be signed in to.</p>
+<h2 id="installation-settings"><a class="anchor" href="#installation-settings" aria-hidden="true">#</a>Installation settings</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:HibpFailClosed</code></td>
+<td><code>false</code></td>
+<td>When the Have I Been Pwned range API cannot be reached: <code>false</code> accepts the password, <code>true</code> refuses it.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:AllowPublicSignup</code></td>
+<td><code>true</code></td>
+<td>Lets anyone create a new <strong>organisation</strong> from the sign-up page. It does not control user self-registration in an organisation (see <a href="#registration">Registration</a>).</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:SessionCookieName</code></td>
+<td><code>nexid_session</code></td>
+<td>Name of the session cookie. Change it only when two installations share a parent domain.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:PublicOrigin</code></td>
+<td><code>https://localhost:8443</code></td>
+<td>Public origin of the sign-in pages; see <a href="hostname.html">Configuring the hostname</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every key is listed with its defaults in <a href="../../configuration/server.html">Server configuration</a>.</p>
+<h3 id="passkeys"><a class="anchor" href="#passkeys" aria-hidden="true">#</a>Passkeys</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Default</th>
+<th>Set it to</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:WebAuthn:RelyingPartyId</code></td>
+<td><code>localhost</code></td>
+<td>The registrable domain users sign in on, e.g. <code>id.example.com</code> or <code>example.com</code>. Passkeys are bound to it: changing it later invalidates every registered passkey.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:WebAuthn:RelyingPartyName</code></td>
+<td><code>Nexid</code></td>
+<td>The name shown by the browser and the authenticator.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:WebAuthn:Origins</code></td>
+<td><code>http://localhost:8080</code>, <code>http://localhost:4200</code></td>
+<td>Every origin the sign-in pages are served from (<code>https://id.example.com</code>; with tenant subdomains, each of them). An origin missing here makes registration and sign-in fail.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="nv">Nexid__WebAuthn__RelyingPartyId</span><span class="o">=</span>example.com
+<span class="nv">Nexid__WebAuthn__Origins__0</span><span class="o">=</span>https://id.example.com
+<span class="nv">Nexid__WebAuthn__Origins__1</span><span class="o">=</span>https://acme.id.example.com
+</code></pre></div>
+<h2 id="organisation-policies"><a class="anchor" href="#organisation-policies" aria-hidden="true">#</a>Organisation policies</h2>
+<p>Admin → <strong>Settings &amp; branding</strong>. Each organisation, child organisations included, has its own values.</p>
+<h3 id="password-policy"><a class="anchor" href="#password-policy" aria-hidden="true">#</a>Password policy</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Minimum length</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Require upper case, lower case, digit, symbol</td>
+<td>off</td>
+<td>Length and the breached-password check protect better than composition rules.</td>
+</tr>
+<tr class="odd">
+<td>Check breached passwords</td>
+<td>on</td>
+<td>k-anonymity range query to Have I Been Pwned: only the first five characters of the SHA-1 hash leave the server.</td>
+</tr>
+<tr class="even">
+<td>Minimum breach count</td>
+<td>1</td>
+<td>A password seen this many times or more is refused.</td>
+</tr>
+<tr class="odd">
+<td>Failed attempts before lockout</td>
+<td>5</td>
+<td>Counted per account.</td>
+</tr>
+<tr class="even">
+<td>Lockout</td>
+<td>15 minutes</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="sessions"><a class="anchor" href="#sessions" aria-hidden="true">#</a>Sessions</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Idle timeout</td>
+<td>60 minutes</td>
+<td>A session not used for this long ends.</td>
+</tr>
+<tr class="even">
+<td>Absolute lifetime</td>
+<td>12 hours</td>
+<td>A session ends after this long, used or not.</td>
+</tr>
+<tr class="odd">
+<td>"Remember me"</td>
+<td>14 days</td>
+<td>Lifetime of a persistent session when the user ticks <em>Remember me</em>.</td>
+</tr>
+<tr class="even">
+<td>Sessions per user</td>
+<td>20</td>
+<td>The oldest session is revoked when a user exceeds it.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Users see and end their sessions in Account → Security; administrators in Admin → Sessions.</p>
+<h3 id="registration"><a class="anchor" href="#registration" aria-hidden="true">#</a>Registration</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Self-registration</td>
+<td>off</td>
+<td>Lets people create their own account in the organisation.</td>
+</tr>
+<tr class="even">
+<td>Require e-mail confirmation</td>
+<td>on</td>
+<td>Needs <a href="email.html">e-mail</a>.</td>
+</tr>
+<tr class="odd">
+<td>Allowed e-mail domains</td>
+<td>any</td>
+<td>Restrict self-registration to, e.g., <code>example.com</code>.</td>
+</tr>
+<tr class="even">
+<td>Privacy policy version</td>
+<td>—</td>
+<td>Recorded with each user's acceptance at registration (shown on the user and in data exports).</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="application-policies"><a class="anchor" href="#application-policies" aria-hidden="true">#</a>Application policies</h2>
+<p>Admin → <strong>Applications</strong> → an application → <em>Policy</em>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Values</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Allowed sign-in methods</td>
+<td>Password, Passkey, Social, LDAP, Federation, Kerberos, Biometric, E-mail link (at least one)</td>
+<td>A session signed in with another method is asked to sign in again before it reaches the application.</td>
+</tr>
+<tr class="even">
+<td>MFA</td>
+<td><em>Optional</em>, <em>Required</em>, <em>Required for groups</em></td>
+<td><em>Required for groups</em> asks for MFA only from members of the chosen groups. An application can also ask for MFA per sign-in: OpenID Connect <code>acr_values=mfa</code> (or <code>urn:nexid:mfa</code>, or the PAPE multi-factor URI), or a SAML <code>RequestedAuthnContext</code>.</td>
+</tr>
+<tr class="odd">
+<td>Require assignment</td>
+<td>on / off</td>
+<td>Only users or groups assigned to the application can sign in to it.</td>
+</tr>
+<tr class="even">
+<td>Require user consent</td>
+<td>on / off</td>
+<td>OpenID Connect: users approve what the application asks for before it gets access (third-party applications). See <a href="privacy-and-consent.html#application-consent">Configuring privacy and consent</a>.</td>
+</tr>
+</tbody>
+</table></div>
+<p>When MFA is required and the session has none, the user is asked for a second factor (step-up). The second factor must be of another kind than the first: no biometric after a biometric, no e-mail code after an e-mail link or code.</p>
+<h2 id="federation"><a class="anchor" href="#federation" aria-hidden="true">#</a>Federation</h2>
+<p>Admin → <strong>Social &amp; OIDC federation</strong> adds Google, GitHub, Microsoft, Apple or any OpenID Connect provider:</p>
+<ul>
+<li>Register the redirect URI the page shows at the provider, then enter its client id and secret (and, for Apple, the team id, key id and private key). Secrets are encrypted at rest.</li>
+<li>Enterprise OpenID Connect providers need an HTTPS issuer URL and are available on the Pro and Enterprise plans.</li>
+<li><em>Auto-provision</em> creates a user on first sign-in; <em>Link by verified e-mail</em> attaches the sign-in to an existing user with the same verified e-mail; <em>Default group</em> adds new users to a group.</li>
+</ul>
+<p>SAML identity providers are added in Admin → <strong>SAML federation</strong>. To send a company's users straight to its provider from their e-mail address, and optionally make it their only way in, see <a href="enterprise-sso.html">Routing users to their company's identity provider</a>.</p>
+<h2 id="ldap-and-active-directory"><a class="anchor" href="#ldap-and-active-directory" aria-hidden="true">#</a>LDAP and Active Directory</h2>
+<p>Admin → <strong>LDAP / Active Directory</strong> adds a connector per directory:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Host, port, TLS</td>
+<td>port 636, TLS on</td>
+<td>Use LDAPS or a TLS-protected port.</td>
+</tr>
+<tr class="even">
+<td>Active Directory</td>
+<td>on</td>
+<td>Treats accounts disabled in Active Directory (<code>userAccountControl</code>) as disabled in Nexid.</td>
+</tr>
+<tr class="odd">
+<td>Bind DN and password</td>
+<td>—</td>
+<td>A read-only service account.</td>
+</tr>
+<tr class="even">
+<td>Base DN, user filter</td>
+<td><code>(&amp;(objectClass=user)(objectCategory=person))</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Login attribute</td>
+<td><code>sAMAccountName</code></td>
+<td>What users type as their user name.</td>
+</tr>
+<tr class="even">
+<td>Just-in-time provisioning</td>
+<td>on</td>
+<td>Creates the user at first sign-in.</td>
+</tr>
+<tr class="odd">
+<td>Synchronise groups</td>
+<td>on</td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Deprovision missing users</td>
+<td>off</td>
+<td>On a full synchronisation, disables users no longer found in the directory (never when the directory returned nobody).</td>
+</tr>
+<tr class="odd">
+<td>Sync interval</td>
+<td>60 minutes</td>
+<td><code>0</code> turns scheduled synchronisation off; <em>Sync now</em> runs it at once. One replica synchronises at a time.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Test</em> checks the connection and the bind before you save.</p>
+<h2 id="related-guides"><a class="anchor" href="#related-guides" aria-hidden="true">#</a>Related guides</h2>
+<ul>
+<li><a href="authorization.html">Configuring authorization</a>: what signed-in users may do.</li>
+<li><a href="biometrics.html">Configuring biometrics</a>: biometric sign-in policy and modalities.</li>
+<li><a href="keys-and-secrets.html">Managing keys and secrets</a>: signing keys and secret encryption.</li>
+<li><a href="email.html">Configuring e-mail</a>: confirmation, password reset and notification e-mail.</li>
+<li><a href="codes-and-push.html">Configuring codes, e-mail links and push</a>: one-time codes, magic links, push approval.</li>
+<li><a href="enterprise-sso.html">Routing users to their company's identity provider</a>: home-realm discovery and SSO-only domains.</li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="tls.html"><small>Previous</small>Configuring TLS</a><a class="next" href="codes-and-push.html"><small>Next</small>Configuring codes, e-mail links and push</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.7.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/authentication.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#sign-in-methods">Sign-in methods</a></li><li><a href="#installation-settings">Installation settings</a><ul><li><a href="#passkeys">Passkeys</a></li></ul></li><li><a href="#organisation-policies">Organisation policies</a><ul><li><a href="#password-policy">Password policy</a></li><li><a href="#sessions">Sessions</a></li><li><a href="#registration">Registration</a></li></ul></li><li><a href="#application-policies">Application policies</a></li><li><a href="#federation">Federation</a></li><li><a href="#ldap-and-active-directory">LDAP and Active Directory</a></li><li><a href="#related-guides">Related guides</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

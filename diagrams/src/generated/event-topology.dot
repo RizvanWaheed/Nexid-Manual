@@ -10,6 +10,7 @@ digraph event_topology {
   subgraph cluster_pub { label=<<b>Publishers</b>>; style="rounded,dashed"; color="#C7C7C7"; margin=10;
     "p_appregistry" [label=<<b>appregistry</b>> fillcolor="#E7F1FA" color="#0066CC" fontcolor="#003366"];
     "p_auth.biometric" [label=<<b>auth.biometric</b>> fillcolor="#F2F2F2" color="#4F5255" fontcolor="#222222"];
+    "p_auth.otp" [label=<<b>auth.otp</b>> fillcolor="#F2F2F2" color="#4F5255" fontcolor="#222222"];
     "p_bio.subjects" [label=<<b>bio.subjects</b>> fillcolor="#F2F2F2" color="#4F5255" fontcolor="#222222"];
     "p_directory" [label=<<b>directory</b>> fillcolor="#E7F1FA" color="#0066CC" fontcolor="#003366"];
     "p_every service" [label=<<b>every service</b>> fillcolor="#F2F2F2" color="#4F5255" style="rounded,filled,dashed"];
@@ -46,6 +47,7 @@ digraph event_topology {
   subgraph cluster_sub { label=<<b>Consumers</b>>; style="rounded,dashed"; color="#C7C7C7"; margin=10;
     "c_audit" [label=<<b>audit</b>> fillcolor="#FDEDEC" color="#C9190B" fontcolor="#6B0D06"];
     "c_auth.biometric" [label=<<b>auth.biometric</b>> fillcolor="#F2F2F2" color="#4F5255" fontcolor="#222222"];
+    "c_auth.otp" [label=<<b>auth.otp</b>> fillcolor="#F2F2F2" color="#4F5255" fontcolor="#222222"];
     "c_bio.subjects" [label=<<b>bio.subjects</b>> fillcolor="#F2F2F2" color="#4F5255" fontcolor="#222222"];
     "c_directory" [label=<<b>directory</b>> fillcolor="#E7F1FA" color="#0066CC" fontcolor="#003366"];
     "c_federation" [label=<<b>federation</b>> fillcolor="#E6F6F7" color="#00838F" fontcolor="#004D54"];
@@ -84,14 +86,17 @@ digraph event_topology {
   "p_bio.subjects" -> "e_BiometricSubjectRegisteredEvents" [color="#4F5255"];
   "p_bio.subjects" -> "e_BiometricSubjectStatusChangedEvents" [color="#4F5255"];
   "p_auth.biometric" -> "e_FactorEnrolledEvents" [color="#4F5255"];
+  "p_auth.otp" -> "e_FactorEnrolledEvents" [color="#4F5255"];
   "p_passkey" -> "e_FactorEnrolledEvents" [color="#00838F"];
   "p_totp" -> "e_FactorEnrolledEvents" [color="#00838F"];
   "e_FactorEnrolledEvents" -> "c_session" [color="#8A8D90"];
   "p_auth.biometric" -> "e_FactorRemovedEvents" [color="#4F5255"];
+  "p_auth.otp" -> "e_FactorRemovedEvents" [color="#4F5255"];
   "p_passkey" -> "e_FactorRemovedEvents" [color="#00838F"];
   "p_totp" -> "e_FactorRemovedEvents" [color="#00838F"];
   "e_FactorRemovedEvents" -> "c_session" [color="#8A8D90"];
   "p_directory" -> "e_MfaResetRequestedEvents" [color="#0066CC"];
+  "e_MfaResetRequestedEvents" -> "c_auth.otp" [color="#8A8D90"];
   "e_MfaResetRequestedEvents" -> "c_bio.subjects" [color="#8A8D90"];
   "e_MfaResetRequestedEvents" -> "c_passkey" [color="#8A8D90"];
   "e_MfaResetRequestedEvents" -> "c_session" [color="#8A8D90"];
@@ -106,6 +111,7 @@ digraph event_topology {
   "e_UserAdminRoleChangedEvents" -> "c_session" [color="#8A8D90"];
   "p_directory" -> "e_UserErasedEvents" [color="#0066CC"];
   "e_UserErasedEvents" -> "c_auth.biometric" [color="#8A8D90"];
+  "e_UserErasedEvents" -> "c_auth.otp" [color="#8A8D90"];
   "e_UserErasedEvents" -> "c_bio.subjects" [color="#8A8D90"];
   "e_UserErasedEvents" -> "c_federation" [color="#8A8D90"];
   "e_UserErasedEvents" -> "c_governance" [color="#8A8D90"];

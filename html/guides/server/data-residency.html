@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Configuring data residency - Nexid 1.7.0</title>
+<meta name="description" content="Keep each organisation&#x27;s personal data in its region — one installation per region, a region chosen at sign-up, requests for another region&#x27;s organisations redirected there, and outbound transfers (SIEM webhooks, e-mail, SMS and push providers) limited to allowed destinations.">
+<script>try{var t=localStorage.getItem("nexid-docs-theme");if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/highlight.css">
+<script src="../../assets/js/search-index.js" defer></script>
+<script src="../../assets/js/site.js" defer></script>
+</head>
+<body class="kind-guide" data-root="../../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="masthead-inner">
+    <button type="button" class="icon-btn menu-btn" aria-label="Open navigation" aria-expanded="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="brand" href="../../index.html"><span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="28" height="28"><path fill="currentColor" d="M16 2 4 7v8c0 7.4 5.1 13.6 12 15 6.9-1.4 12-7.6 12-15V7L16 2zm-2 21-6-6 2.1-2.1L14 18.8l7.9-7.9L24 13l-10 10z"/></svg></span><span class="brand-name">Nexid</span></a>
+    <nav class="mainnav" aria-label="Main"><a href="../../index.html">Documentation</a><a href="../index.html" class="active">Guides</a><a href="../../diagrams/index.html">Diagrams</a><a href="../../reference/admin-rest-api.html">API</a><a href="../../configuration/index.html">Configuration</a><a href="../../release-notes/1.7.0.html">Release notes</a></nav>
+    <div class="search">
+      <span class="search-icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-3.5-3.5"/></svg></span>
+      <input type="search" id="search" placeholder="Search documentation" autocomplete="off" aria-label="Search documentation">
+      <kbd>/</kbd>
+      <div class="search-results" id="search-results" role="listbox" hidden></div>
+    </div>
+    <span class="version" title="Documentation version">1.7.0</span>
+    <button type="button" class="icon-btn theme-btn" aria-label="Toggle dark mode" title="Toggle dark mode"><span class="i-moon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><span class="i-sun"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span></button>
+  </div>
+</header>
+<div class="guide-layout">
+  <aside class="sidenav" id="sidenav" aria-label="Guides"><div class="side-title"><a href="../index.html">All guides</a></div><div class="side-cat">Getting started</div><ul><li><a href="../getting-started/docker-compose.html">Docker Compose</a></li><li><a href="../getting-started/aspire.html">Aspire</a></li><li><a href="../getting-started/docker-swarm.html">Docker Swarm</a></li><li><a href="../getting-started/kubernetes.html">Kubernetes</a></li><li><a href="../getting-started/client-examples.html">Client examples</a></li></ul><div class="side-cat">Applications</div><ul><li><a href="../applications/single-page-apps.html">Configuring single-page applications</a></li><li><a href="../applications/native-apps.html">Configuring mobile and native apps</a></li></ul><div class="side-cat">Server</div><ul><li class="side-sub">Setup</li><li><a href="configuration.html">Configuring Nexid</a></li><li><a href="production.html">Configuring Nexid for production</a></li><li><a href="containers.html">Running Nexid in containers</a></li><li><a href="deployment-profiles.html">Deploying only the modules you need</a></li><li><a href="hostname.html">Configuring the hostname and tenant routing</a></li><li><a href="reverse-proxy.html">Using a reverse proxy</a></li><li><a href="tls.html">Configuring TLS</a></li><li class="side-sub">Configuration</li><li><a href="authentication.html">Configuring authentication</a></li><li><a href="codes-and-push.html">Configuring codes, e-mail links and push</a></li><li><a href="enterprise-sso.html">Routing users to their company&#x27;s identity provider</a></li><li><a href="authorization.html">Configuring authorization</a></li><li><a href="biometrics.html">Configuring biometrics</a></li><li><a href="database.html">Configuring the database</a></li><li><a href="caching.html">Configuring caching</a></li><li><a href="keys-and-secrets.html">Managing keys and secrets</a></li><li><a href="kerberos.html">Configuring Kerberos</a></li><li><a href="email.html">Configuring e-mail</a></li><li><a href="localization.html">Configuring languages</a></li><li><a href="privacy-and-consent.html">Configuring privacy and consent</a></li><li><a href="data-residency.html" class="current" aria-current="page">Configuring data residency</a></li><li><a href="data-retention.html">Configuring data retention</a></li><li class="side-sub">Listeners</li><li><a href="ldap-listener.html">Configuring the LDAP listener</a></li><li><a href="radius-listener.html">Configuring the RADIUS listener</a></li><li class="side-sub">Monitoring</li><li><a href="health.html">Enabling health checks</a></li><li><a href="observability.html">Logging, monitoring and alerts</a></li></ul><div class="side-cat">High availability</div><ul><li><a href="../high-availability/concepts.html">Concepts for multi-node deployments</a></li><li><a href="../high-availability/deploy-swarm.html">Deploying Nexid across a Swarm cluster</a></li><li><a href="../high-availability/scaling.html">Scaling and capacity</a></li><li><a href="../high-availability/backup-restore.html">Backup and disaster recovery</a></li></ul><div class="side-cat">Operations</div><ul><li><a href="../operations/runbooks.html">Operational runbooks</a></li></ul></aside>
+  <main id="main" class="guide-main">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Documentation</a><span class="sep">›</span><a href="../index.html">Guides</a><span class="sep">›</span><span>Server</span></nav>
+    <header class="guide-head"><h1>Configuring data residency</h1><p class="lead">Keep each organisation&#x27;s personal data in its region — one installation per region, a region chosen at sign-up, requests for another region&#x27;s organisations redirected there, and outbound transfers (SIEM webhooks, e-mail, SMS and push providers) limited to allowed destinations.</p></header>
+    <article class="content"><p>Nexid keeps data in a region by running <strong>one installation per region</strong>, each with its own database, cache and backups (for example <code>eu.id.example.com</code> in Frankfurt and <code>us.id.example.com</code> in Virginia). Nothing is replicated between them. Data residency then adds:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th></th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Region of an organisation</td>
+<td>Stamped when the organisation is created, from the installation that created it. It cannot be changed.</td>
+</tr>
+<tr class="even">
+<td>Region choice at sign-up</td>
+<td>The sign-up page lists the regions; choosing another one moves the browser to that region's installation before anything is stored.</td>
+</tr>
+<tr class="odd">
+<td>Misplaced requests</td>
+<td>An organisation of another region is not served: its requests answer <code>421</code> with the region's address, and the web console moves there.</td>
+</tr>
+<tr class="even">
+<td>Transfer restrictions</td>
+<td>Per organisation: SIEM webhooks only to allowed hosts; e-mail, SMS and push only through providers declared in the region.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Data residency is off while <code>Nexid:Residency:Region</code> is empty (a single-region installation).</p>
+<h2 id="installation-settings"><a class="anchor" href="#installation-settings" aria-hidden="true">#</a>Installation settings</h2>
+<p>Set the same <code>Regions</code> list on every installation, and its own <code>Region</code> on each:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Key</th>
+<th>Example</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Nexid:Residency:Region</code></td>
+<td><code>eu</code></td>
+<td>This installation's region. New organisations get it.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Residency:Regions:&lt;code&gt;:Name</code></td>
+<td><code>Europe (Frankfurt)</code></td>
+<td>Shown on the sign-up page and in Admin → Settings.</td>
+</tr>
+<tr class="odd">
+<td><code>Nexid:Residency:Regions:&lt;code&gt;:PublicOrigin</code></td>
+<td><code>https://eu.id.example.com</code></td>
+<td>Where that region's installation is served. Must be <code>https</code> for the browser to be sent there.</td>
+</tr>
+<tr class="even">
+<td><code>Nexid:Residency:ProcessorsInRegion</code></td>
+<td><code>email</code>, <code>sms</code></td>
+<td>The external processors this installation uses that keep data in the region: <code>email</code> (the SMTP relay), <code>sms</code> (the SMS gateway), <code>push</code> (the push provider).</td>
+</tr>
+</tbody>
+</table></div>
+<div class="listing"><div class="listing-bar"><span class="lang">bash</span><button type="button" class="copy" aria-label="Copy to clipboard">Copy</button></div><pre class="hl"><code><span class="c1"># eu installation</span>
+<span class="nv">Nexid__Residency__Region</span><span class="o">=</span>eu
+<span class="nv">Nexid__Residency__Regions__eu__Name</span><span class="o">=</span>Europe<span class="w"> </span><span class="o">(</span>Frankfurt<span class="o">)</span>
+<span class="nv">Nexid__Residency__Regions__eu__PublicOrigin</span><span class="o">=</span>https://eu.id.example.com
+<span class="nv">Nexid__Residency__Regions__us__Name</span><span class="o">=</span>United<span class="w"> </span>States<span class="w"> </span><span class="o">(</span>Virginia<span class="o">)</span>
+<span class="nv">Nexid__Residency__Regions__us__PublicOrigin</span><span class="o">=</span>https://us.id.example.com
+<span class="nv">Nexid__Residency__ProcessorsInRegion__0</span><span class="o">=</span>email
+<span class="nv">Nexid__Residency__ProcessorsInRegion__1</span><span class="o">=</span>sms
+</code></pre></div>
+<p>Point a global host name (<code>id.example.com</code>) at any region, or use regional names only. A user who reaches the wrong region is moved to the right one on their first request.</p>
+<p>Organisations created before residency was configured have no region; they are served by the installation that holds them.</p>
+<h2 id="organisation-settings"><a class="anchor" href="#organisation-settings" aria-hidden="true">#</a>Organisation settings</h2>
+<p>Admin → <strong>Settings</strong> → <em>Privacy &amp; residency</em> shows the organisation's region and:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Setting</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Restrict transfers outside the region</td>
+<td>off</td>
+<td>Turns the two limits below on.</td>
+</tr>
+<tr class="even">
+<td>Allowed destinations for webhooks and SIEM exports</td>
+<td>—</td>
+<td>Host names (one per line). A host also allows its subdomains: <code>logs.example.eu</code> allows <code>siem.logs.example.eu</code>. A SIEM webhook to another host cannot be saved, and an existing one stops delivering.</td>
+</tr>
+</tbody>
+</table></div>
+<p>With transfers restricted, Nexid sends the organisation's messages only through the processors in <code>Nexid:Residency:ProcessorsInRegion</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr class="header">
+<th>Processor not listed</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>email</code></td>
+<td>No e-mail is sent for the organisation (confirmations, password resets, invitations, codes, links); each one is logged as a warning. E-mail codes and links answer <code>transfer_restricted</code>.</td>
+</tr>
+<tr class="even">
+<td><code>sms</code></td>
+<td>SMS codes answer <code>transfer_restricted</code> and phones cannot be added.</td>
+</tr>
+<tr class="odd">
+<td><code>push</code></td>
+<td>Push approval is not offered.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Messages are refused rather than sent out of the region. Use in-region providers, or turn those methods off.</p>
+<h2 id="moving-an-organisation"><a class="anchor" href="#moving-an-organisation" aria-hidden="true">#</a>Moving an organisation</h2>
+<p>The region of an organisation is fixed: Nexid does not move data between installations. To move one, create it in the other region and bring users in through SCIM or a directory synchronisation, then delete it from the first region. Passkeys stay valid when both installations use the same relying party ID (see <a href="authentication.html#passkeys">Configuring authentication</a>); passwords and other factors are set up again.</p>
+<h2 id="what-residency-does-not-cover"><a class="anchor" href="#what-residency-does-not-cover" aria-hidden="true">#</a>What residency does not cover</h2>
+<ul>
+<li>The browser and the user's own devices are wherever the user is.</li>
+<li>Identity providers the organisation federates with, and the applications it signs users in to, receive the data the organisation configured them to receive.</li>
+<li>Operators of an installation (database administrators, backups) are in that installation's region; keep their access there too.</li>
+</ul>
+<p>The privacy export (Account → Privacy → <em>Download your data</em>) names the organisation's data region.</p>
+<h2 id="related-guides"><a class="anchor" href="#related-guides" aria-hidden="true">#</a>Related guides</h2>
+<ul>
+<li><a href="privacy-and-consent.html">Configuring privacy and consent</a>: processing purposes and consent records.</li>
+<li><a href="codes-and-push.html">Configuring codes, e-mail links and push</a>: the SMS and push providers.</li>
+<li><a href="production.html">Production checklist</a>.</li>
+</ul>
+</article>
+    <nav class="pager"><a class="prev" href="privacy-and-consent.html"><small>Previous</small>Configuring privacy and consent</a><a class="next" href="data-retention.html"><small>Next</small>Configuring data retention</a></nav>
+    <footer class="sitefoot"><span>Nexid 1.7.0 documentation. Generated from <code>docs/</code> by <code>docs/tools/build_site.py</code> · <a href="../../../guides/server/data-residency.md">View source</a></span></footer>
+  </main>
+  <aside class="pagetoc" aria-label="On this page"><div class="pagetoc-title">On this page</div><ul class="toc-list"><li><a href="#installation-settings">Installation settings</a></li><li><a href="#organisation-settings">Organisation settings</a></li><li><a href="#moving-an-organisation">Moving an organisation</a></li><li><a href="#what-residency-does-not-cover">What residency does not cover</a></li><li><a href="#related-guides">Related guides</a></li></ul></aside>
+</div>
+<div class="viewer" id="viewer" hidden>
+  <div class="viewer-bar"><span class="viewer-title">Diagram</span>
+    <button type="button" data-act="zoom-in" aria-label="Zoom in">+</button><button type="button" data-act="zoom-out" aria-label="Zoom out">−</button>
+    <button type="button" data-act="reset">Fit</button><button type="button" data-act="svg">Download SVG</button>
+    <button type="button" data-act="close" aria-label="Close">✕</button></div>
+  <div class="viewer-stage" id="viewer-stage"></div>
+</div>
+</body>
+</html>

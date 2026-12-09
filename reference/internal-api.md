@@ -11,7 +11,7 @@ public API, blocked at NGINX (`location ^~ /internal/ { return 404; }`) and reac
 They are documented for developers working on Nexid itself and are not a stable contract.
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 63 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 64 endpoints.
 
 ## Overview
 
@@ -23,6 +23,7 @@ They are documented for developers working on Nexid itself and are not a stable 
 | [credentials](#resource-credentials) | POST | 1 |
 | [directory-sync](#resource-directory-sync) | POST | 1 |
 | [directory-view](#resource-directory-view) | GET | 1 |
+| [domain-routes](#resource-domain-routes) | GET | 1 |
 | [entitlements](#resource-entitlements) | GET, POST | 3 |
 | [Groups](#resource-groups) | POST | 1 |
 | [Identity providers (social and OIDC)](#resource-identity-providers) | GET | 1 |
@@ -332,6 +333,35 @@ GET /internal/directory-view
 | `assignedOnly` | query | boolean, nullable | no |
 
 **Response** `200`: [DirectoryView](#schema-directoryviewcontracts)
+
+## domain-routes
+
+<a id="resource-domain-routes"></a>
+
+| Method | Path | Summary |
+|---|---|---|
+| `GET` | [`/internal/domain-routes/match`](#GET--internal-domain-routes-match) | Get match |
+
+### Get match
+
+<a id="GET--internal-domain-routes-match"></a>
+
+```http
+GET /internal/domain-routes/match
+```
+
+|  |  |
+|---|---|
+| Authorization | service token (`nexid:{service}`) |
+| Service | `tenant` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `email` | query | string, nullable | no |
+
+**Response** `200`: [DomainRouteMatch](#schema-domainroutematchcontracts), nullable
 
 ## entitlements
 
@@ -1518,6 +1548,9 @@ Protocol-neutral view of a registered application (App Registry service).
 | `mfaPolicy` | [MfaPolicyMode](#schema-mfapolicymodedomain) (enum) | yes |  |
 | `enabled` | boolean | yes |  |
 | `requireAssignment` | boolean | no | Default `false`. |
+| `requireConsent` | boolean | no | Default `false`. |
+| `privacyPolicyUrl` | string, nullable | no |  |
+| `termsUrl` | string, nullable | no |  |
 
 ### ApplicationKind
 
@@ -1751,6 +1784,19 @@ An active user as projected to directory-style protocols (LDAP server, SCIM read
 | `groupIds` | array of string (uuid) | yes |  |
 | `roles` | array of string | yes |  |
 
+### DomainRouteMatch
+
+<a id="schema-domainroutematchcontracts"></a>
+
+C# type `DomainRouteMatchContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `domain` | string | yes |  |
+| `startPath` | string | yes |  |
+| `providerName` | string | yes |  |
+| `forceSso` | boolean | yes |  |
+
 ### DsarCountsDto
 
 <a id="schema-dsarcountsdtocontracts"></a>
@@ -1842,7 +1888,7 @@ C# type `LdapAuthenticateRequestContracts`.
 
 C# type `LoginMethodsDomain`.
 
-Enumeration, serialised as a string: `None`, `Password`, `Passkey`, `Social`, `Ldap`, `Federation`, `Kerberos`, `Biometric`, `All`.
+Enumeration, serialised as a string: `None`, `Password`, `Passkey`, `Social`, `Ldap`, `Federation`, `Kerberos`, `Biometric`, `EmailLink`, `All`.
 
 ### MfaPolicyMode
 

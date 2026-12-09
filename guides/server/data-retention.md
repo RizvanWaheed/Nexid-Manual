@@ -3,7 +3,7 @@ title: Configuring data retention
 summary: Decide how long webhook deliveries, event-bus history and dead letters are kept before they are pruned.
 category: Server
 section: Configuration
-order: 10
+order: 14
 ---
 
 # Configuring data retention

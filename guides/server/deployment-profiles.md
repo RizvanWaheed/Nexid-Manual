@@ -2,8 +2,6 @@
 title: Deploying only the modules you need
 summary: Choose the sign-in methods, protocols and access-control models an installation runs with Nexid:Modules — the same list for Aspire, Docker Compose and Docker Swarm — and what happens to the features of the modules you leave out.
 category: Server
-section: Setup
-order: 4
 ---
 
 # Deploying only the modules you need

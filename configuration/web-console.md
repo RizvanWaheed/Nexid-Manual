@@ -126,6 +126,16 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.account.sessions` | `{apiBaseUrl}/api/account/sessions` |  |
 | `API.account.session` | `{apiBaseUrl}/api/account/sessions/{id}` |  |
 | `API.account.revokeOtherSessions` | `{apiBaseUrl}/api/account/sessions/revoke-others` |  |
+| `API.account.otp` | `{apiBaseUrl}/api/account/otp` | E-mail, SMS and push second factors. |
+| `API.account.otpEmail` | `{apiBaseUrl}/api/account/otp/email` |  |
+| `API.account.otpSms` | `{apiBaseUrl}/api/account/otp/sms` |  |
+| `API.account.otpSmsConfirm` | `{apiBaseUrl}/api/account/otp/sms/confirm` |  |
+| `API.account.otpPushActivations` | `{apiBaseUrl}/api/account/otp/push/activations` |  |
+| `API.account.otpPushDevice` | `{apiBaseUrl}/api/account/otp/push/devices/{id}` |  |
+| `API.account.connectedApps` | `{apiBaseUrl}/api/account/connected-apps` | OpenID Connect applications the user approved; DELETE revokes the grant and its tokens. |
+| `API.account.connectedApp` | `{apiBaseUrl}/api/account/connected-apps/{clientId}` |  |
+| `API.account.consents` | `{apiBaseUrl}/api/account/privacy/consents` | Per-purpose consent: GET choices, PUT { choices, source }. |
+| `API.account.consentsPending` | `{apiBaseUrl}/api/account/privacy/consents/pending` |  |
 | `API.admin.accessRequests` | `{apiBaseUrl}/api/admin/access-requests` |  |
 | `API.admin.accessRequestDecision` | `{apiBaseUrl}/api/admin/access-requests/{id}/decision` |  |
 | `API.admin.apps` | `{apiBaseUrl}/api/admin/apps` |  |
@@ -165,6 +175,10 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.admin.ldapConnectionSync` | `{apiBaseUrl}/api/admin/ldap/{id}/sync` |  |
 | `API.admin.ldapConnectionTest` | `{apiBaseUrl}/api/admin/ldap/{id}/test` |  |
 | `API.admin.privacyRequests` | `{apiBaseUrl}/api/admin/privacy/requests` |  |
+| `API.admin.privacyPurposes` | `{apiBaseUrl}/api/admin/privacy/purposes` |  |
+| `API.admin.privacyPurpose` | `{apiBaseUrl}/api/admin/privacy/purposes/{id}` |  |
+| `API.admin.consentSummary` | `{apiBaseUrl}/api/admin/privacy/consents/summary` |  |
+| `API.admin.consentHistory` | `{apiBaseUrl}/api/admin/privacy/consents` | ?userId= |
 | `API.admin.privacyRequest` | `{apiBaseUrl}/api/admin/privacy/requests/{id}` |  |
 | `API.admin.privacyRequestAction` | `{apiBaseUrl}/api/admin/privacy/requests/{id}/{action}` | `complete`, `erase`, `reject` or `export`. |
 | `API.admin.report` | `{apiBaseUrl}/api/admin/reports/{name}` | `summary`, `entitlements`, `inactive`, … |
@@ -185,6 +199,9 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.admin.revokeSessions` | `{apiBaseUrl}/api/admin/sessions/revoke` |  |
 | `API.admin.tenant` | `{apiBaseUrl}/api/admin/tenant` |  |
 | `API.admin.tenantSection` | `{apiBaseUrl}/api/admin/tenant/{section}` | `authorization`, `children`, `license`, `branding`, `password-policy`, … |
+| `API.admin.domainRoutes` | `{apiBaseUrl}/api/admin/tenant/domains` |  |
+| `API.admin.domainRoute` | `{apiBaseUrl}/api/admin/tenant/domains/{id}` |  |
+| `API.admin.domainRouteVerify` | `{apiBaseUrl}/api/admin/tenant/domains/{id}/verify` |  |
 | `API.admin.users` | `{apiBaseUrl}/api/admin/users` |  |
 | `API.admin.user` | `{apiBaseUrl}/api/admin/users/{id}` |  |
 | `API.admin.userAction` | `{apiBaseUrl}/api/admin/users/{id}/{action}` | `reactivate`, `suspend`, `entitlements`, `mfa/reset`, … |
@@ -214,6 +231,15 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.auth.biometricMfa` | `{apiBaseUrl}/api/auth/biometric/{modality}/mfa` | Multipart: pendingToken + images. |
 | `API.auth.biometricIdentify` | `{apiBaseUrl}/api/auth/biometric/{modality}/identify` | Multipart: images only (identify-only sign-in). |
 | `API.auth.totpRecovery` | `{apiBaseUrl}/api/auth/totp/recovery` |  |
+| `API.auth.emailStart` | `{apiBaseUrl}/api/auth/otp/email/start` | Passwordless e-mail: start (link or code), verify a code, redeem a link. |
+| `API.auth.emailVerify` | `{apiBaseUrl}/api/auth/otp/email/verify` |  |
+| `API.auth.linkRedeem` | `{apiBaseUrl}/api/auth/otp/link/redeem` |  |
+| `API.auth.otpMfaSend` | `{apiBaseUrl}/api/auth/otp/mfa/send` | Second factor by e-mail or SMS code, or push approval. |
+| `API.auth.otpMfaVerify` | `{apiBaseUrl}/api/auth/otp/mfa/verify` |  |
+| `API.auth.pushStart` | `{apiBaseUrl}/api/auth/otp/mfa/push/start` |  |
+| `API.auth.pushStatus` | `{apiBaseUrl}/api/auth/otp/mfa/push/status` |  |
+| `API.auth.discover` | `{apiBaseUrl}/api/auth/discover` | Home-realm discovery: where should this e-mail address sign in. |
+| `API.auth.consent` | `{apiBaseUrl}/api/auth/consent` | Consent screen of a third-party application. |
 | `API.session.establish` | `{apiBaseUrl}/api/session/establish` |  |
 | `API.session.pending` | `{apiBaseUrl}/api/session/pending` |  |
 | `API.session.stepUp` | `{apiBaseUrl}/api/session/step-up` |  |
@@ -221,6 +247,7 @@ Every server URL the console calls, from `src/app/core/api-endpoints.ts`. `{apiB
 | `API.platform.modules` | `{apiBaseUrl}/api/platform/modules` | The modules this installation runs (Nexid:Modules): the console hides features of the others. |
 | `API.onboarding.signup` | `{apiBaseUrl}/api/onboarding/signup` |  |
 | `API.onboarding.slugAvailable` | `{apiBaseUrl}/api/onboarding/slug-available` |  |
+| `API.onboarding.regions` | `{apiBaseUrl}/api/onboarding/regions` |  |
 | `API.onboarding.referenceClient` | `{apiBaseUrl}/api/onboarding/reference-client` |  |
 | `API.protocol.discovery` | `{issuerUrl}/.well-known/openid-configuration` |  |
 | `API.protocol.jwks` | `{issuerUrl}/.well-known/jwks` |  |
@@ -243,13 +270,14 @@ Values compiled into the console that no environment setting changes.
 |---|---|---|---|
 | `DEFAULT_LOCALE` | `en` | Language used when neither the request, the saved choice nor the browser names an offered one. | `web/src/app/core/i18n/default-locale.ts` |
 | `STORAGE_KEY` | `nx.locale` | localStorage key of the language chosen on this device. | `web/src/app/core/i18n/storage-key.ts` |
-| `ALL_LOGIN_METHODS` | `127` | Bit mask of every sign-in method an application can allow (the default of a new application). | `web/src/app/core/models/all-login-methods.ts` |
+| `ALL_LOGIN_METHODS` | `255` | Bit mask of every sign-in method an application can allow (the default of a new application). | `web/src/app/core/models/all-login-methods.ts` |
 | `PENDING_KEY` | `nexid.pending` | sessionStorage key of the pending (MFA) sign-in token. | `web/src/app/core/signin.ts` |
 | `REMEMBER_KEY` | `nexid.remember` | sessionStorage key of the "keep me signed in" choice, kept until the sign-in completes. | `web/src/app/core/signin.ts` |
 | page size | 50 | Rows requested per page | `web/src/app/features/admin/audit-page/audit-page.ts` |
 | page size | 8 | Rows requested per page | `web/src/app/features/admin/user-picker/user-picker.ts` |
 | typing delay | 250 ms | Wait after the last keystroke before searching or checking | `web/src/app/features/admin/user-picker/user-picker.ts` |
 | page size | 25 | Rows requested per page | `web/src/app/features/admin/users-page/users-page.ts` |
+| `EMAIL_FLOW_KEY` | `nexid.emailFlow` | sessionStorage key of the passwordless e-mail flow (flow id and the secret a same-browser link is redeemed with). | `web/src/app/features/auth/login-page/login-page.ts` |
 | typing delay | 350 ms | Wait after the last keystroke before searching or checking | `web/src/app/features/onboarding/signup-page/signup-page.ts` |
 | `LOCALES` | 26 languages | en, hy, ca, zh-Hans, zh-Hant, cs, da, nl, fr, ka, de, el, hu, id, it, ja, fa, pt-BR, ro, ru, sl, es, sv, tr, uk, vi | `web/src/app/core/i18n/locales.ts` |
 

@@ -18,7 +18,7 @@ The tenant is always taken from the session, never from the request. A tenant ad
 return `{ items, total, page, pageSize }`. Errors use RFC 7807 problem details (`400` validation, `403` forbidden, `404` not found, `409` conflict).
 
 > [!NOTE]
-> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 138 endpoints.
+> This reference is generated from the source by `docs/tools/gen_reference.py`. It lists 152 endpoints.
 
 ## Overview
 
@@ -41,14 +41,14 @@ return `{ items, total, page, pageSize }`. Errors use RFC 7807 problem details (
 | [Identity providers (social and OIDC)](#resource-identity-providers) | DELETE, GET, POST, PUT | 5 |
 | [Kerberos realms](#resource-kerberos) | DELETE, GET, POST, PUT | 4 |
 | [LDAP / Active Directory connectors](#resource-ldap) | DELETE, GET, POST, PUT | 6 |
-| [Privacy (DSAR)](#resource-privacy) | GET, POST | 9 |
+| [Privacy (DSAR)](#resource-privacy) | DELETE, GET, POST, PUT | 15 |
 | [Compliance reports](#resource-reports) | GET | 5 |
 | [Access reviews](#resource-reviews) | GET, POST | 5 |
 | [SAML signing keys](#resource-saml) | GET, POST | 2 |
 | [SAML identity providers](#resource-saml-identity-providers) | DELETE, GET, POST, PUT | 6 |
 | [SCIM clients](#resource-scim) | DELETE, GET, POST | 5 |
 | [Sessions](#resource-sessions) | DELETE, GET, POST | 3 |
-| [Tenant settings](#resource-tenant) | GET, POST, PUT | 12 |
+| [Tenant settings](#resource-tenant) | DELETE, GET, POST, PUT | 20 |
 | [Users](#resource-users) | DELETE, GET, POST, PUT | 12 |
 | [User passwords](#resource-users-userid-password) | POST | 2 |
 | [SIEM webhooks](#resource-webhooks) | DELETE, GET, POST, PUT | 8 |
@@ -1689,6 +1689,12 @@ POST /api/admin/ldap/{id}/test
 
 | Method | Path | Summary |
 |---|---|---|
+| `GET` | [`/api/admin/privacy/consents`](#GET--api-admin-privacy-consents) | List consents |
+| `GET` | [`/api/admin/privacy/consents/summary`](#GET--api-admin-privacy-consents-summary) | Get summary |
+| `GET` | [`/api/admin/privacy/purposes`](#GET--api-admin-privacy-purposes) | List purposes |
+| `POST` | [`/api/admin/privacy/purposes`](#POST--api-admin-privacy-purposes) | Create purpose |
+| `PUT` | [`/api/admin/privacy/purposes/{id}`](#PUT--api-admin-privacy-purposes-id) | Update purpose |
+| `DELETE` | [`/api/admin/privacy/purposes/{id}`](#DELETE--api-admin-privacy-purposes-id) | Retire a processing purpose (records are kept) |
 | `GET` | [`/api/admin/privacy/requests`](#GET--api-admin-privacy-requests) | List privacy requests |
 | `POST` | [`/api/admin/privacy/requests`](#POST--api-admin-privacy-requests) | Record a privacy request |
 | `GET` | [`/api/admin/privacy/requests/{id}`](#GET--api-admin-privacy-requests-id) | Get privacy request |
@@ -1698,6 +1704,124 @@ POST /api/admin/ldap/{id}/test
 | `POST` | [`/api/admin/privacy/requests/{id}/fulfil-access`](#POST--api-admin-privacy-requests-id-fulfil-access) | Add fulfil access to request |
 | `POST` | [`/api/admin/privacy/requests/{id}/reject`](#POST--api-admin-privacy-requests-id-reject) | Reject a privacy request |
 | `POST` | [`/api/admin/privacy/requests/{id}/start`](#POST--api-admin-privacy-requests-id-start) | Start processing a privacy request |
+
+### List consents
+
+<a id="GET--api-admin-privacy-consents"></a>
+
+```http
+GET /api/admin/privacy/consents
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `privacy` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `userId` | query | string (uuid) | yes |
+
+**Response** `200`: array of [ConsentRecordView](#schema-consentrecordviewcontracts)
+
+### Get summary
+
+<a id="GET--api-admin-privacy-consents-summary"></a>
+
+```http
+GET /api/admin/privacy/consents/summary
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `privacy` |
+
+**Response** `200`: array of [ConsentSummaryView](#schema-consentsummaryviewcontracts)
+
+### List purposes
+
+<a id="GET--api-admin-privacy-purposes"></a>
+
+```http
+GET /api/admin/privacy/purposes
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `privacy` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `includeRetired` | query | boolean, nullable | no |
+
+**Response** `200`: array of [ConsentPurposeView](#schema-consentpurposeviewcontracts)
+
+### Create purpose
+
+<a id="POST--api-admin-privacy-purposes"></a>
+
+```http
+POST /api/admin/privacy/purposes
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `privacy` |
+
+**Request body** `application/json`: [ConsentPurposeInput](#schema-consentpurposeinputcontracts)
+
+**Response** `201`
+
+### Update purpose
+
+<a id="PUT--api-admin-privacy-purposes-id"></a>
+
+```http
+PUT /api/admin/privacy/purposes/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `privacy` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Request body** `application/json`: [ConsentPurposeInput](#schema-consentpurposeinputcontracts)
+
+**Response** `200`
+
+### Retire a processing purpose (records are kept)
+
+<a id="DELETE--api-admin-privacy-purposes-id"></a>
+
+```http
+DELETE /api/admin/privacy/purposes/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `privacy` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Response** `204`
 
 ### List privacy requests
 
@@ -2463,12 +2587,20 @@ DELETE /api/admin/sessions/{id}
 | `PUT` | [`/api/admin/tenant/branding`](#PUT--api-admin-tenant-branding) | Update branding |
 | `GET` | [`/api/admin/tenant/children`](#GET--api-admin-tenant-children) | List child tenants |
 | `POST` | [`/api/admin/tenant/children`](#POST--api-admin-tenant-children) | Create a child tenant |
+| `GET` | [`/api/admin/tenant/domains`](#GET--api-admin-tenant-domains) | List domains |
+| `POST` | [`/api/admin/tenant/domains`](#POST--api-admin-tenant-domains) | Create domain |
+| `PUT` | [`/api/admin/tenant/domains/{id}`](#PUT--api-admin-tenant-domains-id) | Update domain |
+| `DELETE` | [`/api/admin/tenant/domains/{id}`](#DELETE--api-admin-tenant-domains-id) | Delete domain |
+| `POST` | [`/api/admin/tenant/domains/{id}/verify`](#POST--api-admin-tenant-domains-id-verify) | Verify domain |
 | `GET` | [`/api/admin/tenant/license`](#GET--api-admin-tenant-license) | Get plan and license |
 | `PUT` | [`/api/admin/tenant/localization`](#PUT--api-admin-tenant-localization) | Update localization |
 | `PUT` | [`/api/admin/tenant/name`](#PUT--api-admin-tenant-name) | Rename tenant |
 | `PUT` | [`/api/admin/tenant/password-policy`](#PUT--api-admin-tenant-password-policy) | Update password policy |
 | `PUT` | [`/api/admin/tenant/registration`](#PUT--api-admin-tenant-registration) | Update self-registration settings |
+| `GET` | [`/api/admin/tenant/residency`](#GET--api-admin-tenant-residency) | Get residency |
+| `PUT` | [`/api/admin/tenant/residency`](#PUT--api-admin-tenant-residency) | Update residency |
 | `PUT` | [`/api/admin/tenant/session-policy`](#PUT--api-admin-tenant-session-policy) | Update session policy |
+| `PUT` | [`/api/admin/tenant/sign-in-methods`](#PUT--api-admin-tenant-sign-in-methods) | Update sign in method |
 
 ### Get tenant settings
 
@@ -2566,6 +2698,103 @@ POST /api/admin/tenant/children
 
 **Response** `201`
 
+### List domains
+
+<a id="GET--api-admin-tenant-domains"></a>
+
+```http
+GET /api/admin/tenant/domains
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `tenant` |
+
+**Response** `200`: array of [DomainRouteView](#schema-domainrouteviewcontracts)
+
+### Create domain
+
+<a id="POST--api-admin-tenant-domains"></a>
+
+```http
+POST /api/admin/tenant/domains
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `tenant` |
+
+**Request body** `application/json`: [DomainRouteInput](#schema-domainrouteinputcontracts)
+
+**Response** `201`
+
+### Update domain
+
+<a id="PUT--api-admin-tenant-domains-id"></a>
+
+```http
+PUT /api/admin/tenant/domains/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `tenant` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Request body** `application/json`: [DomainRouteInput](#schema-domainrouteinputcontracts)
+
+**Response** `200`
+
+### Delete domain
+
+<a id="DELETE--api-admin-tenant-domains-id"></a>
+
+```http
+DELETE /api/admin/tenant/domains/{id}
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `tenant` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Response** `204`
+
+### Verify domain
+
+<a id="POST--api-admin-tenant-domains-id-verify"></a>
+
+```http
+POST /api/admin/tenant/domains/{id}/verify
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `tenant` |
+
+**Parameters**
+
+| Name | In | Type | Required |
+|---|---|---|---|
+| `id` | path | string (uuid) | yes |
+
+**Response** `200`
+
 ### Get plan and license
 
 <a id="GET--api-admin-tenant-license"></a>
@@ -2649,6 +2878,38 @@ PUT /api/admin/tenant/registration
 
 **Response** `200`
 
+### Get residency
+
+<a id="GET--api-admin-tenant-residency"></a>
+
+```http
+GET /api/admin/tenant/residency
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` or `Auditor` |
+| Service | `tenant` |
+
+**Response** `200`: [ResidencyView](#schema-residencyviewcontracts)
+
+### Update residency
+
+<a id="PUT--api-admin-tenant-residency"></a>
+
+```http
+PUT /api/admin/tenant/residency
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `tenant` |
+
+**Request body** `application/json`: [ResidencyInput](#schema-residencyinputcontracts)
+
+**Response** `200`
+
 ### Update session policy
 
 <a id="PUT--api-admin-tenant-session-policy"></a>
@@ -2663,6 +2924,23 @@ PUT /api/admin/tenant/session-policy
 | Service | `tenant` |
 
 **Request body** `application/json`: [SessionPolicy](#schema-sessionpolicydomain)
+
+**Response** `200`
+
+### Update sign in method
+
+<a id="PUT--api-admin-tenant-sign-in-methods"></a>
+
+```http
+PUT /api/admin/tenant/sign-in-methods
+```
+
+|  |  |
+|---|---|
+| Authorization | `TenantAdmin` |
+| Service | `tenant` |
+
+**Request body** `application/json`: [SignInMethodsInput](#schema-signinmethodsinputcontracts)
 
 **Response** `200`
 
@@ -3294,6 +3572,9 @@ Protocol settings are served by the protocol service at /api/admin/apps/{id}/{pr
 | `isReferenceApp` | boolean | yes |  |
 | `enabled` | boolean | yes |  |
 | `createdAt` | string (date-time) | yes |  |
+| `requireConsent` | boolean | yes |  |
+| `privacyPolicyUrl` | string, nullable | no |  |
+| `termsUrl` | string, nullable | no |  |
 
 ### AppDetailsInput
 
@@ -3737,6 +4018,74 @@ C# type `ComplianceSummaryServices`.
 | `failedWebhookDeliveries` | integer | yes |  |
 | `failedLogins24h` | integer | yes |  |
 
+### ConsentLegalBasis
+
+<a id="schema-consentlegalbasis"></a>
+
+Enumeration, serialised as a string: `Consent`, `Contract`, `LegalObligation`, `VitalInterests`, `PublicTask`, `LegitimateInterests`.
+
+### ConsentPurposeInput
+
+<a id="schema-consentpurposeinputcontracts"></a>
+
+C# type `ConsentPurposeInputContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `key` | string | yes |  |
+| `name` | string | yes |  |
+| `description` | string | yes |  |
+| `legalBasis` | [ConsentLegalBasis](#schema-consentlegalbasis) (enum) | yes |  |
+| `askAtSignIn` | boolean | yes |  |
+| `requireNewConsent` | boolean | yes | On update: raise the version so that earlier answers no longer count. Default `false`. |
+
+### ConsentPurposeView
+
+<a id="schema-consentpurposeviewcontracts"></a>
+
+C# type `ConsentPurposeViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+| `key` | string | yes |  |
+| `name` | string | yes |  |
+| `description` | string | yes |  |
+| `legalBasis` | [ConsentLegalBasis](#schema-consentlegalbasis) (enum) | yes |  |
+| `version` | integer | yes |  |
+| `askAtSignIn` | boolean | yes |  |
+| `active` | boolean | yes |  |
+| `updatedAt` | string (date-time) | yes |  |
+
+### ConsentRecordView
+
+<a id="schema-consentrecordviewcontracts"></a>
+
+C# type `ConsentRecordViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `purposeKey` | string | yes |  |
+| `purposeVersion` | integer | yes |  |
+| `granted` | boolean | yes |  |
+| `source` | string | yes |  |
+| `recordedAt` | string (date-time) | yes |  |
+| `ipAddress` | string, nullable | no |  |
+
+### ConsentSummaryView
+
+<a id="schema-consentsummaryviewcontracts"></a>
+
+C# type `ConsentSummaryViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `key` | string | yes |  |
+| `name` | string | yes |  |
+| `version` | integer | yes |  |
+| `granted` | integer | yes | Users whose current answer to the current version is yes. |
+| `withdrawn` | integer | yes |  |
+
 ### CreateOAuthClientInput
 
 <a id="schema-createoauthclientinputcontracts"></a>
@@ -3765,6 +4114,20 @@ Body of POST subjects. `userId` (admin only) links the subject to a Nexid user f
 | `externalId` | string | yes |  |
 | `displayName` | string, nullable | no |  |
 | `userId` | string (uuid), nullable | no |  |
+
+### DataResidencyPolicy
+
+<a id="schema-dataresidencypolicydomain"></a>
+
+C# type `DataResidencyPolicyDomain`.
+
+Where an organisation's personal data is stored and processed. `Region` is set when the organisation is created (the region of the installation that holds it) and is not changed through the API; moving an organisation is a migration. With `RestrictTransfers`, personal data leaves the region only to the hosts listed.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `region` | string, nullable | no |  |
+| `restrictTransfers` | boolean | yes | Refuse outbound transfers (SIEM webhooks, SMS and push providers outside the region) unless allowed below. |
+| `allowedTransferHosts` | array of string | yes | Host names (or parent domains) personal data may be sent to, e.g. `siem.example.eu`. |
 
 ### DecisionInput
 
@@ -3802,6 +4165,41 @@ C# type `DeliveryViewContracts`.
 | `lastError` | string, nullable | no |  |
 | `eventType` | string | yes |  |
 | `sequence` | integer (int64) | yes |  |
+
+### DomainRouteInput
+
+<a id="schema-domainrouteinputcontracts"></a>
+
+C# type `DomainRouteInputContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `domain` | string | yes |  |
+| `providerKind` | string | yes | `oidc` (federation service) or `saml`. |
+| `providerId` | string (uuid) | yes |  |
+| `includeSubdomains` | boolean | yes |  |
+| `forceSso` | boolean | yes |  |
+
+### DomainRouteView
+
+<a id="schema-domainrouteviewcontracts"></a>
+
+C# type `DomainRouteViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `id` | string (uuid) | yes |  |
+| `domain` | string | yes |  |
+| `includeSubdomains` | boolean | yes |  |
+| `providerKind` | string | yes |  |
+| `providerId` | string (uuid) | yes |  |
+| `providerName` | string | yes |  |
+| `forceSso` | boolean | yes |  |
+| `verifiedAt` | string (date-time), nullable | no |  |
+| `lastCheckedAt` | string (date-time), nullable | no |  |
+| `recordName` | string | yes | DNS name of the TXT record to create. |
+| `recordValue` | string | yes | Its value. |
+| `active` | boolean | yes | Used at sign-in (verified, or verification not required). |
 
 ### DsarDetailView
 
@@ -4267,7 +4665,7 @@ Languages a tenant offers on its sign-in pages, account console, admin console a
 
 C# type `LoginMethodsDomain`.
 
-Enumeration, serialised as a string: `None`, `Password`, `Passkey`, `Social`, `Ldap`, `Federation`, `Kerberos`, `Biometric`, `All`.
+Enumeration, serialised as a string: `None`, `Password`, `Passkey`, `Social`, `Ldap`, `Federation`, `Kerberos`, `Biometric`, `EmailLink`, `All`.
 
 ### MembersInput
 
@@ -4440,6 +4838,9 @@ C# type `PolicyInputContracts`.
 | `ownerUserId` | string (uuid), nullable | no |  |
 | `enabled` | boolean | yes |  |
 | `logoUrl` | string, nullable | no |  |
+| `requireConsent` | boolean | no | Default `false`. |
+| `privacyPolicyUrl` | string, nullable | no |  |
+| `termsUrl` | string, nullable | no |  |
 
 ### ProviderInput
 
@@ -4591,6 +4992,19 @@ C# type `ReasonRequestContracts`.
 |---|---|---|---|
 | `reason` | string, nullable | no |  |
 
+### RegionView
+
+<a id="schema-regionviewcontracts"></a>
+
+C# type `RegionViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `code` | string | yes |  |
+| `name` | string | yes |  |
+| `publicOrigin` | string, nullable | no |  |
+| `current` | boolean | yes |  |
+
 ### RegisterDsarInput
 
 <a id="schema-registerdsarinputcontracts"></a>
@@ -4645,6 +5059,30 @@ C# type `RelyingPartyViewContracts`.
 | `passiveEndpoint` | string | yes |  |
 | `metadataUrl` | string | yes |  |
 | `signingCertificateThumbprints` | array of string | yes |  |
+
+### ResidencyInput
+
+<a id="schema-residencyinputcontracts"></a>
+
+C# type `ResidencyInputContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `restrictTransfers` | boolean | yes |  |
+| `allowedTransferHosts` | array of string, nullable | no | Hosts (or parent domains) personal data may be sent to while transfers are restricted. |
+
+### ResidencyView
+
+<a id="schema-residencyviewcontracts"></a>
+
+C# type `ResidencyViewContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `policy` | [DataResidencyPolicy](#schema-dataresidencypolicydomain) | yes |  |
+| `installationRegion` | string, nullable | no | Region of this installation (null: residency is not configured). |
+| `regions` | array of [RegionView](#schema-regionviewcontracts) | yes |  |
+| `processorsInRegion` | array of string | yes |  |
 
 ### ReviewCampaignStatus
 
@@ -4842,6 +5280,42 @@ C# type `SessionViewContracts`.
 | `mfa` | boolean | yes |  |
 | `current` | boolean | yes |  |
 
+### SignInMethodsInput
+
+<a id="schema-signinmethodsinputcontracts"></a>
+
+C# type `SignInMethodsInputContracts`.
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `emailMfa` | boolean | yes |  |
+| `smsMfa` | boolean | yes |  |
+| `pushMfa` | boolean | yes |  |
+| `magicLinks` | boolean | yes |  |
+| `emailCodes` | boolean | yes |  |
+| `magicLinkSameBrowser` | boolean | yes |  |
+| `pushNumberMatching` | boolean | yes |  |
+| `smsCountryCodes` | array of string, nullable | no |  |
+
+### SignInMethodsPolicy
+
+<a id="schema-signinmethodspolicydomain"></a>
+
+C# type `SignInMethodsPolicyDomain`.
+
+The organisation's one-time-code, link and push sign-in methods (module `otp`). Every method is off until an administrator turns it on; the installation must also configure the channel (SMTP, an SMS provider, a push provider).
+
+| Property | Type | Required | Description |
+|---|---|---|---|
+| `emailMfa` | boolean | yes | A code sent to the user's confirmed e-mail address as a second factor. |
+| `smsMfa` | boolean | yes | A code sent by SMS to a phone number the user confirmed, as a second factor. |
+| `pushMfa` | boolean | yes | Approval on a registered phone (push), as a second factor. |
+| `magicLinks` | boolean | yes | Passwordless: a single-use sign-in link sent by e-mail. |
+| `emailCodes` | boolean | yes | Passwordless: a one-time code sent by e-mail. |
+| `magicLinkSameBrowser` | boolean | yes | A magic link works only in the browser that asked for it (protects against a forwarded or intercepted link). |
+| `pushNumberMatching` | boolean | yes | The user picks the number shown at sign-in on the phone (protects against push fatigue). |
+| `smsCountryCodes` | array of string | yes | Calling codes SMS may be sent to (e.g. `+92`, `+1`); empty allows every country. |
+
 ### SigningSecretResponse
 
 <a id="schema-signingsecretresponsecontracts"></a>
@@ -4964,6 +5438,8 @@ C# type `TenantViewContracts`.
 | `registration` | [RegistrationPolicy](#schema-registrationpolicydomain) | yes |  |
 | `license` | [LicenseUsage](#schema-licenseusageservices) | yes |  |
 | `localization` | [LocalizationPolicy](#schema-localizationpolicydomain) | yes |  |
+| `signInMethods` | [SignInMethodsPolicy](#schema-signinmethodspolicydomain) | yes |  |
+| `residency` | [DataResidencyPolicy](#schema-dataresidencypolicydomain) | yes |  |
 
 ### UpdateSubjectRequest
 

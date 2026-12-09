@@ -173,6 +173,9 @@ Read by: `all services`, `oidc, oauth`. Defined in `src/SideCar/Authentication/N
 | `Nexid:HibpFailClosed` | `false` | boolean | When the breached-password check (HIBP) cannot be reached, reject the password instead of accepting it. |
 | `Nexid:AllowInsecureWebhooks` | `false` | boolean | Allows `http://` and private-network webhook URLs. Development only. |
 | `Nexid:SessionCookieName` | `nexid_session` | string | Name of the session cookie set by the gateway. |
+| `Nexid:Residency:Region` | — | string (optional) | Region code of this installation, e.g. `eu`, `us`, `pk`. Empty: residency is off. |
+| `Nexid:Residency:Regions` | `new(StringComparer.OrdinalIgnoreCase)` | map of ResidencyRegionOptions | Every region an organisation can be created in (this one included): code → name and public origin. |
+| `Nexid:Residency:ProcessorsInRegion` | — | array of string | External processors located in this region: `email` (the SMTP relay), `sms`, `push`. Organisations that restrict transfers do not send personal data to a processor missing here. |
 
 ## Nexid:Authorization
 
@@ -238,6 +241,17 @@ Read by: `tenant`. Defined in `src/Services/Tenant/Nexid.Tenant.Application/Opti
 | `Nexid:Bootstrap:AdminPassword` | — | string (optional) | Password of the first tenant administrator. Bootstrap runs only when this is set and no tenant exists. Remove it after the first start. |
 | `Nexid:Bootstrap:Plan` | `Enterprise` | string | Plan of the first tenant (`Free`, `Pro` or `Enterprise`). |
 
+## Nexid:DomainRouting
+
+Home-realm discovery (`Nexid:DomainRouting`).
+
+Read by: `tenant`. Defined in `src/Services/Tenant/Nexid.Tenant.Application/Options/DomainRoutingOptions.cs`.
+
+| Key | Default | Type | Description |
+|---|---|---|---|
+| `Nexid:DomainRouting:RequireVerification` | `true` | boolean | Routes are used only after the domain's DNS TXT record is found. Turn off only for closed test networks. |
+| `Nexid:DomainRouting:RecordName` | `_nexid-verification` | string | Name of the TXT record under the domain (`_nexid-verification.contoso.com`). |
+
 ## Nexid:Internal
 
 Read by: `all services`. Defined in `src/SideCar/Authentication/Nexid.Auth.Application/Security/InternalTokenOptionsSecurity.cs`.
@@ -268,6 +282,47 @@ Read by: `ldapserver`. Defined in `src/Services/Protocol.LdapServer/Nexid.Protoc
 | `Nexid:LdapServer:MaxSizeLimit` | `5000` | integer | Upper bound for the number of entries one search returns. |
 | `Nexid:LdapServer:CacheSeconds` | `60` | integer | How long a directory view is cached per application. |
 | `Nexid:LdapServer:MaxFailedBinds` | `5` | integer | Failed binds after which a connection is closed. |
+
+## Nexid:Otp
+
+One-time codes, magic links and push approval (section `Nexid:Otp`). Organisations choose which methods they use (Admin → Settings → Sign-in methods); this section configures how codes are made and how they are delivered.
+
+Read by: `auth.otp`. Defined in `src/Services/Auth.Otp/Nexid.Auth.Otp.Application/Options/OtpSettingsOptions.cs`.
+
+| Key | Default | Type | Description |
+|---|---|---|---|
+| `Nexid:Otp:CodeLength` | `6` | integer | Digits in a code (6–10). |
+| `Nexid:Otp:CodeLifetime` | `TimeSpan.FromMinutes(5)` | string (duration) | How long an e-mail or SMS code is valid. |
+| `Nexid:Otp:MaxAttempts` | `5` | integer | Wrong codes accepted before a challenge is closed. |
+| `Nexid:Otp:ResendAfter` | `TimeSpan.FromSeconds(30)` | string (duration) | Minimum wait before another code is sent to the same user for the same purpose. |
+| `Nexid:Otp:MaxSendsPerHour` | `10` | integer | Codes and links sent to one user (or one phone number) per hour. |
+| `Nexid:Otp:MagicLinkLifetime` | `TimeSpan.FromMinutes(15)` | string (duration) | How long a magic link is valid. |
+| `Nexid:Otp:Sms:Provider` | `None` | string | `None` (SMS off), `Twilio`, `Webhook` (signed JSON POST to your gateway), `Http` (any HTTP SMS API, e.g. a national bulk-SMS gateway, from a URL/body template) or `Log` (development only: the text is logged). |
+| `Nexid:Otp:Sms:SenderId` | — | string (optional) | Sender name shown in the SMS where the provider supports alphanumeric senders. |
+| `Nexid:Otp:Sms:Twilio:AccountSid` | — | string (optional) |  |
+| `Nexid:Otp:Sms:Twilio:AuthToken` | — | string (optional) |  |
+| `Nexid:Otp:Sms:Twilio:From` | — | string (optional) | Sender number in E.164; or set `MessagingServiceSid`. |
+| `Nexid:Otp:Sms:Twilio:MessagingServiceSid` | — | string (optional) |  |
+| `Nexid:Otp:Sms:Webhook:Url` | — | string (optional) |  |
+| `Nexid:Otp:Sms:Webhook:Secret` | — | string (optional) |  |
+| `Nexid:Otp:Sms:Http:Url` | — | string (optional) |  |
+| `Nexid:Otp:Sms:Http:Method` | `POST` | string | `GET` or `POST`. |
+| `Nexid:Otp:Sms:Http:Body` | — | string (optional) |  |
+| `Nexid:Otp:Sms:Http:ContentType` | `application/json` | string |  |
+| `Nexid:Otp:Sms:Http:Headers` | `new(StringComparer.OrdinalIgnoreCase)` | map of string | Extra headers, e.g. `Authorization`. |
+| `Nexid:Otp:Push:Provider` | `None` | string | How phones are woken up: `None` (push off), `Polling` (no notification; the app polls), `Webhook` (signed JSON POST to your notification service), `Fcm` (Firebase Cloud Messaging HTTP v1) or `Apns` (Apple). |
+| `Nexid:Otp:Push:ApprovalLifetime` | `TimeSpan.FromMinutes(2)` | string (duration) | How long a sign-in waits for approval. |
+| `Nexid:Otp:Push:ActivationLifetime` | `TimeSpan.FromMinutes(10)` | string (duration) | How long a device-registration code (QR) is valid. |
+| `Nexid:Otp:Push:ClockSkew` | `TimeSpan.FromMinutes(5)` | string (duration) | Accepted clock difference for signed device requests. |
+| `Nexid:Otp:Push:Webhook:Url` | — | string (optional) |  |
+| `Nexid:Otp:Push:Webhook:Secret` | — | string (optional) |  |
+| `Nexid:Otp:Push:Fcm:ProjectId` | — | string (optional) |  |
+| `Nexid:Otp:Push:Fcm:ServiceAccount` | — | string (optional) | The service-account key JSON, or a path to the file. |
+| `Nexid:Otp:Push:Apns:TeamId` | — | string (optional) |  |
+| `Nexid:Otp:Push:Apns:KeyId` | — | string (optional) |  |
+| `Nexid:Otp:Push:Apns:PrivateKey` | — | string (optional) | The .p8 key (PEM), or a path to the file. |
+| `Nexid:Otp:Push:Apns:BundleId` | — | string (optional) | The app's bundle id (the APNs topic). |
+| `Nexid:Otp:Push:Apns:Production` | `true` | boolean | false: the sandbox environment. |
 
 ## Nexid:Radius
 
